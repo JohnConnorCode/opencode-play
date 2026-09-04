@@ -24,8 +24,10 @@
   .brand h1 span{color:var(--accent);text-shadow:0 0 16px rgba(255,179,0,.8)}
   .brand p{margin-top:5px;font-size:10px;letter-spacing:.3em;color:var(--dim)}
   .brand .rule{width:44px;height:2px;background:var(--accent);margin-top:10px;border-radius:2px;box-shadow:0 0 12px var(--accent)}
-  .brand a{pointer-events:auto;color:var(--dim);font-size:11px;letter-spacing:.1em;text-decoration:none;border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;margin-top:12px;display:inline-block}
-  .brand a:hover{color:var(--text);border-color:var(--accent)}
+  .brand nav{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+  .brand a{pointer-events:auto;color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:7px 13px;border-radius:999px;display:inline-block;transition:.18s}
+  .brand a:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
+  .brand a.active{color:#1a1000;background:var(--accent);border-color:var(--accent);font-weight:800;box-shadow:0 0 14px rgba(255,179,0,.45)}
   #chips{display:flex;gap:8px}
   .chip{background:var(--panel);border:1px solid var(--stroke);backdrop-filter:blur(12px);border-radius:10px;padding:7px 12px;font-size:12px;font-variant-numeric:tabular-nums;min-width:78px;text-align:center}
   .chip small{display:block;font-size:9px;letter-spacing:.22em;color:var(--dim)}
@@ -86,7 +88,7 @@
 <div id="vignette"></div>
 
 <header>
-  <div class="brand"><h1>SOLAR <span>SYSTEM</span></h1><p>SCALE-MODEL · 8 PLANETS · REAL PERIODS OPTION</p><div class="rule"></div><a href="index.html">← NEBULA CORE</a></div>
+  <div class="brand"><h1>SOLAR <span>SYSTEM</span></h1><p>SCALE-MODEL · 8 PLANETS · REAL PERIODS OPTION</p><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" class="active" title="You are here: Solar System">🪐 Solar</a><a href="words.html" title="Aury's Word Rocket">🚀 Words</a></nav></div>
   <div id="chips">
     <div class="chip"><small>FPS</small><span id="fps">—</span></div>
     <div class="chip"><small>WARP</small><span id="chipWarp">1×</span></div>
@@ -594,13 +596,16 @@
   ];
   var sizeQ='small';
   var bestStars=0;
+  var sessionStars=0;
   try{ bestStars=parseInt(localStorage.getItem('nebula-stars-best')||'0',10)||0; }catch(e){}
+  function walletStars(){ var v=0; try{ v=parseInt(localStorage.getItem('kid-stars')||'0',10)||0; }catch(e){} return v; }
+  function pushWallet(n){ try{ localStorage.setItem('kid-stars',String(walletStars()+n)); }catch(e){} }
   function saveBest(){
     if(quiz.stars>bestStars){
       var firstRecord=(bestStars<3);
       bestStars=quiz.stars;
       try{ localStorage.setItem('nebula-stars-best',String(bestStars)); }catch(e){}
-      chipStars.title='Best: '+bestStars+' stars';
+      chipStars.title='Best: '+bestStars+' · Wallet: '+walletStars();
       if(!firstRecord) showToast('🏆 New record: '+bestStars+' stars!');
     }
   }
@@ -688,7 +693,7 @@
     if(!quiz.active||!name) return;
     var ok=(quiz.target instanceof Array)?(quiz.target.indexOf(name)>=0):(name===quiz.target);
     if(ok){
-      quiz.stars++; chipStars.textContent=quiz.stars; saveBest();
+      quiz.stars++; sessionStars++; chipStars.textContent=sessionStars; pushWallet(1); saveBest();
       var rec=focusedRec(); if(rec) celebrate(rec.mesh);
       speak('Yay! '+(quiz.kind==='color'?'Yes! '+name+'!':'You found '+name+'!')+' Great job!');
       showToast('⭐ Yay! '+name+'! +1 star');
@@ -720,7 +725,7 @@
     if(count.timer>3.4){
       count.timer=0; count.idx++;
       if(count.idx>=COUNTORDER.length){
-        stopCount(); quiz.stars++; chipStars.textContent=quiz.stars; saveBest();
+        stopCount(); quiz.stars++; sessionStars++; chipStars.textContent=sessionStars; pushWallet(1); saveBest();
         speak('Eight! Eight planets! Yay! You counted them all!');
         showToast('⭐ Eight planets! You counted them all!');
         return;

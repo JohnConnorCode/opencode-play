@@ -41,6 +41,7 @@
   .brand nav{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
   .brand a{pointer-events:auto;color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:7px 13px;border-radius:999px;display:inline-block;transition:.18s}
   .brand a:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
+  .brand a.active{color:#1a1000;background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:var(--accent);font-weight:800;box-shadow:0 0 14px rgba(255,207,63,.4)}
   #chips{display:flex;gap:8px}
   .chip{background:linear-gradient(180deg,rgba(20,26,52,.9),rgba(10,14,28,.85));border:1px solid var(--stroke);backdrop-filter:blur(12px);border-radius:14px;padding:8px 14px;font-size:16px;font-weight:800;min-width:86px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:var(--card-shadow)}
   .chip small{display:block;font-size:9px;letter-spacing:.2em;color:var(--dim);font-weight:700;margin-bottom:2px}
@@ -106,7 +107,7 @@
 <div id="vignette"></div>
 
 <header>
-  <div class="brand"><h1>AURY'S <span>WORD ROCKET</span></h1><p>3D SPELLING ADVENTURE · AGE 3+</p><div class="pilot">🚀 PILOT: AURY</div><div class="rule"></div><nav><a href="solar.html">🪐 Solar</a><a href="index.html">🌌 Nebula</a></nav></div>
+  <div class="brand"><h1>AURY'S <span>WORD ROCKET</span></h1><p>3D SPELLING ADVENTURE · AGE 3+</p><div class="pilot">🚀 PILOT: AURY</div><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" class="active" title="You are here: Word Rocket">🚀 Words</a></nav></div>
   <div id="chips">
     <div class="chip hero"><small>⭐ STARS</small><span id="stars">0</span></div>
     <div class="chip"><small>📝 WORDS</small><span id="words">0</span></div>
@@ -535,7 +536,7 @@
   function wordDone(){
     locked=true;
     var W=WORDS[wordIdx];
-    stars+=2; wordsDone++; starsEl.textContent=stars; saveStars();
+    addStars(2); wordsDone++;
     doneSet[W.w]=true; saveWords(); syncWordGrid();
     celebrateAt(0,2.5,0);
     haloPulse=1; bLoopV+=7; bJumpV=4.6;
