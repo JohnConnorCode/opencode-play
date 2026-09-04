@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAR REPORT — Aury's Reading Adventure</title>
+<style>
+  :root{ --accent:#ffcf3f; --accent2:#ff9f2e; --ink:#101828; --dim:#5b6b83;
+    --panel:rgba(10,14,28,.78); --stroke:rgba(255,207,63,.25); --text:#eaf6ff; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:radial-gradient(1100px 700px at 50% 18%,#141238 0%,#05050f 55%,#020207 100%);color:var(--text);font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif}
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,8,.5) 100%)}
+  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 24px;pointer-events:none}
+  .brand h1{font-size:24px;font-weight:800;letter-spacing:.06em}
+  .brand h1 span{background:linear-gradient(180deg,#ffe89a,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand p{margin-top:5px;font-size:10px;letter-spacing:.28em;color:#8fa0b8}
+  .brand .rule{width:44px;height:2px;background:var(--accent);margin-top:10px;border-radius:2px;box-shadow:0 0 12px var(--accent)}
+  nav{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+  nav a{color:#8fa0b8;font-size:11px;letter-spacing:.1em;text-decoration:none;border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px}
+  nav a:hover{color:var(--text);border-color:var(--accent)}
+  nav a.active{color:#1a1000;background:var(--accent);border-color:var(--accent);font-weight:700}
+  #sheet{position:fixed;inset:76px 16px 16px;overflow-y:auto;z-index:5;display:flex;justify-content:center;padding-bottom:90px}
+  #card{width:min(680px,100%);height:max-content;background:#fffdf6;color:var(--ink);border-radius:20px;padding:34px 36px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  #card .rhead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--accent);padding-bottom:14px}
+  #card .rhead h2{font-size:26px;letter-spacing:.04em}
+  #card .rhead h2 em{font-style:normal;color:var(--accent2)}
+  #card .rhead .date{font-size:12px;color:var(--dim);text-align:right;line-height:1.5}
+  #card .pilot{margin-top:16px;font-size:17px}
+  #card .pilot b{font-size:22px;letter-spacing:.06em;color:#b3541e}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .stat{border:2px solid #f3e3b3;background:#fffbef;border-radius:16px;padding:14px 10px;text-align:center}
+  .stat .big{font-size:34px;font-weight:900;color:#b3541e;font-variant-numeric:tabular-nums}
+  .stat .lbl{font-size:10px;letter-spacing:.18em;color:var(--dim);margin-top:4px}
+  .sec{margin-top:22px}
+  .sec h3{font-size:12px;letter-spacing:.22em;color:var(--dim);margin-bottom:10px}
+  #chart{display:flex;gap:8px;align-items:flex-end;height:96px;padding:0 4px}
+  .day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .day .bar{width:70%;max-width:44px;background:linear-gradient(180deg,#ffe89a,#ffcf3f);border-radius:8px 8px 4px 4px;min-height:4px}
+  .day .bar.zero{background:#f0ead6}
+  .day .bar.today{outline:2px solid #b3541e}
+  .day .num{font-size:11px;font-weight:800;color:#b3541e;font-variant-numeric:tabular-nums}
+  .day .lbl{font-size:9px;letter-spacing:.1em;color:var(--dim)}
+  .tip{display:flex;gap:10px;align-items:flex-start;background:#fff6d6;border:2px dashed #e8c96a;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:13.5px;line-height:1.5}
+  .tip .em{font-size:20px;line-height:1.2}
+  .tip b{color:#b3541e}
+  .rung{display:flex;align-items:center;gap:10px;background:#eef7ff;border:2px solid #bcd8f0;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:13.5px}
+  .rung .w{font-weight:900;letter-spacing:.1em;color:#1d4e79;font-size:16px}
+  .rung .why{color:var(--dim)}
+  #wordChips{display:flex;flex-wrap:wrap;gap:8px}
+  .wchip{background:#eef7ff;border:2px solid #bcd8f0;color:#1d4e79;border-radius:999px;padding:6px 14px;font-weight:800;letter-spacing:.08em;font-size:14px}
+  .empty{color:var(--dim);font-size:14px;font-style:italic}
+  .note{margin-top:24px;background:#fff6d6;border:2px dashed #e8c96a;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.6}
+  .note b{color:#b3541e}
+  #signrow{margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end}
+  #signrow .line{border-top:2px solid #c9b98a;width:200px;padding-top:6px;font-size:11px;color:var(--dim);letter-spacing:.14em}
+  #actions{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:10px}
+  #actions button{border:none;background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;font-weight:800;border-radius:999px;padding:13px 26px;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(255,207,63,.35)}
+  #actions button.ghost{background:rgba(255,255,255,.1);color:var(--text);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+  #actions button:hover{filter:brightness(1.06)}
+  @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}#card{padding:22px 18px}.stat .big{font-size:26px}nav a{padding:5px 9px;font-size:10px}}
+  @media print{
+    html,body{overflow:visible;height:auto;background:#fff}
+    header,#vignette,#actions{display:none!important}
+    #sheet{position:static;inset:auto;overflow:visible;padding:0;display:block}
+    #card{box-shadow:none;border-radius:0;width:100%;padding:10mm 6mm}
+  }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<header>
+  <div class="brand"><h1>⭐ STAR <span>REPORT</span></h1><p>PROGRESS CARD · PRINT FOR THE FRIDGE</p><div class="rule"></div></div>
+  <nav>
+    <a href="index.html">🌌 Nebula</a>
+    <a href="solar.html">🪐 Solar</a>
+    <a href="words.html">🚀 Words</a>
+    <a href="report.html" class="active">⭐ Report</a>
+  </nav>
+</header>
+
+<div id="sheet"><div id="card">
+  <div class="rhead">
+    <h2>🏆 <em>Reading Rocketeer Report</em></h2>
+    <div class="date" id="dateBox"></div>
+  </div>
+  <div class="pilot">Awarded to <b id="pilot">AURY</b> <span id="pilotAge"></span></div>
+
+  <div class="grid">
+    <div class="stat"><div class="big" id="stStars">0</div><div class="lbl">TOTAL STARS</div></div>
+    <div class="stat"><div class="big" id="stWords">0</div><div class="lbl">WORDS SPELLED</div></div>
+    <div class="stat"><div class="big" id="stTraces">0</div><div class="lbl">LETTERS TRACED</div></div>
+    <div class="stat"><div class="big" id="stSolar">0</div><div class="lbl">BEST SPACE QUIZ</div></div>
+  </div>
+
+  <div class="sec">
+    <h3>🔥 THIS WEEK · <span id="streakLbl">STREAK 0 DAYS</span></h3>
+    <div id="chart"></div>
+  </div>
+
+  <div class="sec">
+    <h3>📝 WORD COLLECTION</h3>
+    <div id="wordChips"><span class="empty">No words yet — go tap some letters in Word Rocket!</span></div>
+  </div>
+
+  <div class="sec">
+    <h3>🧠 SOUNDS HE'S READY FOR</h3>
+    <div id="tips"><span class="empty">Spell a few words and sound tips will appear here.</span></div>
+  </div>
+
+  <div class="sec">
+    <h3>🪜 NEXT WORDS TO CLIMB</h3>
+    <div id="ladder"><span class="empty">Finish a word and the next rung appears!</span></div>
+  </div>
+
+  <div class="note" id="praise">🚀 Every star was earned by tapping, listening and trying again. Keep reaching for the stars!</div>
+
+  <div id="signrow">
+    <div class="line">PILOT SIGNATURE ✍️</div>
+    <div class="line">CHIEF GROWN-UP ✍️</div>
+  </div>
+</div></div>
+
+<div id="actions">
+  <button id="b-print">🖨️ Print for the fridge</button>
+  <button id="b-play" class="ghost">🚀 Back to Word Rocket</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var pilot='AURY';
+  try{ pilot=(localStorage.getItem('words-name')||'AURY').toUpperCase().replace(/[^A-Z]/g,'')||'AURY'; }catch(e){}
+  var el=document.getElementById('pilot');
+  el.textContent=pilot;
+  document.title='STAR REPORT — '+pilot+"'s Reading Adventure";
+
+  var d=new Date();
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('dateBox').innerHTML=months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+
+  var stars=0,done={},best=0,traces=0;
+  try{ stars=parseInt(localStorage.getItem('kid-stars')||'0',10)||0; }catch(e){}
+  try{ done=JSON.parse(localStorage.getItem('aury-words')||'{}')||{}; }catch(e){ done={}; }
+  try{ best=parseInt(localStorage.getItem('nebula-stars-best')||'0',10)||0; }catch(e){}
+  try{ var logAll=JSON.parse(localStorage.getItem('aury-activity')||'{}')||{};
+    for(var lk in logAll){ if(logAll.hasOwnProperty(lk)&&logAll[lk].traces) traces+=logAll[lk].traces; } }catch(e){}
+
+  document.getElementById('stStars').textContent=stars;
+  document.getElementById('stSolar').textContent=best;
+  document.getElementById('stTraces').textContent=traces;
+
+  var names=Object.keys(done),box=document.getElementById('wordChips');
+  document.getElementById('stWords').textContent=names.length;
+  if(names.length){
+    names.sort();
+    box.innerHTML='';
+    for(var i=0;i<names.length;i++){
+      var s=document.createElement('span'); s.className='wchip'; s.textContent='✓ '+names[i];
+      box.appendChild(s);
+    }
+  }
+
+  var praise=document.getElementById('praise');
+  if(stars>=100) praise.innerHTML='🏆 <b>'+stars+' stars!</b> '+pilot+' is a reading rocketeer in the truest sense. This calls for ice cream.';
+  else if(names.length>=10) praise.innerHTML='🌟 <b>'+names.length+' words collected!</b> '+pilot+' is building a real reading brain, one tap at a time.';
+  else if(names.length>0) praise.innerHTML='🚀 Great start, '+pilot+'! Every word spelled is a brick in the reading rocket. Keep going!';
+  else praise.innerHTML='🚀 The adventure begins! Play <b>Word Rocket</b> to earn the first stars.';
+
+  /* ---------- activity: 7-day chart + streak ---------- */
+  var log={};
+  try{ log=JSON.parse(localStorage.getItem('aury-activity')||'{}')||{}; }catch(e){ log={}; }
+  var chart=document.getElementById('chart'),days=['S','M','T','W','T','F','S'];
+  var maxStars=1,streak=0,wd=new Date();
+  function dkey(dt){ return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'); }
+  for(var back=0;back<7;back++){
+    var dd=new Date(wd); dd.setDate(dd.getDate()-back);
+    var e=log[dkey(dd)]; if(e&&e.stars>maxStars) maxStars=e.stars;
+    if(e&&e.stars>0) streak++; else if(back>0) break;
+  }
+  document.getElementById('streakLbl').textContent='STREAK '+streak+(streak===1?' DAY':' DAYS')+' 🔥';
+  var maxShow=Math.max(maxStars,6);
+  for(var d7=6;d7>=0;d7--){
+    var dd2=new Date(wd); dd2.setDate(dd2.getDate()-d7);
+    var e2=log[dkey(dd2)]||{stars:0};
+    var col=document.createElement('div'); col.className='day';
+    var bar=document.createElement('div'); bar.className='bar'+(e2.stars?'':' zero')+(d7===0?' today':'');
+    bar.style.height=Math.max(4,Math.round(e2.stars/maxShow*64))+'px';
+    var num=document.createElement('div'); num.className='num'; num.textContent=e2.stars||'·';
+    var lbl=document.createElement('div'); lbl.className='lbl'; lbl.textContent=days[dd2.getDay()];
+    col.appendChild(num); col.appendChild(bar); col.appendChild(lbl);
+    chart.appendChild(col);
+  }
+
+  /* ---------- phonics tips from earned words ---------- */
+  var TIPS={
+    'AT':'The “at” family: c-at, h-at, b-at. Try rhyming silly words: mat, zat, flat-cat!',
+    'OG':'The “og” family: d-og, l-og, fr-og. Ask: “what rhymes with dog?” — fog, log, blog!',
+    'OX':'The “ox” family: b-ox, f-ox. Only a few words — make it a treasure hunt around the house for boxes!',
+    'UN':'The “un” family: r-un, s-un, f-un. Run around the room saying “run, sun, fun!”',
+    'EE':'Long “ee”: tr-ee, b-ee. “The bee sees the tree!”',
+    'EG':'The “eg” family: l-eg, egg. Breakfast idea: the word EGG on a piece of paper at breakfast.',
+    'EN':'The “en” family: h-en, p-en. Draw a hen holding a pen!',
+    'AKE':'Long “a”: c-ake. Silent e makes A say its name — “cake, lake, make!”'
+  };
+  var fams={};
+  for(var fi=0;fi<names.length;fi++){ var w=names[fi]; if(w.length<2) continue;
+    var k2=w.slice(-2); if(TIPS[w.slice(-3)]) k2=w.slice(-3);
+    if(TIPS[k2]) fams[k2]=true; }
+  var tipKeys=Object.keys(fams),tipsEl=document.getElementById('tips');
+  if(tipKeys.length){
+    tipsEl.innerHTML='';
+    for(var ti=0;ti<tipKeys.length&&ti<4;ti++){
+      var t=document.createElement('div'); t.className='tip';
+      t.innerHTML='<span class="em">🗣️</span><span>'+TIPS[tipKeys[ti]]+'</span>';
+      tipsEl.appendChild(t);
+    }
+  }
+
+  /* ---------- next-word ladder ---------- */
+  var LADDER=['CAT','DOG','SUN','PIG','BUS','FISH','FROG','BIRD','STAR','MOON','CAKE'];
+  var ladderEl=document.getElementById('ladder'),shown=0;
+  for(var li=0;li<LADDER.length&&shown<3;li++){
+    if(names.indexOf(LADDER[li])<0){
+      var r=document.createElement('div'); r.className='rung';
+      var hints={CAT:'3 letters · the “at” family',DOG:'rhymes with log and frog',SUN:'rhymes with run and fun',PIG:'rhymes with big!',BUS:'starts like bubble',FISH:'starts like your favorite snack?',FROG:'rhymes with dog and log',BIRD:'rhymes with word!',STAR:'like the stars on this page',MOON:'glows in the night sky',CAKE:'has the silent-e magic!'};
+      r.innerHTML='<span class="w">'+LADDER[li]+'</span><span class="why">'+hints[LADDER[li]]+'</span>';
+      ladderEl.appendChild(r); shown++;
+    }
+  }
+  if(!shown) ladderEl.innerHTML='<span class="empty">Incredible — the whole ladder is climbed! Time for brand-new words together on paper.</span>';
+
+  document.getElementById('b-print').addEventListener('click',function(){ window.print(); });
+  document.getElementById('b-play').addEventListener('click',function(){ location.href='words.html'; });
+})();
+</script>
+</body>
+</html>

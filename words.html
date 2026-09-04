@@ -20,9 +20,9 @@
     --stroke:rgba(255,207,63,.28); --text:#f2f7ff; --dim:#9aa8c3; --good:#5cf08a;
     --card-shadow:0 12px 40px rgba(0,0,0,.45); --font-display:'Baloo 2',Inter,-apple-system,'Segoe UI',Roboto,sans-serif; }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;overflow:hidden;background:radial-gradient(1100px 700px at 50% 14%,#1b1850 0%,#0a0a22 48%,#030309 100%);color:var(--text);font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{height:100%;overflow:hidden;background:radial-gradient(1100px 700px at 50% 14%,#1b1850 0%,#0a0a22 48%,#030309 100%);color:var(--text);font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none;height:100dvh}
   #scene-container{position:fixed;inset:0}
-  #scene-container canvas{display:block;cursor:default}
+  #scene-container canvas{display:block;cursor:default;touch-action:none}
   #vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,10,.55) 100%)}
   #loader{position:fixed;inset:0;z-index:60;background:radial-gradient(800px 500px at 50% 30%,#15134a,#04040c);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .5s}
   #loader.done{opacity:0;pointer-events:none}
@@ -32,23 +32,23 @@
   @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
   #loader p{font-family:var(--font-display);font-size:13px;letter-spacing:.32em;color:var(--text);font-weight:700}
   #loader small{font-size:11px;letter-spacing:.18em;color:var(--dim)}
-  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;pointer-events:none;gap:12px}
+  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(18px + env(safe-area-inset-top)) 22px 18px;pointer-events:none;gap:12px}
   .brand h1{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:.06em;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.5)}
   .brand h1 span{background:linear-gradient(180deg,#ffe89a,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,207,63,.5))}
   .brand p{margin-top:6px;font-size:10px;letter-spacing:.26em;color:var(--dim);font-weight:600}
   .brand .pilot{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#1a1000;background:linear-gradient(180deg,#ffe89a,var(--accent));padding:5px 12px;border-radius:999px;box-shadow:0 0 18px rgba(255,207,63,.45)}
   .brand .rule{width:48px;height:3px;background:linear-gradient(90deg,var(--accent),transparent);margin-top:10px;border-radius:2px}
   .brand nav{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
-  .brand a{pointer-events:auto;color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:7px 13px;border-radius:999px;display:inline-block;transition:.18s}
+  .brand a{pointer-events:auto;color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:9px 14px;border-radius:999px;display:inline-flex;align-items:center;min-height:44px;transition:.18s}
   .brand a:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
   .brand a.active{color:#1a1000;background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:var(--accent);font-weight:800;box-shadow:0 0 14px rgba(255,207,63,.4)}
   #chips{display:flex;gap:8px}
   .chip{background:linear-gradient(180deg,rgba(20,26,52,.9),rgba(10,14,28,.85));border:1px solid var(--stroke);backdrop-filter:blur(12px);border-radius:14px;padding:8px 14px;font-size:16px;font-weight:800;min-width:86px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:var(--card-shadow)}
   .chip small{display:block;font-size:9px;letter-spacing:.2em;color:var(--dim);font-weight:700;margin-bottom:2px}
   .chip.hero{border-color:var(--accent);box-shadow:0 0 22px rgba(255,207,63,.25),var(--card-shadow)}
-  #panelToggle{position:fixed;right:20px;bottom:20px;z-index:11;border:1px solid var(--stroke);background:linear-gradient(180deg,rgba(30,34,64,.95),rgba(12,16,32,.9));backdrop-filter:blur(12px);color:var(--text);border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:var(--card-shadow);transition:.18s;font-family:Inter,sans-serif}
+  #panelToggle{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:11;border:1px solid var(--stroke);background:linear-gradient(180deg,rgba(30,34,64,.95),rgba(12,16,32,.9));backdrop-filter:blur(12px);color:var(--text);border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:var(--card-shadow);transition:.18s;font-family:Inter,sans-serif}
   #panelToggle:hover{border-color:var(--accent);transform:translateY(-1px)}
-  #panel{position:fixed;top:92px;right:20px;z-index:11;width:272px;max-height:calc(100vh - 250px);overflow-y:auto;background:linear-gradient(180deg,rgba(18,22,44,.92),rgba(10,13,28,.88));border:1px solid var(--stroke);backdrop-filter:blur(18px);border-radius:18px;padding:16px;scrollbar-width:thin;transition:transform .25s,opacity .25s;box-shadow:var(--card-shadow)}
+  #panel{position:fixed;top:92px;right:20px;z-index:11;width:272px;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(18,22,44,.92),rgba(10,13,28,.88));border:1px solid var(--stroke);backdrop-filter:blur(18px);border-radius:18px;padding:16px;scrollbar-width:thin;transition:transform .25s,opacity .25s;box-shadow:var(--card-shadow)}
   #panel.hidden{transform:translateX(12px);opacity:0;pointer-events:none}
   #panel h2{font-size:10px;letter-spacing:.28em;color:var(--dim);font-weight:700}
   #panel .sec{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
@@ -63,7 +63,7 @@
   #wordGrid button.done{border-color:var(--good)}
   #wordGrid button.done::after{content:'✓';position:absolute;top:2px;right:5px;font-size:10px;font-weight:800;color:var(--good)}
   #nameRow{display:flex;gap:6px;margin-top:10px}
-  #nameInput{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1px solid var(--stroke);border-radius:12px;color:var(--text);padding:10px 12px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:Inter,sans-serif}
+  #nameInput{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1px solid var(--stroke);border-radius:12px;color:var(--text);padding:10px 12px;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:Inter,sans-serif}
   #nameInput:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   /* clue dock */
   #dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;width:min(94vw,660px)}
@@ -87,17 +87,75 @@
   #dockbtns button{font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   #dockbtns #d-hear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
   #dockbtns #d-next{background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800}
-  #bigmsg{position:fixed;top:32%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:14;font-family:var(--font-display);font-size:clamp(42px,9vw,96px);font-weight:800;letter-spacing:.02em;opacity:0;pointer-events:none;text-shadow:0 0 32px var(--accent),0 4px 0 rgba(0,0,0,.45);transition:all .3s cubic-bezier(.2,1.6,.4,1);text-align:center;white-space:nowrap}
-  #bigmsg.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  #bigmsg{position:fixed;top:32%;left:50%;transform:translate(-50%,-46%) scale(.92);z-index:14;font-family:var(--font-display);font-size:clamp(42px,9vw,96px);font-weight:800;letter-spacing:.02em;opacity:0;pointer-events:none;text-shadow:0 0 32px var(--accent),0 4px 0 rgba(0,0,0,.45);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);text-align:center;white-space:nowrap}
+  #bigmsg.show{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,1.4,.4,1)}
   #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:12;background:rgba(14,12,2,.92);border:1px solid var(--accent);backdrop-filter:blur(10px);padding:10px 20px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 28px rgba(0,0,0,.5)}
   #toast.show{opacity:1}
   #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:12px;font-size:13px}
+  /* ---- reading road map ---- */
+  #mapOverlay{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;background:rgba(2,3,10,.9);backdrop-filter:blur(8px)}
+  #mapOverlay.show{display:flex}
+  #mapCard{width:min(560px,94vw);max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#14122e,#0c0b20);border:1px solid var(--stroke);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+  #mapHead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+  #mapTitle{font-family:var(--font-display);font-size:19px;font-weight:800;letter-spacing:.06em}
+  #m-close{border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px}
+  #mapScroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 20px;scrollbar-width:thin}
+  #mapScroll h2{font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:10px}
+  #mapScroll h2 small{letter-spacing:.05em;text-transform:none}
+  .sec{margin-bottom:18px}
+  #wotdCard{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;background:linear-gradient(160deg,rgba(255,207,63,.16),rgba(255,159,46,.07));border:2px dashed var(--accent);border-radius:16px;padding:14px 12px;margin-bottom:18px}
+  #wotdLabel{font-size:10px;letter-spacing:.3em;color:var(--accent)}
+  #wotdMain{font-size:30px;font-weight:900;letter-spacing:.08em}
+  #wotdMain #wotdEmoji{font-size:34px;margin-right:8px}
+  #wotdCard.done #wotdMain{color:#7dff9a}
+  #wotdCard button{margin-top:2px}
+  #crewShelf{display:flex;flex-wrap:wrap;gap:10px}
+  .crew{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;min-width:64px}
+  .crew .em{font-size:26px;line-height:1}
+  .crew .nm{font-size:9px;letter-spacing:.08em;color:var(--dim)}
+  .crew.egg{opacity:.45;filter:grayscale(.6)}
+  #mapPath{position:relative;display:flex;flex-direction:column;gap:8px}
+  .stop{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 12px;cursor:pointer;transition:.15s}
+  .stop:hover{border-color:var(--stroke)}
+  .stop .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:rgba(255,255,255,.1);color:var(--dim);flex:none}
+  .stop .em{font-size:24px;flex:none}
+  .stop .w{font-weight:800;letter-spacing:.14em;font-size:16px}
+  .stop .st{margin-left:auto;font-size:11px;color:var(--dim);letter-spacing:.08em;flex:none}
+  .stop.done{background:rgba(90,214,111,.1);border-color:rgba(90,214,111,.35)}
+  .stop.done .num{background:#5ad66f;color:#04220e}
+  .stop.done .st{color:#7dff9a}
+  .stop.next{border-color:var(--accent);background:rgba(255,207,63,.1);animation:stopPulse 1.4s ease-in-out infinite}
+  .stop.next .num{background:var(--accent);color:#1a1000}
+  @keyframes stopPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,207,63,.35)}50%{box-shadow:0 0 0 7px rgba(255,207,63,0)}}
+  .stop.locked{opacity:.45;cursor:default}
+  /* ---- tracing ---- */
+  #traceOverlay{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(2,3,10,.88);backdrop-filter:blur(6px)}
+  #traceOverlay.show{display:flex}
+  #traceCard{display:flex;flex-direction:column;gap:12px;align-items:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  #traceTop{display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between}
+  #traceLbl{font-size:17px;font-weight:700;letter-spacing:.04em}
+  #t-close{border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px}
+  #traceBarWrap{width:100%;height:10px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden}
+  #traceBar{height:100%;width:0%;background:linear-gradient(90deg,#ffcf3f,#5ad66f);border-radius:999px;transition:width .15s}
+  #traceCanvas{background:#fffdf6;border-radius:20px;box-shadow:0 16px 50px rgba(0,0,0,.55);touch-action:none;cursor:crosshair;max-width:86vw;max-height:58vh;max-height:58dvh}
+  #traceBtns{display:flex;gap:10px}
+  #traceBtns button{padding:11px 18px;font-size:14px;border-radius:999px}
+  #traceBtns button:disabled{opacity:.4;cursor:default}
+  #traceCard.flash #traceCanvas{animation:tflash .5s ease}
+  @keyframes tflash{0%{box-shadow:0 0 0 0 rgba(90,214,111,.9)}100%{box-shadow:0 0 0 40px rgba(90,214,111,0)}}
   #madefor{position:fixed;left:20px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--dim);background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px);pointer-events:none}
   #madefor b{color:var(--accent)}
   #progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:20;background:rgba(255,255,255,.08)}
   #progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:0 99px 99px 0;box-shadow:0 0 12px rgba(255,207,63,.7);transition:width .5s ease}
   body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #dock,body.ui-hidden #panelToggle,body.ui-hidden #madefor{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:158px;right:12px;width:226px;max-height:38vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}header{padding:14px 14px}#dockbtns button{padding:12px 18px;font-size:14px}}
+  @media(max-width:720px){#panel{top:auto;bottom:158px;right:12px;width:226px;max-height:38vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}header{padding:calc(14px + env(safe-area-inset-top)) 14px 14px}#dockbtns button{padding:12px 18px;font-size:14px}#traceCanvas{max-height:46vh}#traceLbl{font-size:14px}#traceBtns button{padding:10px 14px;font-size:12px}#traceCard{padding:10px;gap:8px}nav a{padding:8px 12px;font-size:11px}.btns{grid-template-columns:1fr 1fr}#wordGrid{gap:4px}.chip{min-width:0;padding:6px 9px;font-size:13px}#chips{gap:6px}}}
+  @media(max-width:380px){.btns{grid-template-columns:1fr}#panel{width:200px;bottom:150px}#mapCard{max-height:92vh}#wotdMain{font-size:24px}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 14px;font-size:12px}}
+  @media(hover:none){button:hover,.brand a:hover,#panelToggle:hover,.stop:hover{transform:none!important;filter:none}}
+  #panelToggle:active{transform:scale(.97)}
+  .brand a:active{transform:scale(.97)}
+  .stop:active{transform:scale(.98)}
+  @media(max-height:500px) and (orientation:landscape){#clue{font-size:38px}#clueWrap{padding:6px 16px}.slot{width:40px;height:48px;font-size:24px;border-radius:12px}.slot.word{font-size:15px;height:44px}#dock{gap:8px;bottom:calc(10px + env(safe-area-inset-bottom))}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 16px;font-size:13px}.brand p,.brand .rule,.brand nav{display:none}.brand h1{font-size:17px}header{padding-top:calc(8px + env(safe-area-inset-top))}#panel{top:auto;bottom:calc(110px + env(safe-area-inset-bottom));max-height:62vh;max-height:62dvh}#traceCanvas{max-height:52vh;max-height:52dvh}#mapCard{max-height:94vh;max-height:94dvh}}
+  @media(prefers-reduced-motion:reduce){#clue,.slot.next,.stop.next,#loader .bar i,#loader .rocket,#traceCard.flash #traceCanvas{animation:none!important}#bigmsg{transition:opacity .2s ease}}
 </style>
 </head>
 <body>
@@ -107,7 +165,7 @@
 <div id="vignette"></div>
 
 <header>
-  <div class="brand"><h1>AURY'S <span>WORD ROCKET</span></h1><p>3D SPELLING ADVENTURE · AGE 3+</p><div class="pilot">🚀 PILOT: AURY</div><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" class="active" title="You are here: Word Rocket">🚀 Words</a></nav></div>
+  <div class="brand"><h1>AURY'S <span>WORD ROCKET</span></h1><p>3D SPELLING ADVENTURE · AGE 3+</p><div class="pilot">🚀 PILOT: AURY</div><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" class="active" title="You are here: Word Rocket">🚀 Words</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
   <div id="chips">
     <div class="chip hero"><small>⭐ STARS</small><span id="stars">0</span></div>
     <div class="chip"><small>📝 WORDS</small><span id="words">0</span></div>
@@ -119,6 +177,7 @@
   <div class="btns">
     <button id="m-spell" class="on">✏️ Spell</button>
     <button id="m-letters">🔤 Letters</button>
+    <button id="b-trace">✍️ Trace</button>
     <button id="b-rhyme">👯 Rhyme</button>
     <button id="b-read">📖 Read</button>
     <button id="b-sounds">👂 Sounds</button>
@@ -152,12 +211,43 @@
 <div id="dock">
   <div id="clueWrap"><div id="clue">🐱</div></div>
   <div id="slots"></div>
-  <div id="dockbtns"><button id="d-hear">🔊 Hear it</button><button id="d-stretch">🐌 Stretch</button><button id="d-next">Next ➜</button></div>
+  <div id="dockbtns"><button id="d-hear">🔊 Hear it</button><button id="d-say">🎤 Say it!</button><button id="d-stretch">🐌 Stretch</button><button id="d-next">Next ➜</button><button id="d-map">🗺️ Map</button></div>
 </div>
 <div id="madefor">Made with 💛 for <b>AURY</b> · Aurelius</div>
 <div id="bigmsg"></div>
 <div id="toast"></div>
 <div id="err"></div>
+
+<div id="mapOverlay">
+  <div id="mapCard">
+    <div id="mapHead">
+      <div id="mapTitle">🗺️ READING ROAD</div>
+      <button id="m-close">✕</button>
+    </div>
+    <div id="mapScroll">
+      <div id="wotdCard">
+        <div id="wotdLabel">🎁 TODAY'S GIFT WORD</div>
+        <div id="wotdMain"><span id="wotdEmoji"></span><span id="wotdWord"></span></div>
+        <button id="wotdPlay">Play it ➜</button>
+      </div>
+      <div class="sec"><h2>🚀 MY CREW <small id="crewHint">(a new buddy hatches every 10 ⭐)</small></h2>
+        <div id="crewShelf"></div>
+      </div>
+      <div class="sec"><h2>🛤️ THE ROAD — tap any lit stop to play it again!</h2>
+        <div id="mapPath"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="traceOverlay">
+  <div id="traceCard">
+    <div id="traceTop"><span id="traceLbl">✍️ Trace the letter!</span><button id="t-close">✕</button></div>
+    <div id="traceBarWrap"><div id="traceBar"></div></div>
+    <canvas id="traceCanvas"></canvas>
+    <div id="traceBtns"><button id="t-clear">🧽 Clear</button><button id="t-hear">🔊 Sound</button><button id="t-next" disabled>Next ➜</button></div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -199,6 +289,7 @@
     {w:'LEG',e:'🦵',f:'Legs walk and kick! Whee!'}
   ];
   var PHONICS={A:'ah',B:'buh',C:'kuh',D:'duh',E:'eh',F:'fff',G:'guh',H:'huh',I:'ih',J:'juh',K:'kuh',L:'lll',M:'mmm',N:'nnn',O:'ah',P:'puh',Q:'kwuh',R:'rrr',S:'sss',T:'tuh',U:'uh',V:'vvv',W:'wuh',X:'ks',Y:'yuh',Z:'zzz'};
+  var LETTERWORDS={A:['Apple','🍎'],B:['Ball','⚽'],C:['Cat','🐱'],D:['Dog','🐶'],E:['Egg','🥚'],F:['Fish','🐟'],G:['Grapes','🍇'],H:['Hat','🎩'],I:['Ice cream','🍦'],J:['Juice','🧃'],K:['Kite','🪁'],L:['Lion','🦁'],M:['Moon','🌙'],N:['Nose','👃'],O:['Orange','🍊'],P:['Pig','🐷'],Q:['Queen','👑'],R:['Rocket','🚀'],S:['Sun','☀️'],T:['Tree','🌳'],U:['Umbrella','☂️'],V:['Van','🚐'],W:['Whale','🐳'],X:['Xylophone','🎼'],Y:['Yo-yo','🪀'],Z:['Zebra','🦓']};
   var TILECOLORS=['#ff5a5a','#ff9f2e','#ffcf3f','#5ad66f','#3fb9ff','#9a7bff','#ff7ad9','#2ed9c3'];
   var VOWELS='AEIOU',vowelMode=true;
   function tileColorFor(letter,k){
@@ -237,7 +328,7 @@
   try{ renderer=new THREE.WebGLRenderer({antialias:true}); }
   catch(e){ fail('WebGL unavailable: '+e.message); return; }
   renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5)); window.__maxAniso=renderer.capabilities.getMaxAnisotropy();
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;   renderer.toneMappingExposure=1.0;
   container.appendChild(renderer.domElement);
@@ -249,6 +340,12 @@
   var fill=new THREE.DirectionalLight(0xbfd4ff,0.35); fill.position.set(-4,2,9); scene.add(fill);
   var glowL=new THREE.PointLight(0xffcf3f,0.9,40); glowL.position.set(0,3,4); scene.add(glowL);
 
+  var starSprite=(function(){
+    var c=document.createElement('canvas'); c.width=c.height=64;
+    var x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.35,'rgba(255,255,255,0.7)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
+  })();
   function makeStars(n,rMin,rMax,size,op){
     var g=new THREE.BufferGeometry(),a=new Float32Array(n*3),cols=new Float32Array(n*3);
     var pal=[new THREE.Color(0xbfe0ff),new THREE.Color(0xffffff),new THREE.Color(0xffe3c0)];
@@ -258,7 +355,7 @@
       cols[i*3]=c.r; cols[i*3+1]=c.g; cols[i*3+2]=c.b; }
     g.setAttribute('position',new THREE.BufferAttribute(a,3));
     g.setAttribute('color',new THREE.BufferAttribute(cols,3));
-    var p=new THREE.Points(g,new THREE.PointsMaterial({size:size,vertexColors:true,transparent:true,opacity:op,depthWrite:false}));
+    var p=new THREE.Points(g,new THREE.PointsMaterial({size:size*1.7,map:starSprite,vertexColors:true,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
     scene.add(p); return p;
   }
   makeStars(900,45,170,0.6,0.8);
@@ -267,10 +364,11 @@
   var neb2=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(70,200,220,0.45)'),transparent:true,opacity:0.07,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
   neb2.scale.set(60,40,1); neb2.position.set(28,-8,-55); scene.add(neb2);
   function radialTex(inner){
-    var c=document.createElement('canvas'); c.width=c.height=128;
-    var x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+    var c=document.createElement('canvas'); c.width=c.height=256;
+    var x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);
     g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
-    x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c);
+    x.fillStyle=g; x.fillRect(0,0,256,256);
+    var t=new THREE.CanvasTexture(c); if(window.__maxAniso) t.anisotropy=window.__maxAniso; return t;
   }
   var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,207,63,0.5)'),transparent:true,opacity:0.35,blending:THREE.AdditiveBlending,depthWrite:false}));
   halo.scale.set(20,12,1); halo.position.set(0,1.6,-3); scene.add(halo);
@@ -340,8 +438,8 @@
   var tiles=[];
   var edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.22});
   function letterTexture(letter,bg){
-    var c=document.createElement('canvas'); c.width=384; c.height=384;
-    var x=c.getContext('2d'); x.scale(1.5,1.5);
+    var c=document.createElement('canvas'); c.width=512; c.height=512;
+    var x=c.getContext('2d'); x.scale(2,2);
     x.fillStyle=bg; x.fillRect(0,0,256,256);
     var gg=x.createLinearGradient(0,0,0,256);
     gg.addColorStop(0,'rgba(255,255,255,0.30)'); gg.addColorStop(0.45,'rgba(255,255,255,0.05)'); gg.addColorStop(1,'rgba(0,0,0,0.12)');
@@ -471,17 +569,38 @@
   function refreshWordsChip(){ var n=0; for(var k in doneSet){ if(doneSet.hasOwnProperty(k)) n++; } wordsEl.textContent=n+'/'+WORDS.length; updateProgress(); return n; }
   refreshWordsChip();
   function saveStars(){ try{ localStorage.setItem('kid-stars',String(stars)); }catch(e){} }
-  function addStars(n){ stars+=n; starsEl.textContent=stars; saveStars();
-    if(n>0){ var next=(Math.floor((stars-1)/25)+1)*25;
+  /* ---------- activity log (fuels the report card) ---------- */
+  var LOGKEY='aury-activity';
+  function dayKey(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function logActivity(fields){
+    try{
+      var log=JSON.parse(localStorage.getItem(LOGKEY)||'{}')||{};
+      var k=dayKey(),e=log[k]||{stars:0,taps:0,correct:0,words:0};
+      for(var f in fields){ if(fields.hasOwnProperty(f)) e[f]=(e[f]||0)+fields[f]; }
+      log[k]=e; localStorage.setItem(LOGKEY,JSON.stringify(log));
+    }catch(err){}
+  }
+  function addStars(n){ stars+=n; starsEl.textContent=stars; saveStars(); logActivity({stars:n});
+    if(n>0){
+      if(stars%100===0){ bigMsg('🌈 '+stars+' STARS!'); celebrateAt(-3,3,0); celebrateAt(3,3,0);
+        speakNow('Wow! '+stars+' stars! You are a superstar, '+pilotName()+'!',0.9,1.25); return; }
+      var hc=crewCount();
+      if(hc!==lastCrewCount&&lastCrewCount>=0&&hc>0){ var bud=CREW[hc-1];
+        bigMsg(bud[1]+' hatched!',1500); celebrateAt(-2,3,0);
+        speakNow('A new crew member! '+bud[0]+' joined your team!',0.95,1.3); }
+      lastCrewCount=hc;
+      var next=(Math.floor((stars-1)/25)+1)*25;
       if(stars===next){ showToast('🌈 '+stars+' stars total! Amazing!'); } } }
+  function pilotName(){ try{ return (localStorage.getItem('words-name')||'AURY').toUpperCase(); }catch(e){ return 'AURY'; } }
   var taps=0,correct=0;
-  function noteTap(ok){ taps++; if(ok) correct++; refreshAcc(); }
+  function noteTap(ok){ taps++; correct+=ok?1:0; refreshAcc(); logActivity({taps:1,correct:ok?1:0}); }
   function refreshAcc(){ var el=document.getElementById('acc'); if(el) el.textContent=taps?('🎯 '+Math.round(correct/taps*100)+'% · '+correct+'/'+taps+' taps'):'🎯 —'; }
   function showToast(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(toastH); toastH=setTimeout(function(){toast.classList.remove('show')},1800); }
   function bigMsg(t,ms){ bigmsg.textContent=t; bigmsg.classList.add('show'); setTimeout(function(){ bigmsg.classList.remove('show'); },ms||1400); }
   function tuneGood(){ blip(660,0.1); setTimeout(function(){ blip(880,0.15); },110); }
   var NOTES=[523.25,587.33,659.25,783.99,880.0,1046.5];
   function tuneNote(i){ blip(NOTES[i%NOTES.length],0.22); }
+  function tuneFanfare(){ blip(523.25,0.16); setTimeout(function(){ blip(659.25,0.16); },160); setTimeout(function(){ blip(783.99,0.2); },320); setTimeout(function(){ blip(1046.5,0.42); },500); }
   var AC=null;
   function blip(f,d){ try{
     if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
@@ -536,22 +655,33 @@
   function wordDone(){
     locked=true;
     var W=WORDS[wordIdx];
-    addStars(2); wordsDone++;
+    addStars(2); wordsDone++; logActivity({words:1});
     doneSet[W.w]=true; saveWords(); syncWordGrid();
-    celebrateAt(0,2.5,0);
-    haloPulse=1; bLoopV+=7; bJumpV=4.6;
-    clueAnim('dance',1750);
+    /* Beat 1 · absorb: tiles finish flying, music resolves, nothing else yet */
+    clueAnim('happy',900);
     tuneGood();
-    bigMsg(W.e+' '+W.w+'!');
     var spelled=W.w.split('').join('. ')+'. '+W.w+'!';
-    speakNow(spelled+'. Yay Aury! '+W.f,0.85,1.2);
-    showToast('⭐ +2 stars! '+W.f);
-    setTimeout(function(){ if(mode==='spell') newWord(wordIdx+1); },3600);
+    setTimeout(function(){
+      /* Beat 2 · name it: slow spell + gentle title card */
+      bigMsg(W.e+' '+W.w+'!',2600);
+      speakNow(spelled,0.78,1.2);
+      clueAnim('dance',1700);
+    },700);
+    setTimeout(function(){
+      /* Beat 3 · celebrate & release: confetti, fanfare, crew, then next */
+      celebrateAt(0,2.5,0);
+      haloPulse=1; bLoopV+=7; bJumpV=4.6;
+      tuneFanfare();
+      showToast('⭐ +2 stars! '+W.f);
+    },2600);
+    setTimeout(function(){ if(mode==='spell') newWord(wordIdx+1); },5200);
     var uq=refreshWordsChip();
-    if(uq>=WORDS.length){ setTimeout(function(){ bigMsg('🏆 ALL WORDS!'); speakNow('Aury, you spelled every single word! Aurelius means golden, and you are our golden reading superstar!',0.9,1.25); celebrateAt(-3,3,0); celebrateAt(3,3,0); },1900); }
-    else if(uq===5){ setTimeout(function(){ showToast('🏆 5 words! Golden Aury keeps shining!'); speakNow('Five words, Aury! Golden work!',0.9,1.25); },1900); }
-    else if(uq===10){ setTimeout(function(){ showToast('🏆 10 words! Aurelius means golden!'); speakNow('Ten words! Aurelius means golden, just like you!',0.9,1.25); },1900); }
-    else if(uq===20){ setTimeout(function(){ showToast('🏆 20 words! Superstar reader!'); },1900); }
+    if(uq>=WORDS.length){ setTimeout(function(){ bigMsg('🏆 ALL WORDS!',3200); speakNow('Aury, you spelled every single word! Aurelius means golden, and you are our golden reading superstar!',0.9,1.25); celebrateAt(-3,3,0); celebrateAt(3,3,0); },3400);
+      setTimeout(function(){ if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
+    else if(uq===5){ setTimeout(function(){ showToast('🏆 5 words! Golden Aury keeps shining!'); speakNow('Five words, Aury! Golden work!',0.9,1.25); },3400);
+      setTimeout(function(){ if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
+    else if(uq===10){ setTimeout(function(){ showToast('🏆 10 words! Aurelius means golden!'); speakNow('Ten words! Aurelius means golden, just like you!',0.9,1.25); },3400); }
+    else if(uq===20){ setTimeout(function(){ showToast('🏆 20 words! Superstar reader!'); },3400); }
   }
 
   var ray=new THREE.Raycaster();
@@ -667,12 +797,44 @@
     {t:'MY DOG CAN RUN',e:'🐶'},
     {t:'A BEE AND A BIRD',e:'🐝'},
     {t:'I SEE THE MOON',e:'🌙'},
-    {t:'THE PIG CAN RUN',e:'🐷'}
+    {t:'THE PIG CAN RUN',e:'🐷'},
+    {t:'I SEE THE CAT AND THE DOG',e:'🐱🐶',lvl:2},
+    {t:'THE BIRD CAN SEE THE SUN',e:'🐦☀️',lvl:2},
+    {t:'MY CAT AND MY DOG CAN RUN',e:'🐱🐶',lvl:2},
+    {t:'I LIKE THE SUN AND THE MOON',e:'☀️🌙',lvl:2},
+    {t:'THE FROG AND THE FISH CAN SWIM',e:'🐸🐟',lvl:2},
+    {t:'WE CAN SEE A BIG STAR',e:'⭐',lvl:2}
   ];
-  var readIdx=0,readNext=0,readWords=[];
+  var readNext=0,readWords=[],readLvl=1,SENT_DONE={},readDeck=[],readCur=null;
+  try{ SENT_DONE=JSON.parse(localStorage.getItem('aury-sents')||'{}')||{}; }catch(e){ SENT_DONE={}; }
+  try{ readLvl=parseInt(localStorage.getItem('aury-readlvl')||'1',10)||1; }catch(e){ readLvl=1; }
+  function saveReadProg(){ try{ localStorage.setItem('aury-sents',JSON.stringify(SENT_DONE)); localStorage.setItem('aury-readlvl',String(readLvl)); }catch(e){} }
+  function l1Count(){ var n=0; for(var i=0;i<SENTENCES.length;i++){ var s=SENTENCES[i]; if(!s.lvl&&SENT_DONE[s.t]) n++; } return n; }
+  function buildReadDeck(){
+    var pool=SENTENCES.filter(function(s){ return (s.lvl||1)===readLvl; });
+    shuffle(pool);
+    readDeck=pool; readIdx=0;
+  }
+  function curSentence(){ return readCur; }
+  function checkLevelUp(){
+    if(readLvl===1&&l1Count()>=4){
+      readLvl=2; saveReadProg(); buildReadDeck();
+      setTimeout(function(){
+        bigMsg('🌟 LEVEL 2!',3000);
+        tuneFanfare(); haloPulse=1; bLoopV+=7; celebrateAt(-2,3,0); celebrateAt(2,3,0);
+        speakNow('Wow! You unlocked Level two! Longer sentences! You are a real reader now!',0.9,1.25);
+        showToast('🌟 Level 2 unlocked — longer sentences!');
+      },3200);
+      return true;
+    }
+    return false;
+  }
+  var readIdx=0;
   function newRead(){
     locked=false;
-    var S=SENTENCES[readIdx%SENTENCES.length];
+    if(!readDeck.length) buildReadDeck();
+    if(readIdx>=readDeck.length){ buildReadDeck(); }
+    var S=readDeck[readIdx%readDeck.length]; readCur=S;
     readWords=S.t.split(' '); readNext=0;
     clueEl.textContent=S.e;
     clueEl.classList.remove('happy','sad','dance');
@@ -681,8 +843,9 @@
       for(var k=0;k<readWords.length;k++){ var t=makeTile(readWords[k],tileColorFor(readWords[k][0],k),1.0+readWords[k].length*0.45); t.userData.word=readWords[k]; }
       layoutTiles();
     });
-    speakNow('Tap each word and read with me!',0.9,1.2);
-    showToast('📖 Tap each word!');
+    var lvlNote=(readLvl>=2)?' Level '+readLvl+'!':'';
+    speakNow('Tap each word and read with me!'+lvlNote,0.9,1.2);
+    showToast('📖 Tap each word!'+(S.lvl?' ⭐ Level '+S.lvl:''));
   }
   function renderReadSlots(){
     slotsEl.innerHTML='';
@@ -702,16 +865,23 @@
       readNext++; renderReadSlots();
       if(readNext>=readWords.length){
         locked=true;
-        var S=SENTENCES[readIdx%SENTENCES.length];
+        var S=readCur;
+        SENT_DONE[S.t]=true; saveReadProg();
         setTimeout(function(){
           addStars(2);
+          clueAnim('happy',900);
+          speakNow(S.t+'.',0.75,1.2);
+        },550);
+        setTimeout(function(){
           celebrateAt(0,2.5,0); haloPulse=1; bLoopV+=7; bJumpV=4.6; clueAnim('dance',1750);
-          bigMsg('📖 '+S.t+'!');
-          speakNow(S.t+'. Yay! You read a sentence!',0.8,1.2);
+          tuneFanfare();
+          bigMsg('📖 '+S.t+'!',2600);
+          speakNow('Yay! You read a sentence!',0.85,1.2);
           showToast('📖 You read a sentence!');
           readIdx++;
-        },600);
-        setTimeout(function(){ if(mode==='read') newRead(); },4400);
+          checkLevelUp();
+        },2100);
+        setTimeout(function(){ if(mode==='read') newRead(); },5200);
       }
     } else {
       u.state='shake'; u.anim=0; bWob=0.7;
@@ -722,9 +892,11 @@
   }
 
   /* ---------- sounds engine: hear it, tap it ---------- */
-  var soundTarget=null,soundsRounds=0,soundTok=0;
+  var soundTarget=null,soundsRounds=0,soundTok=0,soundWrong=0;
+  var SOUND_ORDER=['S','A','T','I','P','N','C','K','E','H','R','M','D','G','O','U','L','F','B','J','Z','W','V','Y','Q','X'];
+  var soundPos=0;
   function newSounds(){
-    locked=false;
+    locked=false; soundWrong=0;
     document.getElementById('dock').style.display='flex';
     clueEl.textContent='👂';
     clueEl.classList.remove('happy','sad','dance');
@@ -738,9 +910,14 @@
   }
   function askSound(first){
     soundTok++;
-    var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    var nl=alpha[(Math.random()*26)|0];
-    if(nl===soundTarget) nl=alpha[(alpha.indexOf(nl)+7)%26];
+    var known={},i,j;
+    var nm=pilotName();
+    for(i=0;i<nm.length;i++) if(/[A-Z]/.test(nm[i])) known[nm[i]]=true;
+    for(var wkey in doneSet){ if(doneSet.hasOwnProperty(wkey)){ var ww=wkey.split(''); for(j=0;j<ww.length;j++) known[ww[j]]=true; } }
+    var lk=Object.keys(known),nl;
+    if(lk.length&&Math.random()<0.7){ nl=lk[(Math.random()*lk.length)|0]; }
+    else { nl=SOUND_ORDER[soundPos%SOUND_ORDER.length]; soundPos++; }
+    if(nl===soundTarget) nl=SOUND_ORDER[(SOUND_ORDER.indexOf(nl)+5)%SOUND_ORDER.length];
     soundTarget=nl;
     speakNow('Find '+PHONICS[nl]+'!',0.8,1.25);
     showToast(first?'👂 Listen... find “'+PHONICS[nl]+'”!':'👂 Find “'+PHONICS[nl]+'”!');
@@ -749,7 +926,7 @@
     var L=m.userData.letter;
     if(L===soundTarget){
       m.userData.state='fly'; m.userData.anim=0;
-      noteTap(true);
+      noteTap(true); soundWrong=0; clearHints();
       addStars(1);
       bSpinV+=7; clueAnim('happy',750); tuneNote(4); smallBurst(m.position);
       celebrateAt(m.position.x,m.position.y+1,m.position.z);
@@ -765,34 +942,41 @@
         askSound(false); },3000);
     } else {
       m.userData.state='shake'; m.userData.anim=0;
-      noteTap(false); bWob=0.7; clueAnim('sad',550);
+      noteTap(false); soundWrong++; bWob=0.7; clueAnim('sad',550);
+      if(soundWrong>=2) hintNeeded(soundTarget);
       speak(L+'. Hmm! Listen! '+PHONICS[soundTarget]+'!',0.9,1.2);
       showToast('Listen... “'+PHONICS[soundTarget]+'”! 👂');
     }
   }
 
-  /* ---------- sight engine: rapid recognition ---------- */
+  /* ---------- sight engine: word discrimination (3 choices) ---------- */
   var SIGHT=['THE','AND','A','I','SEE','MY','CAN','LIKE','GO','UP','ME','WE'];
-  var sightIdx=0,sightTok=0,sightStarred=false;
+  var sightIdx=0,sightTok=0,sightStarred=false,sightAnswered=false;
   function newSight(){
-    locked=false; sightTok++; sightStarred=false;
+    locked=false; sightTok++; sightStarred=false; sightAnswered=false;
     var w=SIGHT[sightIdx%SIGHT.length];
     document.getElementById('dock').style.display='flex';
     clueEl.textContent='👁️';
     clueEl.classList.remove('happy','sad','dance');
     slotsEl.innerHTML='';
     for(var q=0;q<w.length;q++){ var d=document.createElement('div'); d.className='slot next'; d.textContent='?'; slotsEl.appendChild(d); }
+    var pool=SIGHT.filter(function(x){ return x!==w; });
+    shuffle(pool);
+    var opts=shuffle([w,pool[0],pool[1]]);
     swapTiles(function(){
-      makeTile(w,'#9a7bff',1.0+w.length*0.45);
+      for(var k=0;k<opts.length;k++) makeTile(opts[k],'#9a7bff',1.0+opts[k].length*0.45);
       layoutTiles();
     });
-    speakNow('What does this say?',0.9,1.25);
-    showToast('👁️ Read it, then tap!');
+    speakNow('Which one says '+w+'?',0.85,1.25);
+    showToast('👁️ Find “'+w+'”!');
     var tok=sightTok;
-    setTimeout(function(){ if(mode!=='sight'||tok!==sightTok) return;
-      speak(w+'. '+w+'! Great reading!',0.85,1.2);
+    setTimeout(function(){
+      if(mode!=='sight'||tok!==sightTok||sightAnswered) return;
+      speakNow(w+'. '+w+'! Great trying!',0.85,1.2);
       renderSightSlots(w); clueAnim('happy',750);
-    },4000);
+      sightStarred=true;
+      setTimeout(function(){ if(mode==='sight'){ sightIdx++; newSight(); } },2800);
+    },6500);
   }
   function renderSightSlots(w){
     slotsEl.innerHTML='';
@@ -800,22 +984,30 @@
   }
   function sightTap(m){
     var w=SIGHT[sightIdx%SIGHT.length];
-    m.userData.state='jump'; m.userData.anim=0;
-    noteTap(true);
-    bSpinV+=5;
-    speakNow(w+'! Great reading!',0.9,1.2);
-    if(!sightStarred){ sightStarred=true; addStars(1);
-      clueAnim('happy',700);
-      renderSightSlots(w);
+    if(sightAnswered) return;
+    if(m.userData.letter===w){
+      sightAnswered=true;
+      m.userData.state='fly'; m.userData.anim=0;
+      noteTap(true);
+      tuneNote(3); smallBurst(m.position); bSpinV+=5;
+      renderSightSlots(w); clueAnim('happy',750);
+      if(!sightStarred){ sightStarred=true; addStars(1); }
+      speakNow(w+'! Great reading!',0.9,1.2);
       showToast('📖 '+w+'!');
-      setTimeout(function(){ if(mode==='sight'){ sightIdx++; newSight(); } },2600);
+      var tok=sightTok;
+      setTimeout(function(){ if(mode==='sight'&&tok===sightTok){ sightIdx++; newSight(); } },2600);
+    } else {
+      m.userData.state='shake'; m.userData.anim=0;
+      noteTap(false); bWob=0.7; clueAnim('sad',550);
+      speak(m.userData.letter+'. That says '+m.userData.letter+'. Find '+w+'!',0.9,1.2);
+      showToast('That says “'+m.userData.letter+'” — find “'+w+'”! 👂');
     }
   }
 
   /* ---------- first-sound engine: onset isolation ---------- */
-  var missTarget=null,missOnset=null;
+  var missTarget=null,missOnset=null,missWrong=0;
   function newMissing(){
-    locked=false;
+    locked=false; missWrong=0;
     var fams=rhymeFamilies(),keys=Object.keys(fams);
     missTarget=fams[keys[(Math.random()*keys.length)|0]][0];
     var safety=0;
@@ -841,7 +1033,7 @@
     var L=m.userData.letter;
     if(L===missOnset){
       m.userData.state='fly'; m.userData.anim=0;
-      noteTap(true);
+      noteTap(true); missWrong=0; clearHints();
       addStars(1);
       bSpinV+=7; clueAnim('happy',750); tuneNote(3);
       var W=missTarget.w;
@@ -853,11 +1045,175 @@
       setTimeout(function(){ if(mode==='missing') newMissing(); },3400);
     } else {
       m.userData.state='shake'; m.userData.anim=0;
-      noteTap(false); bWob=0.7; clueAnim('sad',550);
+      noteTap(false); missWrong++; bWob=0.7; clueAnim('sad',550);
+      if(missWrong>=2) hintNeeded(missOnset);
       speak(L+'. Hmm! Listen! '+PHONICS[missOnset]+'...!',0.9,1.2);
       showToast('Listen for the first sound! 👂');
     }
   }
+
+  /* ---------- trace engine: writing readiness ---------- */
+  var TRACE_SEQ=[],traceI=0,traceLetter='';
+  var traceS=0,glyphIdx=[],paintX=null,paintCv=null,lastPt=null,strokeOn=false,traceDone=false,traceAdv=null,traceMoves=0;
+  var guidePulse=0,guideBaseTime=-1,lastGuideRedraw=0;
+  var START_F={A:[0.05,0.95],B:[0.05,0.15],C:[0.95,0.3],D:[0.95,0.25],E:[0.05,0.2],F:[0.05,0.2],G:[0.95,0.5],H:[0.05,0.2],I:[0.5,0.15],J:[0.95,0.15],K:[0.05,0.2],L:[0.05,0.15],M:[0.05,0.95],N:[0.05,0.95],O:[0.15,0.3],P:[0.05,0.95],Q:[0.15,0.3],R:[0.05,0.95],S:[0.9,0.25],T:[0.5,0.15],U:[0.05,0.2],V:[0.05,0.15],W:[0.05,0.15],X:[0.05,0.15],Y:[0.05,0.15],Z:[0.05,0.15]};
+  function buildTraceSeq(){
+    TRACE_SEQ=[];
+    var nm=pilotName();
+    for(var i=0;i<nm.length;i++) if(/[A-Z]/.test(nm[i])) TRACE_SEQ.push(nm[i]);
+    var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    for(var j=0;j<alpha.length;j++) if(TRACE_SEQ.indexOf(alpha[j])<0) TRACE_SEQ.push(alpha[j]);
+  }
+  function sizeTrace(){
+    var cv=document.getElementById('traceCanvas');
+    var s=Math.min(innerWidth*0.86,innerHeight*0.58,520);
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.style.width=s+'px'; cv.style.height=s+'px';
+    cv.width=Math.round(s*dpr); cv.height=Math.round(s*dpr);
+    traceS=s;
+    var x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0);
+    paintCv=document.createElement('canvas'); paintCv.width=280; paintCv.height=280;
+    paintX=paintCv.getContext('2d');
+    paintX.lineCap='round'; paintX.lineJoin='round'; paintX.strokeStyle='#ff9f2e';
+    return x;
+  }
+  function drawTraceBase(x){
+    x.clearRect(0,0,traceS,traceS);
+    x.fillStyle='#fffdf6'; x.fillRect(0,0,traceS,traceS);
+    var mid=traceS*0.54;
+    x.strokeStyle='rgba(120,140,170,0.25)'; x.lineWidth=2;
+    x.beginPath(); x.moveTo(0,mid); x.lineTo(traceS,mid); x.stroke();
+    x.setLineDash([6,8]);
+    x.beginPath(); x.moveTo(0,mid-traceS*0.30); x.lineTo(traceS,mid-traceS*0.30); x.stroke();
+    x.beginPath(); x.moveTo(0,mid+traceS*0.30); x.lineTo(traceS,mid+traceS*0.30); x.stroke();
+    x.setLineDash([]);
+    x.save();
+    x.setLineDash([11,13]); x.lineWidth=3.5; x.strokeStyle='#9fb0c8';
+    x.font='900 '+Math.round(traceS*0.62)+'px Arial, sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+    x.strokeText(traceLetter,traceS/2,mid);
+    x.restore();
+    /* composite his strokes so redraws preserve them */
+    if(paintCv) x.drawImage(paintCv,0,0,traceS,traceS);
+    /* stroke guide: pulsing start dot + path hint */
+    if(glyphIdx.length){
+      var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9,i2,gi;
+      for(i2=0;i2<glyphIdx.length;i2++){ gi=glyphIdx[i2]; var gx=gi%280,gy=(gi/280)|0;
+        if(gx<bx0)bx0=gx; if(gx>bx1)bx1=gx; if(gy<by0)by0=gy; if(gy>by1)by1=gy; }
+      var sf=START_F[traceLetter]||[0.05,0.2];
+      var sxp=(bx0+(bx1-bx0)*sf[0])*(traceS/280), syp=(by0+(by1-by0)*sf[1])*(traceS/280);
+      var cxp=traceS/2, cyp=mid, dxp=cxp-sxp, dyp=cyp-syp, dl=Math.sqrt(dxp*dxp+dyp*dyp)||1;
+      var ext=dl+traceS*0.14;
+      var exx=sxp+dxp/dl*ext, eyy=syp+dyp/dl*ext;
+      x.save();
+      x.setLineDash([4,9]); x.lineWidth=2.5; x.strokeStyle='rgba(60,170,90,0.5)';
+      x.beginPath(); x.moveTo(sxp,syp); x.lineTo(exx,eyy); x.stroke();
+      x.setLineDash([]);
+      var gp=0.5+0.5*Math.sin(guidePulse*4);
+      x.fillStyle='rgba(60,170,90,'+(0.16+gp*0.22)+')';
+      x.beginPath(); x.arc(sxp,syp,26+gp*8,0,6.2832); x.fill();
+      x.fillStyle='#2ea44f';
+      x.beginPath(); x.arc(sxp,syp,17,0,6.2832); x.fill();
+      x.fillStyle='#fff'; x.font='900 19px Arial, sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+      x.fillText('1',sxp,syp+1);
+      x.restore();
+    }
+  }
+  function nextTraceLetter(){
+    traceLetter=TRACE_SEQ[traceI%TRACE_SEQ.length]; traceI++;
+    traceDone=false;
+    document.getElementById('traceLbl').textContent='✍️ Trace '+traceLetter+' · '+traceLetter+' is for '+LETTERWORDS[traceLetter][0]+' '+LETTERWORDS[traceLetter][1];
+    document.getElementById('t-next').disabled=true;
+    document.getElementById('traceBar').style.width='0%';
+    var off=document.createElement('canvas'); off.width=280; off.height=280;
+    var ox=off.getContext('2d');
+    ox.fillStyle='#000'; ox.font='900 216px Arial, sans-serif'; ox.textAlign='center'; ox.textBaseline='middle';
+    ox.fillText(traceLetter,140,152);
+    var img=ox.getImageData(0,0,280,280).data;
+    glyphIdx=[];
+    for(var yy=0;yy<280;yy+=2){ for(var xx=0;xx<280;xx+=2){ if(img[(yy*280+xx)*4+3]>100) glyphIdx.push(yy*280+xx); } }
+    var x=sizeTrace(); drawTraceBase(x);
+    speakNow('Trace the letter '+traceLetter+' with your finger! '+PHONICS[traceLetter],0.85,1.25);
+  }
+  function traceProgress(){
+    if(!glyphIdx.length||!paintX) return 0;
+    var img=paintX.getImageData(0,0,280,280).data,hit=0;
+    for(var i=0;i<glyphIdx.length;i++){ if(img[glyphIdx[i]*4+3]>60) hit++; }
+    return hit/glyphIdx.length;
+  }
+  function traceSuccessNow(){
+    traceDone=true;
+    document.getElementById('t-next').disabled=false;
+    document.getElementById('traceCard').classList.add('flash');
+    setTimeout(function(){ document.getElementById('traceCard').classList.remove('flash'); },600);
+    addStars(1); logActivity({traces:1});
+    var LW=LETTERWORDS[traceLetter];
+    speakNow('You traced '+traceLetter+'! '+traceLetter+' is for '+LW[0]+'! '+traceLetter+' says '+PHONICS[traceLetter]+'!',0.9,1.25);
+    clearTimeout(traceAdv);
+    traceAdv=setTimeout(function(){ if(mode==='trace') nextTraceLetter(); },2300);
+  }
+  function tracePoint(e){
+    var r=document.getElementById('traceCanvas').getBoundingClientRect();
+    return {x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+  function traceStroke(a,b){
+    var x=document.getElementById('traceCanvas').getContext('2d');
+    x.strokeStyle='rgba(255,159,46,0.95)'; x.lineWidth=16; x.lineCap='round'; x.lineJoin='round';
+    x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke();
+    var f=280/traceS;
+    paintX.lineWidth=20*f;
+    paintX.beginPath(); paintX.moveTo(a.x*f,a.y*f); paintX.lineTo(b.x*f,b.y*f); paintX.stroke();
+  }
+
+  /* ---------- reading road map ---------- */
+  var CREW=[['Chick','🐣'],['Turtle','🐢'],['Bunny','🐰'],['Fox','🦊'],['Panda','🐼'],['Owl','🦉'],['Octo','🐙'],['Unicorn','🦄'],['Dragon','🐲'],['Rocket','🚀'],['UFO','🛸'],['Rainbow','🌈']];
+  var lastCrewCount=-1;
+  function crewCount(){ return Math.min(CREW.length,Math.floor(stars/10)); }
+  function renderMap(){
+    var shelf=document.getElementById('crewShelf');
+    var have=crewCount();
+    shelf.innerHTML='';
+    for(var i=0;i<CREW.length;i++){
+      var d=document.createElement('div'); d.className='crew'+(i<have?'':' egg');
+      d.innerHTML='<span class="em">'+(i<have?CREW[i][1]:'🥚')+'</span><span class="nm">'+(i<have?CREW[i][0]:((i+1)*10)+'⭐')+'</span>';
+      shelf.appendChild(d);
+    }
+    var path=document.getElementById('mapPath');
+    path.innerHTML='';
+    var nextMarked=false;
+    for(var k=0;k<WORDS.length;k++){
+      var W=WORDS[k],isDone=!!doneSet[W.w];
+      var st=document.createElement('div');
+      var cls='stop '+(isDone?'done':(!nextMarked?'next':'locked'));
+      if(!isDone&&!nextMarked) nextMarked=true;
+      st.className=cls;
+      st.innerHTML='<span class="num">'+(isDone?'✓':(k+1))+'</span><span class="em">'+W.e+'</span><span class="w">'+W.w+'</span><span class="st">'+(isDone?'SPELLED!':(cls.indexOf('next')>=0?'▶ UP NEXT!':'✨ locked'))+'</span>';
+      if(isDone||cls.indexOf('next')>=0){
+        (function(idx){ st.addEventListener('click',function(){
+          document.getElementById('mapOverlay').classList.remove('show');
+          if(mode!=='spell') setMode('spell');
+          newWord(idx); hearWord();
+        }); })(k);
+      }
+      path.appendChild(st);
+    }
+    /* word of the day */
+    var now=new Date(),start=new Date(now.getFullYear(),0,0);
+    var doy=Math.floor((now-start)/86400000);
+    var wi=doy%WORDS.length,SW=WORDS[wi],wDone=!!doneSet[SW.w];
+    document.getElementById('wotdEmoji').textContent=SW.e;
+    var ww=document.getElementById('wotdWord'); ww.textContent=SW.w;
+    document.getElementById('wotdCard').classList.toggle('done',wDone);
+    document.getElementById('wotdLabel').textContent=wDone?'🎁 TODAY\'S WORD — DONE!':'🎁 TODAY\'S GIFT WORD';
+    document.getElementById('wotdPlay').textContent=wDone?'✓ Collected — play again':'Play it ➜';
+    document.getElementById('wotdPlay').onclick=function(){
+      document.getElementById('mapOverlay').classList.remove('show');
+      if(mode!=='spell') setMode('spell');
+      newWord(wi); hearWord();
+    };
+  }
+  function openMap(){ renderMap(); document.getElementById('mapOverlay').classList.add('show'); ac(); }
+  document.getElementById('d-map').addEventListener('click',openMap);
+  document.getElementById('m-close').addEventListener('click',function(){ document.getElementById('mapOverlay').classList.remove('show'); });
 
   /* ---------- modes ---------- */
   function setMode(mo){
@@ -869,6 +1225,14 @@
     document.getElementById('b-sounds').classList.toggle('on',mo==='sounds');
     document.getElementById('b-sight').classList.toggle('on',mo==='sight');
     document.getElementById('b-first').classList.toggle('on',mo==='missing');
+    document.getElementById('b-trace').classList.toggle('on',mo==='trace');
+    document.getElementById('traceOverlay').classList.toggle('show',mo==='trace');
+    if(mo==='trace'){
+      document.getElementById('dock').style.display='none';
+      if(!TRACE_SEQ.length) buildTraceSeq();
+      nextTraceLetter();
+      return;
+    }
     if(mo==='spell'){
       document.getElementById('dock').style.display='flex';
       newWord(wordIdx);
@@ -902,6 +1266,36 @@
   /* ---------- panel ---------- */
   document.getElementById('m-spell').addEventListener('click',function(){ setMode('spell'); });
   document.getElementById('m-letters').addEventListener('click',function(){ setMode('letters'); });
+  document.getElementById('b-trace').addEventListener('click',function(){ setMode(mode==='trace'?'spell':'trace'); });
+  var tcv=document.getElementById('traceCanvas');
+  tcv.addEventListener('pointerdown',function(e){ if(traceDone) return; e.preventDefault(); strokeOn=true; lastPt=tracePoint(e); try{ tcv.setPointerCapture(e.pointerId); }catch(err){} });
+  tcv.addEventListener('pointermove',function(e){
+    if(!strokeOn||traceDone) return; e.preventDefault();
+    var p=tracePoint(e); traceStroke(lastPt,p); lastPt=p;
+    traceMoves++;
+    if((traceMoves%3)===0){
+      var pr=traceProgress();
+      document.getElementById('traceBar').style.width=Math.round(Math.min(1,pr/0.72)*100)+'%';
+      if(pr>=0.72) traceSuccessNow();
+    }
+  });
+  function traceEnd(){ if(!strokeOn) return; strokeOn=false;
+    var pr=traceProgress();
+    document.getElementById('traceBar').style.width=Math.round(Math.min(1,pr/0.72)*100)+'%';
+    if(pr>=0.72&&!traceDone) traceSuccessNow(); }
+  tcv.addEventListener('pointerup',traceEnd);
+  tcv.addEventListener('pointercancel',traceEnd);
+  tcv.addEventListener('pointerleave',traceEnd);
+  document.getElementById('t-clear').addEventListener('click',function(){
+    paintX&&paintX.clearRect(0,0,280,280);
+    drawTraceBase(document.getElementById('traceCanvas').getContext('2d'));
+    traceDone=false; traceMoves=0;
+    document.getElementById('traceBar').style.width='0%';
+    document.getElementById('t-next').disabled=true;
+  });
+  document.getElementById('t-next').addEventListener('click',nextTraceLetter);
+  document.getElementById('t-close').addEventListener('click',function(){ setMode('spell'); });
+  document.getElementById('t-hear').addEventListener('click',function(){ if(traceLetter) speakNow(traceLetter+'. '+PHONICS[traceLetter]+'.',0.8,1.25); });
   document.getElementById('b-rhyme').addEventListener('click',function(){ setMode('rhyme'); });
   document.getElementById('b-read').addEventListener('click',function(){ setMode('read'); });
   document.getElementById('b-sight').addEventListener('click',function(){ setMode('sight'); });
@@ -924,7 +1318,7 @@
   document.getElementById('b-next').addEventListener('click',function(){ if(mode==='rhyme'){ newRhyme(); return; } if(mode==='read'){ readIdx++; newRead(); return; } if(mode==='sounds'){ askSound(false); return; } if(mode==='sight'){ sightIdx++; newSight(); return; } if(mode==='missing'){ newMissing(); return; } if(mode!=='spell') setMode('spell'); newWord(wordIdx+1); speakNow(WORDS[wordIdx].w.split('').join('. '),0.9,1.2); });
   function hearWord(){
     if(mode==='rhyme'&&rhymeTarget){ speakNow(rhymeTarget.w.split('').join('. ')+'. '+rhymeTarget.w+'! '+rhymeTarget.f,0.8,1.2); return; }
-    if(mode==='read'){ var S=SENTENCES[readIdx%SENTENCES.length]; speakNow(S.t+'. '+S.t+'!',0.75,1.2); return; }
+    if(mode==='read'&&readCur){ var S=readCur; speakNow(S.t+'. '+S.t+'!',0.75,1.2); return; }
     if(mode==='sounds'&&soundTarget){ speakNow('Find '+PHONICS[soundTarget]+'!',0.8,1.25); return; }
     if(mode==='sight'){ var w0=SIGHT[sightIdx%SIGHT.length]; speakNow(w0+'. '+w0+'!',0.8,1.2); return; }
     if(mode==='missing'&&missTarget){ speakNow(missTarget.w+' is missing its first sound! '+PHONICS[missOnset]+'...!',0.85,1.2); return; }
@@ -938,7 +1332,7 @@
     var w=null;
     if(mode==='spell') w=WORDS[wordIdx].w;
     else if(mode==='rhyme'&&rhymeTarget) w=rhymeTarget.w;
-    else if(mode==='read') w=SENTENCES[readIdx%SENTENCES.length].t;
+    else if(mode==='read'&&readCur) w=readCur.t;
     else if(mode==='missing'&&missTarget) w=missTarget.w;
     else if(mode==='sight') w=SIGHT[sightIdx%SIGHT.length];
     if(!w){ showToast('Pick a word first! 📖'); return; }
@@ -980,6 +1374,7 @@
   }
   WORDS.forEach(function(W,i){ addWordButton(W,i); });
   refreshWordsChip();
+  if(readLvl===1&&l1Count()>=4){ readLvl=2; saveReadProg(); }
   document.getElementById('b-name').addEventListener('click',function(){
     var nm=(document.getElementById('nameInput').value||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,8);
     if(nm.length<2){ showToast('Type a name first! ✏️'); return; }
@@ -1008,6 +1403,8 @@
   function animate(){
     requestAnimationFrame(animate);
     var rawDt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+    guidePulse+=rawDt;
+    if(mode==='trace'&&t-lastGuideRedraw>0.15){ lastGuideRedraw=t; drawTraceBase(document.getElementById('traceCanvas').getContext('2d')); }
     if(autoDrift&&!dragging) tYaw+=rawDt*0.06;
 
     var faceYaw=Math.atan2(camera.position.x-target.x,camera.position.z-target.z);

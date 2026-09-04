@@ -79,7 +79,7 @@
   body.kid #hint{font-size:13px}
   body.kid button{font-size:13px}
   body.kid .grown{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:70px;right:12px;width:230px;max-height:46vh}#hint{display:none}.chip:nth-child(3){display:none}}
+  @media(max-width:720px){#panel{top:auto;bottom:70px;right:12px;width:230px;max-height:46vh}#hint{display:none}.chip:nth-child(3){display:none}.brand a{padding:5px 9px;font-size:10px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -88,7 +88,7 @@
 <div id="vignette"></div>
 
 <header>
-  <div class="brand"><h1>SOLAR <span>SYSTEM</span></h1><p>SCALE-MODEL · 8 PLANETS · REAL PERIODS OPTION</p><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" class="active" title="You are here: Solar System">🪐 Solar</a><a href="words.html" title="Aury's Word Rocket">🚀 Words</a></nav></div>
+  <div class="brand"><h1>SOLAR <span>SYSTEM</span></h1><p>SCALE-MODEL · 8 PLANETS · REAL PERIODS OPTION</p><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" class="active" title="You are here: Solar System">🪐 Solar</a><a href="words.html" title="Aury's Word Rocket">🚀 Words</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
   <div id="chips">
     <div class="chip"><small>FPS</small><span id="fps">—</span></div>
     <div class="chip"><small>WARP</small><span id="chipWarp">1×</span></div>
@@ -188,7 +188,7 @@
   try{ renderer=new THREE.WebGLRenderer({antialias:true}); }
   catch(e){ fail('WebGL unavailable: '+e.message); return; }
   renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5)); window.__maxAniso=renderer.capabilities.getMaxAnisotropy();
   renderer.shadowMap.enabled=false;
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
@@ -199,6 +199,12 @@
   scene.add(new THREE.AmbientLight(0x8a93b8,0.5));
   var sunLight=new THREE.PointLight(0xfff2d8,2.4,220); scene.add(sunLight);
 
+  var starSprite=(function(){
+    var c=document.createElement('canvas'); c.width=c.height=64;
+    var x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.35,'rgba(255,255,255,0.7)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
+  })();
   function makeStars(n,rMin,rMax,size,color,op){
     var g=new THREE.BufferGeometry(),a=new Float32Array(n*3),cols=new Float32Array(n*3);
     var pal=[new THREE.Color(color),new THREE.Color(0xffffff),new THREE.Color(0xbcd2ff),new THREE.Color(0xffe3c0)];
@@ -208,11 +214,11 @@
       cols[i*3]=c.r; cols[i*3+1]=c.g; cols[i*3+2]=c.b; }
     g.setAttribute('position',new THREE.BufferAttribute(a,3));
     g.setAttribute('color',new THREE.BufferAttribute(cols,3));
-    var p=new THREE.Points(g,new THREE.PointsMaterial({size:size,vertexColors:true,transparent:true,opacity:op,depthWrite:false}));
+    var p=new THREE.Points(g,new THREE.PointsMaterial({size:size,map:starSprite,vertexColors:true,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
     scene.add(p); return p;
   }
-  var stars1=makeStars(1500,90,380,0.9,0xbfe0ff,0.85);
-  var stars2=makeStars(400,80,300,1.5,0xffffff,0.6);
+  var stars1=makeStars(1500,90,380,1.5,0xbfe0ff,0.9);
+  var stars2=makeStars(400,80,300,2.6,0xffffff,0.7);
   /* milky way band: dense faint points along a tilted great circle */
   var band=(function(){
     var n=900,g=new THREE.BufferGeometry(),a=new Float32Array(n*3),cols=new Float32Array(n*3);
@@ -225,22 +231,23 @@
     g.setAttribute('position',new THREE.BufferAttribute(a,3));
     g.setAttribute('color',new THREE.BufferAttribute(cols,3));
     var grp=new THREE.Group();
-    grp.add(new THREE.Points(g,new THREE.PointsMaterial({size:0.8,vertexColors:true,transparent:true,opacity:0.55,depthWrite:false})));
+    grp.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.3,map:starSprite,vertexColors:true,transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending})));
     grp.rotation.x=1.05; grp.rotation.z=0.25; scene.add(grp); return grp;
   })();
 
   function radialTex(inner){
-    var c=document.createElement('canvas'); c.width=c.height=128;
-    var x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+    var c=document.createElement('canvas'); c.width=c.height=256;
+    var x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);
     g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
-    x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c);
+    x.fillStyle=g; x.fillRect(0,0,256,256);
+    var t=new THREE.CanvasTexture(c); if(window.__maxAniso) t.anisotropy=window.__maxAniso; return t;
   }
 
   /* ---------- procedural textures (no external assets) ---------- */
   function canvasTex(w,h,draw){
     var c=document.createElement('canvas'); c.width=w; c.height=h;
     draw(c.getContext('2d'),w,h);
-    return new THREE.CanvasTexture(c);
+    var t=new THREE.CanvasTexture(c); if(window.__maxAniso) t.anisotropy=window.__maxAniso; return t;
   }
   function speckle(x,W,H,n,colors,rMin,rMax,alpha){
     for(var i=0;i<n;i++){ x.globalAlpha=alpha*(0.35+Math.random()*0.65); x.fillStyle=colors[(Math.random()*colors.length)|0];
@@ -260,15 +267,15 @@
   }
   function noiseTex(base,colors,w,h,n,alpha){ return canvasTex(w,h,function(x,W,H){
     x.fillStyle=base; x.fillRect(0,0,W,H); speckle(x,W,H,n,colors,1,5,alpha); }); }
-  function mercuryTex(){ return noiseTex('#9a8d82',['#6f6459','#b5a894','#7d7268'],256,128,700,0.55); }
-  function venusTex(){ return canvasTex(256,128,function(x,W,H){
+  function mercuryTex(){ return noiseTex('#9a8d82',['#6f6459','#b5a894','#7d7268'],512,256,1600,0.55); }
+  function venusTex(){ return canvasTex(512,256,function(x,W,H){
     x.fillStyle='#dfb973'; x.fillRect(0,0,W,H);
     wavyBands(x,W,H,[
       {y0:0.10,y1:0.35,color:'#f0d9a8',alpha:0.5,wob:4,seed:1},
       {y0:0.40,y1:0.60,color:'#c9a05e',alpha:0.45,wob:4,seed:2},
       {y0:0.62,y1:0.90,color:'#f0d9a8',alpha:0.5,wob:4,seed:3}]);
     speckle(x,W,H,120,['#fff3d9'],2,7,0.2); }); }
-  function earthTex(){ return canvasTex(256,128,function(x,W,H){
+  function earthTex(){ return canvasTex(512,256,function(x,W,H){
     var g=x.createLinearGradient(0,0,0,H);
     g.addColorStop(0,'#0a2a6e'); g.addColorStop(0.5,'#0d4fa8'); g.addColorStop(1,'#0a2a6e');
     x.fillStyle=g; x.fillRect(0,0,W,H);
@@ -279,13 +286,13 @@
     x.globalAlpha=0.95; x.fillStyle='#eef4fa';
     x.fillRect(0,0,W,6); x.fillRect(0,H-7,W,7);
     x.globalAlpha=1; speckle(x,W,H,120,['#ffffff'],1,2,0.12); }); }
-  function marsTex(){ return canvasTex(256,128,function(x,W,H){
+  function marsTex(){ return canvasTex(512,256,function(x,W,H){
     x.fillStyle='#b85a36'; x.fillRect(0,0,W,H);
     speckle(x,W,H,40,['#8a3b28','#7a3325'],10,34,0.5);
     speckle(x,W,H,300,['#d98a5f','#c9713f'],1,4,0.35);
     x.globalAlpha=0.95; x.fillStyle='#f2ece2'; x.fillRect(0,0,W,7); x.fillRect(0,H-9,W,9);
     x.globalAlpha=1; }); }
-  function jupiterTex(){ return canvasTex(512,256,function(x,W,H){
+  function jupiterTex(){ return canvasTex(1024,512,function(x,W,H){
     x.fillStyle='#c9a26f'; x.fillRect(0,0,W,H);
     wavyBands(x,W,H,[
       {y0:0.02,y1:0.14,color:'#8a5a3b',alpha:0.55,wob:2,seed:1},
@@ -301,7 +308,7 @@
     x.globalAlpha=0.7; x.fillStyle='#e08a63';
     x.beginPath(); x.ellipse(W*0.68,H*0.63,W*0.032,H*0.045,0,0,6.29); x.fill();
     x.globalAlpha=1; speckle(x,W,H,500,['#ffffff','#7a4e33'],1,3,0.15); }); }
-  function saturnTex(){ return canvasTex(512,256,function(x,W,H){
+  function saturnTex(){ return canvasTex(1024,512,function(x,W,H){
     x.fillStyle='#ddc69c'; x.fillRect(0,0,W,H);
     wavyBands(x,W,H,[
       {y0:0.05,y1:0.25,color:'#c9ad7d',alpha:0.5,wob:2,seed:1},
@@ -310,13 +317,13 @@
       {y0:0.60,y1:0.80,color:'#efe0bd',alpha:0.6,wob:2.5,seed:4},
       {y0:0.80,y1:0.97,color:'#c2a173',alpha:0.5,wob:2,seed:5}]);
     speckle(x,W,H,300,['#ffffff'],1,3,0.1); }); }
-  function uranusTex(){ return canvasTex(256,128,function(x,W,H){
+  function uranusTex(){ return canvasTex(512,256,function(x,W,H){
     x.fillStyle='#9fe3de'; x.fillRect(0,0,W,H);
     wavyBands(x,W,H,[
       {y0:0.2,y1:0.45,color:'#ffffff',alpha:0.16,wob:3,seed:1},
       {y0:0.55,y1:0.8,color:'#7fc9c4',alpha:0.2,wob:3,seed:2}]);
     speckle(x,W,H,80,['#ffffff'],1,3,0.08); }); }
-  function neptuneTex(){ return canvasTex(256,128,function(x,W,H){
+  function neptuneTex(){ return canvasTex(512,256,function(x,W,H){
     x.fillStyle='#3b63d8'; x.fillRect(0,0,W,H);
     wavyBands(x,W,H,[
       {y0:0.15,y1:0.3,color:'#2c4cab',alpha:0.5,wob:2.5,seed:1},
@@ -328,11 +335,11 @@
   function sunTex(){ return canvasTex(256,128,function(x,W,H){
     x.fillStyle='#ffb52e'; x.fillRect(0,0,W,H);
     speckle(x,W,H,1400,['#ff8a1e','#ffd75e','#ff9a2e'],1,3,0.5); }); }
-  function cloudTex(){ return canvasTex(256,128,function(x,W,H){
+  function cloudTex(){ return canvasTex(512,256,function(x,W,H){
     x.clearRect(0,0,W,H);
     speckle(x,W,H,90,['#ffffff'],6,22,0.5);
     speckle(x,W,H,200,['#ffffff'],2,6,0.35); }); }
-  function saturnRingTex(){ return canvasTex(256,256,function(x,W,H){
+  function saturnRingTex(){ return canvasTex(512,512,function(x,W,H){
     x.clearRect(0,0,W,H);
     var cx=W/2,cy=H/2,rOut=W*0.5,rIn=W*0.5*(1.25/2.15);
     for(var r=rIn;r<rOut;r+=1){
@@ -354,6 +361,15 @@
       fragmentShader:'varying vec3 vN; uniform vec3 glowColor; uniform float glowStrength; void main(){ float i=pow(max(0.0,0.68-dot(vN,vec3(0.0,0.0,1.0))),3.0); gl_FragColor=vec4(glowColor,1.0)*i*glowStrength; }',
       side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false});
   }
+  function plutoTex(){ return canvasTex(512,256,function(x,W,H){
+    x.fillStyle='#b39272'; x.fillRect(0,0,W,H);
+    speckle(x,W,H,600,['#8a6d52','#c9ab86','#a0805f'],2,8,0.4);
+    var cx0=W*0.62,cy0=H*0.56,r=W*0.032;
+    x.globalAlpha=0.95; x.fillStyle='#f2e3cf';
+    x.beginPath(); x.arc(cx0-r*0.9,cy0,r,0,6.2832); x.fill();
+    x.beginPath(); x.arc(cx0+r*0.9,cy0,r,0,6.2832); x.fill();
+    x.beginPath(); x.moveTo(cx0-r*1.8,cy0+r*0.45); x.lineTo(cx0+r*1.8,cy0+r*0.45); x.lineTo(cx0,cy0+r*2.7); x.closePath(); x.fill();
+    x.globalAlpha=1; }); }
   function planetSkin(name){
     switch(name){
       case 'Mercury': return {map:mercuryTex(),gas:false};
@@ -364,6 +380,7 @@
       case 'Saturn': return {map:saturnTex(),gas:true};
       case 'Uranus': return {map:uranusTex(),gas:true};
       case 'Neptune': return {map:neptuneTex(),gas:true};
+      case 'Pluto': return {map:plutoTex(),gas:false};
       default: return {};
     }
   }
@@ -373,11 +390,12 @@
     {name:'Mercury', color:0x9c8e84, radius:0.22, au:0.39,  periodY:0.24,  rot:0.5,  diam:'4,879 km',  year:'88 days',   day:'59 days',   moons:0, blurb:'Swift iron-hearted rock, scorched by day, frozen by night.'},
     {name:'Venus',   color:0xe8c47a, radius:0.40, au:0.72,  periodY:0.62,  rot:-0.25, diam:'12,104 km', year:'225 days',  day:'243 days ↺',moons:0, blurb:'Cloud-wrapped furnace. Hottest surface in the system.'},
     {name:'Earth',   color:0x3fa9ff, radius:0.43, au:1.00,  periodY:1.00,  rot:1.4,   diam:'12,742 km', year:'365.25 days',day:'23.9 hrs',  moons:1, blurb:'The only known world with oceans, oxygen and you.'},
-    {name:'Mars',    color:0xff6b35, radius:0.31, au:1.52,  periodY:1.88,  rot:1.3,   diam:'6,779 km',  year:'687 days',  day:'24.6 hrs',  moons:2, blurb:'Rust-red desert hosting Olympus Mons, tallest volcano.'},
-    {name:'Jupiter', color:0xd8a06a, radius:1.15, au:5.20,  periodY:11.86, rot:2.6,   diam:'139,820 km',year:'11.9 yrs',   day:'9.9 hrs',   moons:95,blurb:'Giant. The Great Red Spot is a storm wider than Earth.'},
-    {name:'Saturn',  color:0xe6cf9e, radius:0.95, au:9.58,  periodY:29.45, rot:2.4,   diam:'116,460 km',year:'29.4 yrs',   day:'10.7 hrs',  moons:146,blurb:'Ringed jewel — rings are billions of ice shards.'},
+    {name:'Mars',    color:0xff6b35, radius:0.31, au:1.52,  periodY:1.88,  rot:1.3,   diam:'6,779 km',  year:'687 days',  day:'24.6 hrs',  moons:2, moonsShow:2, blurb:'Rust-red desert hosting Olympus Mons, tallest volcano.'},
+    {name:'Jupiter', color:0xd8a06a, radius:1.15, au:5.20,  periodY:11.86, rot:2.6,   diam:'139,820 km',year:'11.9 yrs',   day:'9.9 hrs',   moons:95,moonsShow:4, blurb:'Giant. The Great Red Spot is a storm wider than Earth.'},
+    {name:'Saturn',  color:0xe6cf9e, radius:0.95, au:9.58,  periodY:29.45, rot:2.4,   diam:'116,460 km',year:'29.4 yrs',   day:'10.7 hrs',  moons:146,moonsShow:1, blurb:'Ringed jewel — rings are billions of ice shards.'},
     {name:'Uranus',  color:0x8ef1e8, radius:0.60, au:19.2,  periodY:84.0,  rot:-1.6,  diam:'50,724 km', year:'84 yrs',     day:'17.2 hrs ↺',moons:28,blurb:'Ice giant tipped on its side, rolling around the Sun.'},
-    {name:'Neptune', color:0x4f7bff, radius:0.58, au:30.1,  periodY:164.8, rot:1.7,   diam:'49,244 km', year:'164.8 yrs',  day:'16.1 hrs',  moons:16,blurb:'Windiest world — supersonic methane storms, deep blue.'}
+    {name:'Neptune', color:0x4f7bff, radius:0.58, au:30.1,  periodY:164.8, rot:1.7,   diam:'49,244 km', year:'164.8 yrs',  day:'16.1 hrs',  moons:16,blurb:'Windiest world — supersonic methane storms, deep blue.'},
+    {name:'Pluto',   color:0xc9a689, radius:0.18, au:39.5,  periodY:248.0, rot:1.0,   diam:'2,377 km',  year:'248 yrs',    day:'6.4 days',  moons:5, blurb:'A tiny dwarf planet with a giant heart on its belly!'}
   ];
   var SUN_R=3;
   function baseDist(au){ return 5.6+au*0.95; }
@@ -481,13 +499,25 @@
     if(p.name==='Venus'){
       mesh.add(new THREE.Mesh(new THREE.SphereGeometry(p.radius*1.18,32,32),atmosphereMat(0xe8c47a,0.55)));
     }
+    if(p.moonsShow){
+      rec.moons=[];
+      var msz=(p.name==='Mars')?0.045:((p.name==='Saturn')?0.1:0.075);
+      var mcol=(p.name==='Saturn')?0xd8b06a:0xb9bdc6;
+      var msp=(p.name==='Mars')?2.2:0.9;
+      for(var mi=0;mi<p.moonsShow;mi++){
+        var mm=new THREE.Mesh(new THREE.SphereGeometry(msz*(0.75+Math.random()*0.5),12,12),
+          new THREE.MeshStandardMaterial({color:mcol,roughness:0.95}));
+        mm.visible=false; scene.add(mm);
+        rec.moons.push({m:mm,r:p.radius*1.9+mi*p.radius*0.85,sp:msp*(0.7+Math.random()*0.6),a:Math.random()*6.28});
+      }
+    }
     if(p.name==='Earth'){
       var cl=new THREE.Mesh(new THREE.SphereGeometry(p.radius*1.03,36,36),
         new THREE.MeshStandardMaterial({map:cloudTex(),transparent:true,opacity:0.8,depthWrite:false}));
       mesh.add(cl); rec.clouds=cl;
       mesh.add(new THREE.Mesh(new THREE.SphereGeometry(p.radius*1.22,36,36),atmosphereMat(0x4d9fff,1.0)));
       var moon=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,16),
-        new THREE.MeshStandardMaterial({map:noiseTex('#b9bdc6',['#8a8f99','#d5d9e0'],128,64,160,0.6),roughness:0.9}));
+        new THREE.MeshStandardMaterial({map:noiseTex('#b9bdc6',['#8a8f99','#d5d9e0'],256,128,400,0.6),roughness:0.9}));
       moon.userData={label:'Moon'}; scene.add(moon); rec.moon=moon;
     }
     bodies.push(rec);
@@ -514,7 +544,7 @@
       a[i*3]=Math.cos(th)*r; a[i*3+1]=(Math.random()-0.5)*0.8; a[i*3+2]=Math.sin(th)*r; }
     g.setAttribute('position',new THREE.BufferAttribute(a,3));
     var grp=new THREE.Group();
-    grp.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x9a8a72,size:0.13,transparent:true,opacity:0.7,depthWrite:false})));
+    grp.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x9a8a72,size:0.2,map:starSprite,transparent:true,opacity:0.75,depthWrite:false})));
     scene.add(grp); return grp;
   })();
 
@@ -574,9 +604,10 @@
     Jupiter:'Hi! I am Jupiter! I am the BIGGEST planet! Big and stripey!',
     Saturn:'Hi! I am Saturn! Look at my beautiful rings! Can you count them?',
     Uranus:'Hi! I am Uranus! I am light blue, and I roll around on my side! Wheee!',
-    Neptune:'Hi! I am Neptune! I am dark blue and super windy! Whoosh!'
+    Neptune:'Hi! I am Neptune! I am dark blue and super windy! Whoosh!',
+    Pluto:'Hi! I am Pluto! I am a tiny dwarf planet, and look! I have a big heart on my belly!'
   };
-  var KIDCOLORS={Sun:'yellow',Mercury:'gray',Venus:'yellow',Earth:'blue and green',Mars:'red',Jupiter:'orange and stripey',Saturn:'gold with rings',Uranus:'light blue',Neptune:'dark blue'};
+  var KIDCOLORS={Sun:'yellow',Mercury:'gray',Venus:'yellow',Earth:'blue and green',Mars:'red',Jupiter:'orange and stripey',Saturn:'gold with rings',Uranus:'light blue',Neptune:'dark blue',Pluto:'brown with a heart'};
   var kidMode=false,voiceOn=true;
   var quiz={active:false,kind:null,target:null,ask:'',stars:0};
   var tour={active:false,idx:-1,timer:0};
@@ -599,7 +630,16 @@
   var sessionStars=0;
   try{ bestStars=parseInt(localStorage.getItem('nebula-stars-best')||'0',10)||0; }catch(e){}
   function walletStars(){ var v=0; try{ v=parseInt(localStorage.getItem('kid-stars')||'0',10)||0; }catch(e){} return v; }
-  function pushWallet(n){ try{ localStorage.setItem('kid-stars',String(walletStars()+n)); }catch(e){} }
+  function pushWallet(n){ var before=walletStars(),after=before+n;
+    try{
+      localStorage.setItem('kid-stars',String(after));
+      var k=function(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }();
+      var log=JSON.parse(localStorage.getItem('aury-activity')||'{}')||{};
+      var e=log[k]||{stars:0,taps:0,correct:0,words:0};
+      e.stars+=n; e.taps+=n; e.correct+=n;
+      log[k]=e; localStorage.setItem('aury-activity',JSON.stringify(log));
+    }catch(e){}
+    if(Math.floor(after/100)>Math.floor(before/100)) showToast('🌈 '+Math.floor(after/100)*100+' stars in the wallet! Amazing!'); }
   function saveBest(){
     if(quiz.stars>bestStars){
       var firstRecord=(bestStars<3);
@@ -609,7 +649,7 @@
       if(!firstRecord) showToast('🏆 New record: '+bestStars+' stars!');
     }
   }
-  var TOURORDER=['Sun','Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune'];
+  var TOURORDER=['Sun','Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
   var celeb={mesh:null,t:1};
   var chipStars=document.getElementById('chipStars');
   var quizbar=document.getElementById('quizbar'),quiztext=document.getElementById('quiztext');
@@ -786,7 +826,7 @@
   function clearFocus(){ focusName=null; targetGoal=null; chipFocus.textContent='FREE'; syncFocusGrid(); infocard.style.display='none'; }
   function focusedRec(){ for(var i=0;i<bodies.length;i++) if(bodies[i].data.name===focusName) return bodies[i]; return null; }
 
-  var SUN_INFO={name:'Sol',diam:'1,392,700 km',au:'—',year:'230M yrs / galaxy',day:'~27 days',moons:'8 planets',blurb:'G-type star holding 99.86% of the system\u2019s mass.'};
+  var SUN_INFO={name:'Sol',diam:'1,392,700 km',au:'—',year:'230M yrs / galaxy',day:'~27 days',moons:'9 worlds!',blurb:'G-type star holding 99.86% of the system\u2019s mass.'};
   function renderInfo(){
     var d=null,isSun=(focusName==='Sun');
     if(isSun) d=SUN_INFO;
@@ -879,6 +919,7 @@
     if(k==='g'){ quiz.active?stopQuiz():startQuiz(); }
     var n=parseInt(k,10);
     if(n>=1&&n<=8) focusBody(order[n-1]);
+    if(k==='9') focusBody('Pluto');
   });
 
   /* ---------- panel wiring ---------- */
@@ -959,6 +1000,9 @@
       b.mesh.position.set(Math.cos(b.angle)*R,0,Math.sin(b.angle)*R);
       b.mesh.scale.setScalar(sizeBoost);
       b.mesh.rotation.y+=dt*warp*b.data.rot*0.4;
+      if(b.moons&&showMoons){ for(var q2=0;q2<b.moons.length;q2++){ var mo=b.moons[q2];
+        mo.m.visible=true; mo.a+=dt*warp*mo.sp;
+        mo.m.position.set(b.mesh.position.x+Math.cos(mo.a)*mo.r*sizeBoost,b.mesh.position.y+Math.sin(mo.a*1.7)*0.1,b.mesh.position.z+Math.sin(mo.a)*mo.r*sizeBoost); } }
       if(b.moon&&showMoons){
         b.moonAngle+=dt*warp*1.4;
         b.moon.position.set(b.mesh.position.x+Math.cos(b.moonAngle)*0.85*sizeBoost,b.mesh.position.y+0.15,b.mesh.position.z+Math.sin(b.moonAngle)*0.85*sizeBoost);

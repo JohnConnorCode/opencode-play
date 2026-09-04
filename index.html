@@ -65,7 +65,7 @@
   #toast.show{opacity:1}
   #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
   body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #hint,body.ui-hidden #infocard,body.ui-hidden #panelToggle{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:70px;right:12px;width:228px;max-height:46vh}#chips .chip:nth-child(3){display:none}#hint{display:none}}
+  @media(max-width:720px){#panel{top:auto;bottom:70px;right:12px;width:228px;max-height:46vh}#chips .chip:nth-child(3){display:none}#hint{display:none}.brand a{padding:5px 9px;font-size:10px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -74,7 +74,7 @@
 <div id="vignette"></div>
 
 <header>
-  <div class="brand"><h1>NEBULA <span>CORE</span></h1><p>REALTIME · WEBGL · R128</p><div class="rule"></div><nav><a href="index.html" class="active" title="You are here: Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" title="Aury's Word Rocket">🚀 Words</a></nav></div>
+  <div class="brand"><h1>NEBULA <span>CORE</span></h1><p>REALTIME · WEBGL · R128</p><div class="rule"></div><nav><a href="index.html" class="active" title="You are here: Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" title="Aury's Word Rocket">🚀 Words</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
   <div id="chips">
     <div class="chip"><small>FPS</small><span id="fps">—</span></div>
     <div class="chip"><small>SCORE</small><span id="score">0</span></div>
@@ -184,7 +184,7 @@
   try{ renderer=new THREE.WebGLRenderer({antialias:true}); }
   catch(e){ fail('WebGL unavailable: '+e.message); return; }
   renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5)); window.__maxAniso=renderer.capabilities.getMaxAnisotropy();
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
@@ -210,12 +210,18 @@
   floorDisc.rotation.x=-Math.PI/2; floorDisc.position.y=-2.32; floorDisc.receiveShadow=true; scene.add(floorDisc);
 
   /* stars */
+  var starSprite=(function(){
+    var c=document.createElement('canvas'); c.width=c.height=64;
+    var x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.35,'rgba(255,255,255,0.7)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
+  })();
   function makeStars(n,rMin,rMax,size,color,op){
     var g=new THREE.BufferGeometry(),a=new Float32Array(n*3);
     for(var i=0;i<n;i++){ var r=rMin+Math.random()*(rMax-rMin),th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
       a[i*3]=r*Math.sin(ph)*Math.cos(th); a[i*3+1]=Math.abs(r*Math.cos(ph))*0.85-3; a[i*3+2]=r*Math.sin(ph)*Math.sin(th); }
     g.setAttribute('position',new THREE.BufferAttribute(a,3));
-    var p=new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:op,depthWrite:false}));
+    var p=new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size*2.2,map:starSprite,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
     scene.add(p); return p;
   }
   var stars1=makeStars(1100,50,170,0.55,0xbfe6ff,0.8);
@@ -230,10 +236,11 @@
   ];
   var theme=THEMES[0];
   function radialTex(inner){
-    var c=document.createElement('canvas'); c.width=c.height=128;
-    var x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+    var c=document.createElement('canvas'); c.width=c.height=256;
+    var x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);
     g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.28,inner); g.addColorStop(1,'rgba(0,0,0,0)');
-    x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c);
+    x.fillStyle=g; x.fillRect(0,0,256,256);
+    var t=new THREE.CanvasTexture(c); if(window.__maxAniso) t.anisotropy=window.__maxAniso; return t;
   }
 
   /* core */
@@ -513,7 +520,7 @@
   toggle('b-rocks',true,function(on){ rocks.visible=on; });
   toggle('b-trail',true,function(on){ trail.visible=on; });
   toggle('b-shadow',true,function(on){ key.castShadow=on; });
-  toggle('b-quality',true,function(on){ renderer.setPixelRatio(on?Math.min(devicePixelRatio||1,2):1); });
+  toggle('b-quality',true,function(on){ renderer.setPixelRatio(on?Math.min(devicePixelRatio||1,2.5):1); });
   toggle('b-sound',true,function(on){ soundOn=on; if(on) blip(520,0.1,'sine',0.06,780); });
   function setSound(on){ soundOn=on; setBtn('b-sound',on); }
   var pauseBtn=document.getElementById('b-pause');
