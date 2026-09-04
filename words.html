@@ -70,7 +70,7 @@
   button.switch.on{background:rgba(92,240,138,.08);border-color:rgba(92,240,138,.45);color:var(--text);box-shadow:none}
   button.switch.on::before{background:rgba(92,240,138,.35);border-color:var(--good)}
   button.switch.on::after{transform:translateY(-50%) translateX(12px);background:var(--good);box-shadow:0 0 8px rgba(92,240,138,.7)}
-  button{border:1px solid rgba(255,207,63,.22);background:rgba(255,207,63,.08);color:var(--text);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:600;cursor:pointer;transition:.16s;font-family:Inter,sans-serif}
+  button{border:1px solid rgba(255,207,63,.22);background:rgba(255,207,63,.08);color:var(--text);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:600;cursor:pointer;transition:.16s;font-family:Inter,sans-serif;touch-action:manipulation}
   button:hover{background:rgba(255,207,63,.2);transform:translateY(-1px)}
   button:active{transform:translateY(0) scale(.98)}
   button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -94,7 +94,7 @@
   @keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px) rotate(-6deg)}75%{transform:translateX(12px) rotate(6deg)}}
   #clue.dance{animation:dance 1.7s ease}
   @keyframes dance{0%,100%{transform:translateY(0) rotate(0) scale(1)}20%{transform:translateY(-26px) rotate(-10deg) scale(1.2)}40%{transform:translateY(0) rotate(10deg) scale(1.2)}60%{transform:translateY(-26px) rotate(-10deg) scale(1.25)}80%{transform:translateY(0) rotate(0) scale(1.1)}}
-  #slots{display:flex;gap:10px;pointer-events:none;flex-wrap:wrap;justify-content:center}
+  #slots{display:flex;gap:10px;pointer-events:none;flex-wrap:wrap;justify-content:center;min-height:70px;align-items:center}
   .slot{width:58px;height:68px;border-radius:16px;border:2px dashed rgba(255,255,255,.32);background:rgba(0,0,0,.5);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;font-family:var(--font-display);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.4)}
   .slot.next{border-color:var(--accent);border-style:solid;box-shadow:0 0 18px rgba(255,207,63,.55),inset 0 0 12px rgba(255,207,63,.15);animation:pulse 1.2s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -106,7 +106,7 @@
   #dockbtns #d-hear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
   #dockbtns #d-say{background:linear-gradient(180deg,#ff7a7a,#d63a4a);border-color:#ffb3b3;color:#fff;font-weight:800;box-shadow:0 0 18px rgba(255,90,90,.45)}
   #dockbtns #d-next{background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800}
-  #bigmsg{position:fixed;top:32%;left:50%;transform:translate(-50%,-46%) scale(.92);z-index:14;font-family:var(--font-display);font-size:clamp(42px,9vw,96px);font-weight:800;letter-spacing:.02em;opacity:0;pointer-events:none;text-shadow:0 0 32px var(--accent),0 4px 0 rgba(0,0,0,.45);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);text-align:center;white-space:nowrap}
+  #bigmsg{position:fixed;top:32%;left:50%;transform:translate(-50%,-46%) scale(.92);z-index:14;font-family:var(--font-display);font-size:clamp(42px,9vw,96px);font-weight:800;letter-spacing:.02em;opacity:0;pointer-events:none;text-shadow:0 0 32px var(--accent),0 4px 0 rgba(0,0,0,.45);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);text-align:center;white-space:nowrap;max-width:94vw}
   #bigmsg.show{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,1.4,.4,1)}
   #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:12;background:rgba(14,12,2,.92);border:1px solid var(--accent);backdrop-filter:blur(10px);padding:10px 20px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 28px rgba(0,0,0,.5)}
   #toast.show{opacity:1}
@@ -165,12 +165,13 @@
   #traceBtns button:disabled{opacity:.4;cursor:default}
   #traceCard.flash #traceCanvas{animation:tflash .5s ease}
   @keyframes tflash{0%{box-shadow:0 0 0 0 rgba(90,214,111,.9)}100%{box-shadow:0 0 0 40px rgba(90,214,111,0)}}
+  @media (prefers-reduced-motion:reduce){#clue,#loader .rocket,#loader .bar i,.slot.next,.slot.filled,.slot.shake,.stop.next,#traceCard.flash #traceCanvas{animation:none!important}#bigmsg{transition:opacity .2s ease}}
   #madefor{position:fixed;left:20px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--dim);background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px);pointer-events:none}
   #madefor b{color:var(--accent)}
   #progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:20;background:rgba(255,255,255,.08)}
   #progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:0 99px 99px 0;box-shadow:0 0 12px rgba(255,207,63,.7);transition:width .5s ease}
   body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #dock,body.ui-hidden #panelToggle,body.ui-hidden #madefor{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:158px;right:12px;width:226px;max-height:38vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}header{padding:calc(14px + env(safe-area-inset-top)) 14px 14px}#dockbtns button{padding:12px 18px;font-size:14px}#traceCanvas{max-height:46vh}#traceLbl{font-size:14px}#traceBtns button{padding:10px 14px;font-size:12px}#traceCard{padding:10px;gap:8px}nav a{padding:8px 12px;font-size:11px}.btns{grid-template-columns:1fr 1fr}#wordGrid{gap:4px}.chip{min-width:0;padding:6px 9px;font-size:13px}#chips{gap:6px}}}
+  @media(max-width:720px){#panel{top:auto;bottom:158px;right:12px;width:226px;max-height:38vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}header{padding:calc(14px + env(safe-area-inset-top)) 14px 14px}#dockbtns button{padding:12px 18px;font-size:14px}#traceCanvas{max-height:46vh}#traceLbl{font-size:14px}#traceBtns button{padding:10px 14px;font-size:12px}#traceCard{padding:10px;gap:8px}nav a{padding:8px 12px;font-size:11px}.btns{grid-template-columns:1fr 1fr}#wordGrid{gap:4px}.chip{min-width:0;padding:6px 9px;font-size:13px}#chips{gap:6px}#bigmsg{white-space:normal;font-size:clamp(30px,8vw,54px);line-height:1.15}}
   @media(max-width:380px){.btns{grid-template-columns:1fr}.btns.modes{grid-template-columns:1fr 1fr}#panel{width:200px;bottom:150px}#mapCard{max-height:92vh}#wotdMain{font-size:24px}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 14px;font-size:12px}}
   @media(hover:none){button:hover,.brand a:hover,#panelToggle:hover,.stop:hover{transform:none!important;filter:none}}
   #panelToggle:active{transform:scale(.97)}
@@ -285,7 +286,7 @@
 (function(){
   'use strict';
   var errBox=document.getElementById('err');
-  function fail(m){ errBox.style.display='block'; errBox.textContent=m; }
+  function fail(m){ errBox.style.display='block'; errBox.textContent=m+' — tap here to try again.'; errBox.style.cursor='pointer'; errBox.onclick=function(){ location.reload(); }; }
   if(typeof THREE==='undefined'){ fail('Three.js CDN failed to load — connect to the internet and reload. Double-clicking words.html is fine.'); return; }
   function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 
@@ -331,15 +332,63 @@
 
   /* ---------- voice ---------- */
   var voiceOn=true,slowVoice=false;
+  var lastSaid='',lastSaidAt=0,iosSayTimer=null;
+  var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
+  function hush(){ roundTok++; try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} if(iosSayTimer){ clearTimeout(iosSayTimer); iosSayTimer=null; } }
+  var roundTok=0;
+  var bestVoice=null;
+  function pickVoice(){
+    try{
+      var vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];
+      if(!vs||!vs.length) return null;
+      var pref=['Samantha','Google US English','Karen','Moira','Tessa','Veena','Fiona','Kathy','Aria','Jenny','Ava','Zira'];
+      for(var p=0;p<pref.length;p++){ for(var i=0;i<vs.length;i++){ if(vs[i].name===pref[p]) return vs[i]; } }
+      for(var j=0;j<vs.length;j++){ if(/^en[-_]US/i.test(vs[j].lang)) return vs[j]; }
+      for(var k=0;k<vs.length;k++){ if(/^en/i.test(vs[k].lang)) return vs[k]; }
+      return null;
+    }catch(e){ return null; }
+  }
+  try{
+    if('speechSynthesis' in window){
+      bestVoice=pickVoice();
+      window.speechSynthesis.onvoiceschanged=function(){ if(!bestVoice) bestVoice=pickVoice(); };
+      var unlockAudio=function(){
+        try{
+          window.speechSynthesis.cancel();
+          bestVoice=bestVoice||pickVoice();
+          if(window.AudioContext||window.webkitAudioContext){
+            if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+            if(AC.state==='suspended') AC.resume();
+          }
+        }catch(e){}
+      };
+      window.addEventListener('pointerdown',unlockAudio,{once:true});
+      window.addEventListener('keydown',unlockAudio,{once:true});
+    }
+  }catch(e){}
   function speak(text,rate,pitch){
     if(!voiceOn) return;
     try{
       if(!('speechSynthesis' in window)) return;
-      var u=new SpeechSynthesisUtterance(text);
-      u.rate=(rate||0.9)*(slowVoice?0.7:1); u.pitch=pitch||1.2; u.volume=1;
-      window.speechSynthesis.speak(u);
+      var now=Date.now();
+      if(text===lastSaid&&now-lastSaidAt<700) return;
+      lastSaid=text; lastSaidAt=now;
+      window.speechSynthesis.cancel();
+      var go=function(){
+        iosSayTimer=null;
+        try{
+          var u=new SpeechSynthesisUtterance(text);
+          u.rate=(rate||0.9)*(slowVoice?0.7:1); u.pitch=pitch||1.2; u.volume=1;
+          if(!bestVoice) bestVoice=pickVoice();
+          if(bestVoice) u.voice=bestVoice;
+          window.speechSynthesis.speak(u);
+        }catch(e){}
+      };
+      if(isIOS){ if(iosSayTimer) clearTimeout(iosSayTimer); iosSayTimer=setTimeout(go,80); }
+      else go();
     }catch(e){}
   }
+  setInterval(function(){ try{ var s=window.speechSynthesis; if(s&&s.speaking) s.resume(); }catch(e){} },8000);
   function speakNow(text,rate,pitch){
     if(!voiceOn) return;
     try{
@@ -632,11 +681,12 @@
   function noteTap(ok){ taps++; correct+=ok?1:0; refreshAcc(); logActivity({taps:1,correct:ok?1:0}); }
   function refreshAcc(){ var el=document.getElementById('acc'); if(el) el.textContent=taps?('🎯 '+Math.round(correct/taps*100)+'% · '+correct+'/'+taps+' taps'):'🎯 —'; }
   function showToast(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(toastH); toastH=setTimeout(function(){toast.classList.remove('show')},1800); }
-  function bigMsg(t,ms){ bigmsg.textContent=t; bigmsg.classList.add('show'); setTimeout(function(){ bigmsg.classList.remove('show'); },ms||1400); }
-  function tuneGood(){ blip(660,0.1); setTimeout(function(){ blip(880,0.15); },110); }
+  function bigMsg(t,ms){ var my=++bigMsgTok; bigmsg.textContent=t; bigmsg.classList.add('show'); setTimeout(function(){ if(my===bigMsgTok) bigmsg.classList.remove('show'); },ms||1400); }
+  var bigMsgTok=0;
+  function tuneGood(){ var g=roundTok; blip(660,0.1); setTimeout(function(){ if(g!==roundTok) return; blip(880,0.15); },110); }
   var NOTES=[523.25,587.33,659.25,783.99,880.0,1046.5];
   function tuneNote(i){ blip(NOTES[i%NOTES.length],0.22); }
-  function tuneFanfare(){ blip(523.25,0.16); setTimeout(function(){ blip(659.25,0.16); },160); setTimeout(function(){ blip(783.99,0.2); },320); setTimeout(function(){ blip(1046.5,0.42); },500); }
+  function tuneFanfare(){ var g=roundTok; blip(523.25,0.16); setTimeout(function(){ if(g!==roundTok) return; blip(659.25,0.16); },160); setTimeout(function(){ if(g!==roundTok) return; blip(783.99,0.2); },320); setTimeout(function(){ if(g!==roundTok) return; blip(1046.5,0.42); },500); }
   var AC=null;
   function blip(f,d){ try{
     if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
@@ -658,6 +708,7 @@
     }
   }
   function newWord(i){
+    hush();
     wordIdx=(i===undefined)?wordIdx:((i%WORDS.length+WORDS.length)%WORDS.length);
     nextIdx=0; locked=false; wrongStreak=0;
     var W=WORDS[wordIdx];
@@ -690,8 +741,9 @@
       else if(combo===12) showToast('🌟 12 in a row! READING STAR!');
     } else if(cls==='sad'){ combo=0; }
   }
-  function wordDone(){
+  function wordDone(forceTok){
     locked=true;
+    var myTok=(forceTok===undefined)?roundTok:forceTok;
     var W=WORDS[wordIdx];
     addStars(2); wordsDone++; logActivity({words:1});
     doneSet[W.w]=true; saveWords(); syncWordGrid();
@@ -700,26 +752,28 @@
     tuneGood();
     var spelled=W.w.split('').join('. ')+'. '+W.w+'!';
     setTimeout(function(){
+      if(myTok!==roundTok) return;
       /* Beat 2 · name it: slow spell + gentle title card */
       bigMsg(W.e+' '+W.w+'!',2600);
       speakNow(spelled,0.78,1.2);
       clueAnim('dance',1700);
     },700);
     setTimeout(function(){
+      if(myTok!==roundTok) return;
       /* Beat 3 · celebrate & release: confetti, fanfare, crew, then next */
       celebrateAt(0,2.5,0);
       haloPulse=1; bLoopV+=7; bJumpV=4.6;
       tuneFanfare();
       showToast('⭐ +2 stars! '+W.f);
     },2600);
-    setTimeout(function(){ if(mode==='spell') newWord(wordIdx+1); },5200);
+    setTimeout(function(){ if(myTok!==roundTok) return; if(mode==='spell') newWord(wordIdx+1); },5200);
     var uq=refreshWordsChip();
-    if(uq>=WORDS.length){ setTimeout(function(){ bigMsg('🏆 ALL WORDS!',3200); speakNow('Aury, you spelled every single word! Aurelius means golden, and you are our golden reading superstar!',0.9,1.25); celebrateAt(-3,3,0); celebrateAt(3,3,0); },3400);
-      setTimeout(function(){ if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
-    else if(uq===5){ setTimeout(function(){ showToast('🏆 5 words! Golden Aury keeps shining!'); speakNow('Five words, Aury! Golden work!',0.9,1.25); },3400);
-      setTimeout(function(){ if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
-    else if(uq===10){ setTimeout(function(){ showToast('🏆 10 words! Aurelius means golden!'); speakNow('Ten words! Aurelius means golden, just like you!',0.9,1.25); },3400); }
-    else if(uq===20){ setTimeout(function(){ showToast('🏆 20 words! Superstar reader!'); },3400); }
+    if(uq>=WORDS.length){ setTimeout(function(){ if(myTok!==roundTok) return; bigMsg('🏆 ALL WORDS!',3200); speakNow('Aury, you spelled every single word! Aurelius means golden, and you are our golden reading superstar!',0.9,1.25); celebrateAt(-3,3,0); celebrateAt(3,3,0); },3400);
+      setTimeout(function(){ if(myTok!==roundTok) return; if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
+    else if(uq===5){ setTimeout(function(){ if(myTok!==roundTok) return; showToast('🏆 5 words! Golden Aury keeps shining!'); speakNow('Five words, Aury! Golden work!',0.9,1.25); },3400);
+      setTimeout(function(){ if(myTok!==roundTok) return; if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
+    else if(uq===10){ setTimeout(function(){ if(myTok!==roundTok) return; showToast('🏆 10 words! Aurelius means golden!'); speakNow('Ten words! Aurelius means golden, just like you!',0.9,1.25); },3400); }
+    else if(uq===20){ setTimeout(function(){ if(myTok!==roundTok) return; showToast('🏆 20 words! Superstar reader!'); },3400); }
   }
 
   var ray=new THREE.Raycaster();
@@ -749,8 +803,7 @@
     if(mode==='missing'){ missingTap(m); return; }
     if(mode==='letters'){
       u.state='jump'; u.anim=0;
-      speak(m.userData.letter,0.9,1.25);
-      setTimeout(function(){ speak(PHONICS[m.userData.letter],0.85,1.3); },450);
+      speak(m.userData.letter+'. '+PHONICS[m.userData.letter]+'!',0.9,1.25);
       return;
     }
     var W=WORDS[wordIdx],need=W.w[nextIdx];
@@ -763,7 +816,7 @@
       bSpinV+=7; clueAnim('happy',750);
       speak(PHONICS[need],0.85,1.3);
       nextIdx++; renderSlots();
-      if(nextIdx>=W.w.length){ setTimeout(wordDone,550); }
+      if(nextIdx>=W.w.length){ var wtok=roundTok; setTimeout(function(){ if(wtok!==roundTok) return; wordDone(wtok); },550); }
     } else {
       u.state='shake'; u.anim=0;
       wrongStreak++; noteTap(false);
@@ -785,6 +838,7 @@
     return FAMS;
   }
   function newRhyme(){
+    hush();
     locked=false;
     var fams=rhymeFamilies(),keys=Object.keys(fams);
     var fam=fams[keys[(Math.random()*keys.length)|0]];
@@ -821,7 +875,8 @@
       speakNow('Yes! '+rhymeTarget.w+' and '+rhymeAnswer.w+' rhyme! Yay!',0.9,1.2);
       bigMsg('🎉 '+rhymeTarget.w+' + '+rhymeAnswer.w+'!');
       locked=true;
-      setTimeout(function(){ if(mode==='rhyme') newRhyme(); },3200);
+      var rtok=roundTok;
+      setTimeout(function(){ if(rtok!==roundTok) return; if(mode==='rhyme') newRhyme(); },3200);
     } else {
       u.state='shake'; u.anim=0;
       bWob=0.7; clueAnim('sad',550);
@@ -871,6 +926,7 @@
   }
   var readIdx=0;
   function newRead(){
+    hush();
     locked=false;
     if(!readDeck.length) buildReadDeck();
     if(readIdx>=readDeck.length){ buildReadDeck(); }
@@ -905,14 +961,17 @@
       readNext++; renderReadSlots();
       if(readNext>=readWords.length){
         locked=true;
+        var rtok2=roundTok;
         var S=readCur;
         SENT_DONE[S.t]=true; saveReadProg();
         setTimeout(function(){
+          if(rtok2!==roundTok) return;
           addStars(2);
           clueAnim('happy',900);
           speakNow(S.t+'.',0.75,1.2);
         },550);
         setTimeout(function(){
+          if(rtok2!==roundTok) return;
           celebrateAt(0,2.5,0); haloPulse=1; bLoopV+=7; bJumpV=4.6; clueAnim('dance',1750);
           tuneFanfare();
           bigMsg('📖 '+S.t+'!',2600);
@@ -921,7 +980,7 @@
           readIdx++;
           checkLevelUp();
         },2100);
-        setTimeout(function(){ if(mode==='read') newRead(); },5200);
+        setTimeout(function(){ if(rtok2!==roundTok) return; if(mode==='read') newRead(); },5200);
       }
     } else {
       u.state='shake'; u.anim=0; bWob=0.7;
@@ -936,6 +995,7 @@
   var SOUND_ORDER=['S','A','T','I','P','N','C','K','E','H','R','M','D','G','O','U','L','F','B','J','Z','W','V','Y','Q','X'];
   var soundPos=0;
   function newSounds(){
+    hush();
     locked=false; soundWrong=0;
     document.getElementById('dock').style.display='flex';
     clueEl.textContent='👂';
@@ -993,6 +1053,7 @@
   var SIGHT=['THE','AND','A','I','SEE','MY','CAN','LIKE','GO','UP','ME','WE'];
   var sightIdx=0,sightTok=0,sightStarred=false,sightAnswered=false;
   function newSight(){
+    hush();
     locked=false; sightTok++; sightStarred=false; sightAnswered=false;
     var w=SIGHT[sightIdx%SIGHT.length];
     document.getElementById('dock').style.display='flex';
@@ -1015,7 +1076,8 @@
       speakNow(w+'. '+w+'! Great trying!',0.85,1.2);
       renderSightSlots(w); clueAnim('happy',750);
       sightStarred=true;
-      setTimeout(function(){ if(mode==='sight'){ sightIdx++; newSight(); } },2800);
+      var stok=roundTok;
+      setTimeout(function(){ if(stok!==roundTok) return; if(mode==='sight'){ sightIdx++; newSight(); } },2800);
     },6500);
   }
   function renderSightSlots(w){
@@ -1048,6 +1110,7 @@
   /* ---------- first-sound engine: onset isolation ---------- */
   var missTarget=null,missOnset=null,missWrong=0;
   function newMissing(){
+    hush();
     locked=false; missWrong=0;
     var fams=rhymeFamilies(),keys=Object.keys(fams);
     missTarget=fams[keys[(Math.random()*keys.length)|0]][0];
@@ -1084,7 +1147,8 @@
       speakNow(PHONICS[missOnset]+'... '+PHONICS[missOnset]+W.slice(1).toLowerCase()+'! '+W+'!',0.85,1.2);
       bigMsg('🎉 '+W+'!');
       locked=true;
-      setTimeout(function(){ if(mode==='missing') newMissing(); },3400);
+      var mtok=roundTok;
+      setTimeout(function(){ if(mtok!==roundTok) return; if(mode==='missing') newMissing(); },3400);
     } else {
       m.userData.state='shake'; m.userData.anim=0;
       noteTap(false); missWrong++; bWob=0.7; clueAnim('sad',550);
@@ -1162,6 +1226,7 @@
     }
   }
   function nextTraceLetter(){
+    hush();
     traceLetter=TRACE_SEQ[traceI%TRACE_SEQ.length]; traceI++;
     traceDone=false;
     document.getElementById('traceLbl').textContent='✍️ Trace '+traceLetter+' · '+traceLetter+' is for '+LETTERWORDS[traceLetter][0]+' '+LETTERWORDS[traceLetter][1];
@@ -1192,7 +1257,8 @@
     var LW=LETTERWORDS[traceLetter];
     speakNow('You traced '+traceLetter+'! '+traceLetter+' is for '+LW[0]+'! '+traceLetter+' says '+PHONICS[traceLetter]+'!',0.9,1.25);
     clearTimeout(traceAdv);
-    traceAdv=setTimeout(function(){ if(mode==='trace') nextTraceLetter(); },2300);
+    var ttok=roundTok;
+    traceAdv=setTimeout(function(){ if(ttok!==roundTok) return; if(mode==='trace') nextTraceLetter(); },2300);
   }
   function tracePoint(e){
     var r=document.getElementById('traceCanvas').getBoundingClientRect();
@@ -1600,6 +1666,14 @@
     camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);
     layoutTiles(false);
     buddyFit();
+    if(mode==='trace'&&traceLetter){
+      var keep=null;
+      try{ if(paintCv){ keep=document.createElement('canvas'); keep.width=280; keep.height=280; keep.getContext('2d').drawImage(paintCv,0,0); } }catch(e){}
+      var x=sizeTrace();
+      try{ if(keep) paintX.drawImage(keep,0,0); }catch(e){}
+      drawTraceBase(x);
+      document.getElementById('traceBar').style.width=Math.round(Math.min(1,traceProgress()/0.72)*100)+'%';
+    }
   });
 
   applyCam();

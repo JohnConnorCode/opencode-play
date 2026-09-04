@@ -655,14 +655,46 @@
   var chipStars=document.getElementById('chipStars');
   var quizbar=document.getElementById('quizbar'),quiztext=document.getElementById('quiztext');
 
+  var lastSaid='',lastSaidAt=0,iosSayTimer=null,bestVoice=null;
+  var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
+  function pickVoice(){
+    try{
+      var vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];
+      if(!vs||!vs.length) return null;
+      var pref=['Samantha','Google US English','Karen','Moira','Tessa','Veena','Fiona','Kathy','Aria','Jenny','Ava','Zira'];
+      for(var p=0;p<pref.length;p++){ for(var i=0;i<vs.length;i++){ if(vs[i].name===pref[p]) return vs[i]; } }
+      for(var j=0;j<vs.length;j++){ if(/^en[-_]US/i.test(vs[j].lang)) return vs[j]; }
+      for(var k=0;k<vs.length;k++){ if(/^en/i.test(vs[k].lang)) return vs[k]; }
+      return null;
+    }catch(e){ return null; }
+  }
+  try{
+    if('speechSynthesis' in window){
+      bestVoice=pickVoice();
+      window.speechSynthesis.onvoiceschanged=function(){ if(!bestVoice) bestVoice=pickVoice(); };
+    }
+  }catch(e){}
+  setInterval(function(){ try{ var s=window.speechSynthesis; if(s&&s.speaking) s.resume(); }catch(e){} },8000);
   function speak(text){
     if(!voiceOn) return;
     try{
       if(!('speechSynthesis' in window)) return;
+      var now=Date.now();
+      if(text===lastSaid&&now-lastSaidAt<700) return;
+      lastSaid=text; lastSaidAt=now;
       window.speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(text);
-      u.rate=0.92; u.pitch=1.25; u.volume=1;
-      window.speechSynthesis.speak(u);
+      var go=function(){
+        iosSayTimer=null;
+        try{
+          var u=new SpeechSynthesisUtterance(text);
+          u.rate=0.92; u.pitch=1.25; u.volume=1;
+          if(!bestVoice) bestVoice=pickVoice();
+          if(bestVoice) u.voice=bestVoice;
+          window.speechSynthesis.speak(u);
+        }catch(e){}
+      };
+      if(isIOS){ if(iosSayTimer) clearTimeout(iosSayTimer); iosSayTimer=setTimeout(go,80); }
+      else go();
     }catch(e){}
   }
   function celebrate(mesh){
