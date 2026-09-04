@@ -128,6 +128,14 @@
       <button id="b-fire">⚡ Fire (F)</button>
       <button id="b-shock">Shockwave</button>
     </div>
+    <div class="btns" style="margin-top:7px">
+      <button id="b-party">🎉 Party (P)</button>
+      <button id="b-storm">☄️ Storm</button>
+    </div>
+    <div class="btns" style="margin-top:7px">
+      <button id="b-boom">🎆 Fireworks (G)</button>
+      <button id="b-nova">💥 Supernova (N)</button>
+    </div>
   </div>
 
   <div class="sec"><h2>THEME</h2><div id="themes"></div></div>
@@ -135,7 +143,7 @@
 <button id="panelToggle">CONTROLS</button>
 
 <div id="infocard"></div>
-<div id="hint"><b>Drag</b> orbit · <b>Right-drag</b> pan · <b>Scroll</b> zoom · <b>Double-click</b> focus · <b>WASD</b> fly · <b>F</b> fire · <b>Click</b> core/rocks · <b>H</b> UI</div>
+<div id="hint"><b>Drag</b> orbit · <b>Right-drag</b> pan · <b>Scroll</b> zoom · <b>Double-click</b> focus · <b>WASD</b> fly · <b>F</b> fire · <b>G</b> fireworks · <b>N</b> supernova · <b>P</b> party · <b>Click</b> core/rocks · <b>H</b> UI</div>
 <div id="marker"></div>
 <div id="tooltip"></div>
 <div id="toast"></div>
@@ -332,6 +340,7 @@
     if(chase){ target.lerp(drone.position,0.08); }
     var cp=Math.cos(pitch),sp=Math.sin(pitch);
     camera.position.set(target.x+radius*cp*Math.sin(yaw),target.y+radius*sp,target.z+radius*cp*Math.cos(yaw));
+    if(shake>0.003){ camera.position.x+=(Math.random()-0.5)*shake*0.7; camera.position.y+=(Math.random()-0.5)*shake*0.7; camera.position.z+=(Math.random()-0.5)*shake*0.4; }
     camera.lookAt(target);
   }
   function panBy(dx,dy){
@@ -374,6 +383,9 @@
   try{ best=parseInt(localStorage.getItem('nebula-best')||'0',10)||0; }catch(e){ best=0; }
   bestEl.textContent=best;
   var pulse=1,toastH=null;
+  var party=false,partyT=0,shake=0,comboN=0,comboLast=0;
+  var BOOM_COLORS=[0xffcf3f,0xff5a5a,0x5ad66f,0x3fb9ff,0xc77bff,0xffffff,0xffa726];
+  function addShake(n){ shake=Math.min(1.4,shake+n); }
   function showToast(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(toastH); toastH=setTimeout(function(){toast.classList.remove('show')},1700); }
   function bump(n){ score+=n; scoreEl.textContent=score;
     if(score>best){ best=score; bestEl.textContent=best; try{ localStorage.setItem('nebula-best',String(best)); }catch(e){} } }
@@ -384,15 +396,18 @@
     return hits.length?hits[0].object:null;
   }
   function vaporize(o,byLaser){
-    var p=o.position.clone(); burst(p,0xffb300); shockwave(p,0xffb300); boom();
-    rocks.remove(o); o.material.dispose(); bump(byLaser?8:5);
-    showToast(o.userData.label+' vaporized  '+(byLaser?'+8':'+5'));
+    var p=o.position.clone(); burst(p,0xffb300); shockwave(p,0xffb300); boom(); addShake(0.22);
+    var now=performance.now();
+    comboN=(now-comboLast<2500)?comboN+1:1; comboLast=now;
+    var base=byLaser?8:5, bonus=(comboN>=3)?comboN*2:0;
+    rocks.remove(o); o.material.dispose(); bump(base+bonus);
+    showToast(comboN>=3?('🔥 COMBO x'+comboN+'  '+o.userData.label+' vaporized  +'+(base+bonus)):(o.userData.label+' vaporized  '+(byLaser?'+8':'+5')));
     spawnRock(); spawnRock();
   }
   function handleClick(cx,cy){
     ac();
     var o=pick(cx,cy); if(!o) return;
-    if(o===planet){ pulse=2.3; shockwave(coreGroup.position,theme.c); burst(coreGroup.position,theme.c); bump(10);
+    if(o===planet){ pulse=2.3; shockwave(coreGroup.position,theme.c); burst(coreGroup.position,theme.c); bump(10); addShake(0.5);
       showToast('CORE OVERDRIVE  +10'); blip(220,0.3,'sawtooth',0.07,880); }
     else vaporize(o,false);
   }
@@ -410,6 +425,51 @@
       beam(from,to,0x7df9ff); blip(1400,0.12,'square',0.04,300); showToast('No target in range');
     }
   }
+  function fireworks(silent){
+    ac();
+    var pos=new THREE.Vector3((Math.random()-0.5)*14,2.5+Math.random()*5.5,(Math.random()-0.5)*14);
+    var hex=BOOM_COLORS[(Math.random()*BOOM_COLORS.length)|0];
+    burst(pos,hex);
+    if(Math.random()<0.5) shockwave(pos,hex);
+    boom(); blip(600+Math.random()*900,0.25,'triangle',0.05,1800);
+    addShake(0.15);
+    if(!silent){ bump(2); showToast('🎆 Fireworks  +2'); }
+  }
+  function meteorStorm(){
+    ac(); addShake(0.8);
+    showToast('☄️ METEOR STORM!');
+    blip(180,0.5,'sawtooth',0.08,60);
+    for(var i=0;i<12;i++){
+      (function(k){
+        setTimeout(function(){
+          var m=spawnRock((Math.random()-0.5)*22,8+Math.random()*4,(Math.random()-0.5)*22);
+          burst(m.position.clone(),k%2?0xffa726:0xff5a5a);
+          shockwave(m.position.clone(),0xffa726);
+          boom(); addShake(0.12);
+        },k*95);
+      })(i);
+    }
+    document.getElementById('o-rocks').textContent=rocks.children.length;
+    try{ document.getElementById('r-rocks').value=Math.min(80,rocks.children.length); }catch(e){}
+  }
+  function supernova(){
+    ac();
+    pulse=3.2; addShake(1.2);
+    var cols=[theme.c,0xffffff,0xff5a5a];
+    for(var i=0;i<3;i++){
+      (function(k){
+        setTimeout(function(){
+          var off=new THREE.Vector3((Math.random()-0.5)*4,1.7+(Math.random()-0.5)*3,(Math.random()-0.5)*4);
+          burst(off,cols[k%cols.length]); shockwave(coreGroup.position,cols[k%cols.length]);
+          boom(); blip(150+k*120,0.4,'sawtooth',0.09,900);
+        },k*180);
+      })(i);
+    }
+    var oldExp=renderer.toneMappingExposure;
+    renderer.toneMappingExposure=2; document.getElementById('o-exp').textContent='2.00';
+    setTimeout(function(){ renderer.toneMappingExposure=oldExp; document.getElementById('o-exp').textContent=oldExp.toFixed(2); },450);
+    bump(25); showToast('💥 SUPERNOVA  +25');
+  }
   function clearHover(){ if(hovered&&hovered!==planet){ hovered.material.emissive.setHex(0x000000); } hovered=null; }
 
   /* ---------- keys ---------- */
@@ -419,6 +479,9 @@
     if(k===' '){ e.preventDefault(); }
     ac();
     if(k==='f') fireLaser();
+    if(k==='g') fireworks(false);
+    if(k==='n') supernova();
+    if(k==='p') toggleParty();
     if(k==='r'){ goHome(); }
     if(k==='m'){ setSound(!soundOn); }
     if(k==='h'){ document.body.classList.toggle('ui-hidden'); }
@@ -459,7 +522,19 @@
   document.getElementById('b-clear').addEventListener('click',function(){ while(rocks.children.length){ var m=rocks.children.pop(); m.material.dispose(); } clearHover(); document.getElementById('o-rocks').textContent='0'; document.getElementById('r-rocks').value=0; showToast('Field cleared'); });
   document.getElementById('b-reset').addEventListener('click',goHome);
   document.getElementById('b-fire').addEventListener('click',fireLaser);
-  document.getElementById('b-shock').addEventListener('click',function(){ shockwave(coreGroup.position,theme.c); pulse=1.8; boom(); showToast('Shockwave'); });
+  document.getElementById('b-shock').addEventListener('click',function(){ shockwave(coreGroup.position,theme.c); pulse=1.8; boom(); addShake(0.3); showToast('Shockwave'); });
+  var partyBtn=document.getElementById('b-party');
+  function toggleParty(){
+    party=!party; partyT=0;
+    if(partyBtn) partyBtn.classList.toggle('on',party);
+    if(party){ showToast('🎉 PARTY MODE on!'); blip(523,0.12,'square',0.05,1046); setTimeout(function(){ if(party) blip(659,0.12,'square',0.05,1318); },130); setTimeout(function(){ if(party) blip(784,0.2,'square',0.05,1568); },260); }
+    else { showToast('Party off'); setTheme(THEMES.indexOf(theme)); }
+    ac();
+  }
+  if(partyBtn) partyBtn.addEventListener('click',toggleParty);
+  document.getElementById('b-boom').addEventListener('click',function(){ fireworks(false); });
+  document.getElementById('b-storm').addEventListener('click',meteorStorm);
+  document.getElementById('b-nova').addEventListener('click',supernova);
 
   function goHome(){ chase=false; syncChaseBtn(); targetGoal=null; target.copy(HOME.target); tYaw=HOME.yaw; tPitch=HOME.pitch; tRadius=HOME.radius; showToast('Camera reset'); }
   function flyTo(y,p,r,t){ chase=false; syncChaseBtn(); targetGoal=t?t.clone():null; if(t) targetGoal&&0; tYaw=y; tPitch=p; tRadius=r; if(t){ target.copy(t); targetGoal=null; } }
@@ -504,6 +579,16 @@
   function animate(){
     requestAnimationFrame(animate);
     var rawDt=Math.min(clock.getDelta(),0.05),dt=paused?0:rawDt*speed,t=clock.elapsedTime;
+    if(shake>0) shake=Math.max(0,shake-rawDt*2.2);
+    if(party&&!paused){
+      partyT+=rawDt;
+      var hue=(t*0.15)%1;
+      planet.material.color.setHSL(hue,0.85,0.6);
+      coreLight.color.setHSL(hue,0.9,0.6);
+      shellMat.color.setHSL((hue+0.15)%1,0.9,0.65);
+      knot.material.color.setHSL((hue+0.5)%1,0.85,0.6);
+      if(partyT>0.8){ partyT=0; fireworks(true); }
+    }
 
     if(intro<1){ intro=Math.min(1,intro+rawDt*0.4); var e=1-Math.pow(1-intro,3);
       tYaw=startYaw+(HOME.yaw-startYaw)*e; tRadius=startR+(HOME.radius-startR)*e; }
@@ -599,7 +684,7 @@
   });
 
   applyCam();
-  showToast('Drag to orbit · F to fire · double-click to focus');
+  showToast('Drag to orbit · F fire · G fireworks · N supernova · P party');
   animate();
 })();
 </script>
