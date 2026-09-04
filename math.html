@@ -57,6 +57,9 @@
   .slot.shake{animation:slotshake .4s ease;border-color:#ff7a7a!important}
   @keyframes slotshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
   #modeBlurb{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.55;min-height:32px}
+  #paintRow{display:flex;gap:10px;margin-top:10px}
+  .swatch{width:44px;height:44px;border-radius:50%;cursor:pointer;border:3px solid rgba(255,255,255,.18);padding:0;transition:.15s}
+  .swatch.on{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.5);transform:scale(1.12)}
   .btns.modes{grid-template-columns:1fr 1fr;gap:8px}
   button.mode{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.15);box-shadow:0 3px 0 rgba(0,0,0,.35)}
   button.mode .mi{font-size:26px;line-height:1.25}
@@ -196,10 +199,11 @@
 
 <aside id="panel">
   <h2>PLAY</h2>
-  <div id="modeBlurb">Tap each firefly and count with Beepo!</div>
+  <div id="modeBlurb">Two groups! Tap the right total!</div>
   <div class="btns modes">
-    <button id="m-count" class="on mode"><span class="mi">🔢</span><span class="ml">Count</span></button>
-    <button id="m-add" class="mode"><span class="mi">➕</span><span class="ml">Add</span></button>
+    <button id="m-add" class="on mode"><span class="mi">➕</span><span class="ml">Add</span></button>
+    <button id="m-sub" class="mode"><span class="mi">➖</span><span class="ml">Take</span></button>
+    <button id="m-seq" class="mode"><span class="mi">🔢</span><span class="ml">Order</span></button>
     <button id="m-more" class="mode"><span class="mi">⚖️</span><span class="ml">More</span></button>
     <button id="m-find" class="mode"><span class="mi">🔍</span><span class="ml">Find</span></button>
   </div>
@@ -216,13 +220,15 @@
     <button id="b-voice" class="switch on">🔊 Voice</button>
     <button id="b-hard" class="switch">💪 Big numbers</button>
   </div></div>
+  <div class="sec"><h2>🎨 PAINT BEEPO</h2>
+    <div id="paintRow"></div>
+  </div>
   <div class="sec"><h2>⭐ PILOT AURY</h2>
     <div id="nameRow">
       <input id="nameInput" maxlength="8" placeholder="AURY" value="AURY">
       <button id="b-name" style="white-space:nowrap">Save ➜</button>
     </div>
   </div>
-  <div class="sec"><h2>PICK A NUMBER <span id="wordCount"></span></h2><div id="wordGrid"></div></div>
   <div class="sec"><h2>💡 FOR GROWN-UPS</h2>
     <div style="font-size:11px;color:var(--dim);line-height:1.7;margin-top:6px">Count out loud together, slowly — “ONE... TWO... THREE!” Wrong taps are free, just the number again. Big numbers unlocks sums to 10. Progress saves on this device.</div>
     <div id="acc" style="font-size:12px;color:var(--text);margin-top:6px;font-variant-numeric:tabular-nums">🎯 —</div>
@@ -252,7 +258,6 @@
 
   /* ---------- data ---------- */
   var lowerMode=false;
-  var COUNT_EMOJI=['🍎','🫐','⭐','🐸','🎈','🦋','🐢','🍇','🐠','🐞'];
   var ADD_PRAISE=['Great adding!','Super sum!','You did it!','Math star!'];
   var MORE_PRAISE=['Bigger! You found it!','Yes! That side has more!','Great eyes!'];
   function numWord(n){ var w=['zero','one','two','three','four','five','six','seven','eight','nine','ten']; return w[n]||String(n); }
@@ -296,15 +301,15 @@
   renderer.setSize(innerWidth,innerHeight);
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5)); window.__maxAniso=renderer.capabilities.getMaxAnisotropy();
   renderer.outputEncoding=THREE.sRGBEncoding;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;   renderer.toneMappingExposure=1.0;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;   renderer.toneMappingExposure=0.85;
   container.appendChild(renderer.domElement);
   var canvas=renderer.domElement;
   canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
 
-  scene.add(new THREE.AmbientLight(0x8a93c0,0.55));
-  var key=new THREE.DirectionalLight(0xffffff,0.95); key.position.set(6,10,8); scene.add(key);
-  var fill=new THREE.DirectionalLight(0xbfd4ff,0.35); fill.position.set(-4,2,9); scene.add(fill);
-  var glowL=new THREE.PointLight(0xffcf3f,0.9,40); glowL.position.set(0,3,4); scene.add(glowL);
+  scene.add(new THREE.AmbientLight(0x8a93c0,0.35));
+  var key=new THREE.DirectionalLight(0xffffff,0.8); key.position.set(6,10,8); scene.add(key);
+  var fill=new THREE.DirectionalLight(0xbfd4ff,0.25); fill.position.set(-4,2,9); scene.add(fill);
+  var glowL=new THREE.PointLight(0xffcf3f,0.6,40); glowL.position.set(0,3,4); scene.add(glowL);
 
   var starSprite=(function(){
     var c=document.createElement('canvas'); c.width=c.height=64;
@@ -349,27 +354,33 @@
   var bWhite=new THREE.MeshStandardMaterial({color:0xe8f4f4,roughness:0.35,metalness:0.25});
   var bRed=new THREE.MeshStandardMaterial({color:0xff7a59,roughness:0.45,metalness:0.1});
   var bDark=new THREE.MeshStandardMaterial({color:0x14343a,roughness:0.6,metalness:0.2});
-  var bLegL=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.6,0.34),bDark); bLegL.position.set(-0.28,-0.95,0); buddy.add(bLegL);
-  var bLegR=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.6,0.34),bDark); bLegR.position.set(0.28,-0.95,0); buddy.add(bLegR);
-  buddy.add(new THREE.Mesh(new THREE.BoxGeometry(1.1,1.3,0.7),bWhite));
-  var bBelly=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.7,0.1),bRed); bBelly.position.set(0,-0.1,0.36); buddy.add(bBelly);
-  var bNeck=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.25,12),bDark); bNeck.position.y=0.75; buddy.add(bNeck);
-  var bHead=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.7,0.7),bWhite); bHead.position.y=1.25; buddy.add(bHead);
-  var bFace=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.44,0.06),new THREE.MeshBasicMaterial({color:0x0b2038}));
-  bFace.position.set(0,1.25,0.36); buddy.add(bFace);
-  var bEarL=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.16,10),bRed); bEarL.rotation.z=Math.PI/2; bEarL.position.set(-0.52,1.25,0); buddy.add(bEarL);
-  var bEarR=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.16,10),bRed); bEarR.rotation.z=Math.PI/2; bEarR.position.set(0.52,1.25,0); buddy.add(bEarR);
-  var bArmL=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.13,0.8,10),bWhite); bArmL.position.set(-0.72,0.1,0); bArmL.rotation.z=0.25; buddy.add(bArmL);
-  var bArmR=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.13,0.8,10),bWhite); bArmR.position.set(0.72,0.1,0); bArmR.rotation.z=-0.25; buddy.add(bArmR);
-  var bFlame=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,150,40,0.95)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-  bFlame.position.set(0,-0.1,0.55); bFlame.scale.set(0.5,0.5,1); buddy.add(bFlame);
+  var bBody=new THREE.Mesh(new THREE.SphereGeometry(0.75,32,32),bWhite); bBody.scale.set(1,0.85,0.9); buddy.add(bBody);
+  var bBelt=new THREE.Mesh(new THREE.TorusGeometry(0.68,0.08,16,48),bRed); bBelt.rotation.x=Math.PI/2; bBelt.position.y=-0.05; buddy.add(bBelt);
+  var bHead=new THREE.Mesh(new THREE.SphereGeometry(0.55,32,32),bWhite); bHead.position.y=1.05; buddy.add(bHead);
+  var bVisor=new THREE.Mesh(new THREE.SphereGeometry(0.34,24,24),new THREE.MeshBasicMaterial({color:0x0b2038}));
+  bVisor.scale.set(1.25,0.8,0.5); bVisor.position.set(0,1.12,0.4); buddy.add(bVisor);
+  var bSmile=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.022,10,24,Math.PI),new THREE.MeshBasicMaterial({color:0x0b2038}));
+  bSmile.position.set(0,1.0,0.5); bSmile.rotation.z=Math.PI; buddy.add(bSmile);
+  var bCheekMat=new THREE.MeshBasicMaterial({color:0xff9a7a});
+  var bCheekL=new THREE.Mesh(new THREE.SphereGeometry(0.07,12,12),bCheekMat); bCheekL.position.set(-0.33,1.02,0.44); buddy.add(bCheekL);
+  var bCheekR=new THREE.Mesh(new THREE.SphereGeometry(0.07,12,12),bCheekMat); bCheekR.position.set(0.33,1.02,0.44); buddy.add(bCheekR);
+  var bEarL=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16),bRed); bEarL.position.set(-0.56,1.05,0); buddy.add(bEarL);
+  var bEarR=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16),bRed); bEarR.position.set(0.56,1.05,0); buddy.add(bEarR);
+  var bArmL=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,0.55,16),bWhite); bArmL.position.set(-0.72,0.15,0); bArmL.rotation.z=0.35; buddy.add(bArmL);
+  var bArmR=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,0.55,16),bWhite); bArmR.position.set(0.72,0.15,0); bArmR.rotation.z=-0.35; buddy.add(bArmR);
+  var bHandL=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16),bRed); bHandL.position.set(-0.85,-0.15,0); buddy.add(bHandL);
+  var bHandR=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16),bRed); bHandR.position.set(0.85,-0.15,0); buddy.add(bHandR);
+  var bFlame=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(150,230,255,0.9)'),transparent:true,opacity:0.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+  bFlame.position.set(0,-0.95,0); bFlame.scale.set(1.3,0.7,1); buddy.add(bFlame);
+  var bShadow=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,255,255,0.9)'),color:0x000000,transparent:true,opacity:0.38,depthWrite:false}));
+  bShadow.position.set(0,-1.35,0); bShadow.scale.set(1.7,0.7,1); buddy.add(bShadow);
   var bAnt=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.5,8),bRed); bAnt.position.y=1.85; buddy.add(bAnt);
   var bStar=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,240,150,1)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
   bStar.position.y=2.15; bStar.scale.set(0.5,0.5,1); buddy.add(bStar);
   var eyeWhite=new THREE.MeshBasicMaterial({color:0xffffff});
   var eyeDark=new THREE.MeshBasicMaterial({color:0x10203a});
   function makeEye(ex){
-    var g=new THREE.Group(); g.position.set(ex,1.28,0.42);
+    var g=new THREE.Group(); g.position.set(ex,1.12,0.5);
     g.add(new THREE.Mesh(new THREE.SphereGeometry(0.15,16,16),eyeWhite));
     var pup=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,12),eyeDark);
     pup.position.z=0.12; g.add(pup); buddy.add(g);
@@ -437,7 +448,7 @@
     var dark=new THREE.Color(colorHex).multiplyScalar(0.55);
     var sideMat=new THREE.MeshStandardMaterial({color:dark,roughness:0.5,metalness:0.1,transparent:true});
     var faceTex=letterTexture(letter,colorHex);
-    var faceMat=new THREE.MeshStandardMaterial({map:faceTex,roughness:0.55,metalness:0.05,transparent:true,emissive:0xffffff,emissiveMap:faceTex,emissiveIntensity:0.18});
+    var faceMat=new THREE.MeshStandardMaterial({map:faceTex,roughness:0.55,metalness:0.05,transparent:true,emissive:0xffffff,emissiveMap:faceTex,emissiveIntensity:0.12});
     var backMat=new THREE.MeshStandardMaterial({color:dark,roughness:0.6,transparent:true});
     var m=new THREE.Mesh(new THREE.BoxGeometry(bw,1.45,0.4),[sideMat,sideMat,sideMat,sideMat,faceMat,backMat]);
     m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),edgeMat));
@@ -595,7 +606,6 @@
       d.className='slot filled'; d.textContent=parts[i]; d.style.animationDelay=(i*90)+'ms'; slotsEl.appendChild(d); }
   }
   var hardNumbers=false;
-  var COUNT_COLORS=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#b197fc','#f783ac','#63e6be'];
   var lastLayout=null;
   function placeTile(m,x,y,z,idx){
     var u=m.userData;
@@ -620,7 +630,7 @@
       var u=m.userData; if(u.state==='fly') continue;
       m.position.copy(u.home); m.rotation.set(0,0,0); m.scale.set(1,1,1); } }
   function makeCounter(colorHex,size){
-    var mat=new THREE.MeshStandardMaterial({color:colorHex,roughness:0.35,metalness:0.05,transparent:true,emissive:colorHex,emissiveIntensity:0.12});
+    var mat=new THREE.MeshStandardMaterial({color:colorHex,roughness:0.35,metalness:0.05,transparent:true,emissive:colorHex,emissiveIntensity:0.08});
     var m=new THREE.Mesh(new THREE.SphereGeometry(size,24,24),mat);
     m.userData={letter:'',kind:'counter',counted:false,side:0,wide:1,phase:Math.random()*6.28,state:'idle',anim:0,home:new THREE.Vector3(),mats:[mat,mat],hov:1};
     tileGroup.add(m); tiles.push(m);
@@ -638,39 +648,111 @@
     setTimeout(function(){ nextFn(); },4600);
   }
   /* ---------- count engine ---------- */
-  var countTarget=0,countDone=0;
-  function countMax(){ return hardNumbers?10:5; }
-  function newCount(n){
-    locked=false; clearHints();
-    var mx=countMax();
-    countTarget=(n===undefined)?(2+((Math.random()*(mx-1))|0)):Math.max(1,Math.min(10,n));
-    countDone=0;
-    var emoji=COUNT_EMOJI[(countTarget-1)%COUNT_EMOJI.length];
-    clueEl.textContent=emoji;
+  /* ---------- sequence engine ---------- */
+  var seqShown=[],seqHide=0,seqAnswer=0,seqWrong=0;
+  function newSeq(){
+    locked=false; seqWrong=0; clearHints();
+    var len=hardNumbers?5:4;
+    var start=1+((Math.random()*(hardNumbers?5:3))|0);
+    seqShown=[]; for(var i=0;i<len;i++) seqShown.push(start+i);
+    seqHide=1+((Math.random()*(len-2))|0);
+    seqAnswer=seqShown[seqHide];
+    clueEl.textContent=seqShown.map(function(v,i){ return i===seqHide?'?':v; }).join(' ');
     clueEl.classList.remove('happy','sad','dance');
-    renderCountDots(countTarget,0);
+    slotsEl.innerHTML='';
+    for(var s=0;s<len;s++){ var d=document.createElement('div');
+      d.className='slot'+(s===seqHide?' next':' filled'); d.textContent=(s===seqHide?'':seqShown[s]); d.style.animationDelay=(s*70)+'ms'; slotsEl.appendChild(d); }
+    var opts=[seqAnswer],guard=0,deltas=[-2,-1,1,2];
+    while(opts.length<3&&guard<20){ guard++; var cand=seqAnswer+deltas[(Math.random()*deltas.length)|0];
+      if(cand>0&&opts.indexOf(cand)<0) opts.push(cand); }
+    shuffle(opts);
+    clearTiles();
+    var list=[];
+    for(var q=0;q<opts.length;q++){ var t=makeTile(String(opts[q]),tileColorFor(String(opts[q]),q)); t.userData.kind='answer'; list.push([t,(q-1)*1.75,1.5]); }
+    mathLayout(list);
+    speakNow(seqShown.map(function(v,i){ return i===seqHide?'what comes next':numWord(v); }).join('... ')+'!',0.9,1.2);
+    showToast('🔢 What is missing?');
+  }
+  function seqTap(m){
+    var v=parseInt(m.userData.letter,10);
+    if(v===seqAnswer){
+      m.userData.state='fly'; m.userData.anim=0;
+      noteTap(true);
+      tuneNote(2); smallBurst(m.position);
+      bSpinV+=7; clueAnim('happy',750);
+      speakNow('Yes! '+seqAnswer+' comes next!',0.9,1.2);
+      mathWin(2,'🎉 '+seqAnswer+'!',numWord(seqAnswer)+' fits! Great ordering!','⭐ +2 stars!',function(){ if(mode==='seq') newSeq(); });
+    } else {
+      m.userData.state='shake'; m.userData.anim=0;
+      noteTap(false); seqWrong++; bWob=0.7; clueAnim('sad',550);
+      if(seqWrong>=2) hintNeeded(String(seqAnswer));
+      speak('Hmm! Count along and find the gap!',0.9,1.2);
+      showToast('Try again! 🔢');
+    }
+  }
+
+  /* ---------- subtract engine ---------- */
+  var subN=0,subK=0,subTaken=0,subWrong=0,subPhase=0;
+  function subMaxN(){ return hardNumbers?10:6; }
+  function newSub(){
+    locked=false; subWrong=0; clearHints();
+    var mx=subMaxN();
+    subN=2+((Math.random()*(mx-1))|0);
+    subK=1+((Math.random()*(subN-1))|0);
+    subTaken=0; subPhase=0;
+    clueEl.textContent=subN+' − '+subK+' = ?';
+    clueEl.classList.remove('happy','sad','dance');
+    renderCountDots(subN,0);
     clearTiles();
     var list=[],k;
-    if(countTarget<=5){ var cx0=-(countTarget-1)*0.85;
-      for(k=0;k<countTarget;k++){ var c1=makeCounter(COUNT_COLORS[k%COUNT_COLORS.length],0.42); c1.userData.kind='counter'; list.push([c1,cx0+k*1.7,1.5+((k%2)?0.3:-0.1)]); } }
-    else { var per=Math.ceil(countTarget/2);
-      for(k=0;k<countTarget;k++){ var row=(k/per)|0,kk=k-row*per,rn=(row===1)?(countTarget-per):per;
-        var c2=makeCounter(COUNT_COLORS[k%COUNT_COLORS.length],0.42); c2.userData.kind='counter'; list.push([c2,(kk-(rn-1)/2)*1.6,2.6-row*1.7]); } }
+    if(subN<=5){ var cx0=-(subN-1)*0.85;
+      for(k=0;k<subN;k++){ var c1=makeCounter('#ff6b6b',0.42); c1.userData.kind='take'; list.push([c1,cx0+k*1.7,1.5+((k%2)?0.3:-0.1)]); } }
+    else { var per=Math.ceil(subN/2);
+      for(k=0;k<subN;k++){ var row=(k/per)|0,kk=k-row*per,rn=(row===1)?(subN-per):per;
+        var c2=makeCounter('#ff6b6b',0.42); c2.userData.kind='take'; list.push([c2,(kk-(rn-1)/2)*1.6,2.6-row*1.7]); } }
     mathLayout(list);
-    speakNow('Tap each one and count with Beepo! One... two...',0.9,1.2);
-    showToast('🔢 Tap each one!');
+    speakNow(subN+' take away '+subK+'! Tap '+subK+' to take them!',0.9,1.2);
+    showToast('➖ Take away '+subK+'!');
   }
-  function countTap(m){
+  function subTakeTap(m){
     var u=m.userData;
     if(u.counted) return;
     u.counted=true; u.state='fly'; u.anim=0;
     noteTap(true); smallBurst(m.position);
-    countDone++; renderCountDots(countTarget,countDone);
+    subTaken++; renderCountDots(subN,subTaken);
     bSpinV+=5; clueAnim('happy',600);
-    speak(numWord(countDone),0.85,1.2);
-    tuneNote(countDone);
-    if(countDone>=countTarget){
-      mathWin(2,'🎉 '+countTarget+'!','You counted to '+countTarget+'! Great counting!','⭐ +2 stars! Counting champion!',function(){ if(mode==='count') newCount(); });
+    speak(numWord(subTaken)+' taken!',0.85,1.2);
+    tuneNote(subTaken);
+    if(subTaken>=subK){
+      subPhase=1;
+      var left=subN-subK;
+      var opts=[left],guard=0,deltas=[-2,-1,1,2];
+      while(opts.length<3&&guard<20){ guard++; var cand=left+deltas[(Math.random()*deltas.length)|0];
+        if(cand>0&&opts.indexOf(cand)<0) opts.push(cand); }
+      shuffle(opts);
+      var base=tiles.length;
+      for(var q=0;q<opts.length;q++){ var t=makeTile(String(opts[q]),tileColorFor(String(opts[q]),q+1)); t.userData.kind='answer'; placeTile(t,(q-1)*1.75,-1.5,0,base+q); }
+      speakNow('How many are left?',0.9,1.2);
+      showToast('❓ How many left?');
+    }
+  }
+  function subTap(m){
+    var v=parseInt(m.userData.letter,10),left=subN-subK;
+    if(v===left){
+      m.userData.state='fly'; m.userData.anim=0;
+      noteTap(true);
+      tuneNote(2); smallBurst(m.position);
+      bSpinV+=7; clueAnim('happy',750);
+      try{ var u=JSON.parse(localStorage.getItem('aury-math')||'{}')||{}; u[subN+' - '+subK]=true; localStorage.setItem('aury-math',JSON.stringify(u)); }catch(e){}
+      refreshMathBest();
+      speakNow('Yes! '+subN+' take away '+subK+' is '+left+'!',0.9,1.2);
+      mathWin(2,'🎉 '+subN+' − '+subK+' = '+left+'!',numWord(left)+' left! Great taking away!','⭐ +2 stars!',function(){ if(mode==='sub') newSub(); });
+    } else {
+      m.userData.state='shake'; m.userData.anim=0;
+      noteTap(false); subWrong++; bWob=0.7; clueAnim('sad',550);
+      if(subWrong>=2) hintNeeded(String(left));
+      speak('Hmm! Count what is left!',0.9,1.2);
+      showToast('Try again! ➖');
     }
   }
   /* ---------- add engine ---------- */
@@ -805,10 +887,12 @@
   function mathTap(m){
     var u=m.userData;
     if(locked) return;
-    if(u.kind==='counter'&&mode==='count'){ countTap(m); return; }
+    if(u.kind==='take'&&mode==='sub'&&subPhase===0){ subTakeTap(m); return; }
     if(u.kind==='answer'&&mode==='add'){ addTap(m); return; }
     if(u.kind==='more'&&mode==='more'){ moreTap(m); return; }
+    if(u.kind==='answer'&&mode==='sub'&&subPhase===1){ subTap(m); return; }
     if(u.kind==='answer'&&mode==='find'){ findTap(m); return; }
+    if(u.kind==='answer'&&mode==='seq'){ seqTap(m); return; }
   }
   function handleTap(cx,cy){
     lastAct=Date.now();
@@ -839,31 +923,34 @@
 
 
   /* ---------- modes ---------- */
-  var MODE_BLURBS={count:'Tap each firefly and count with Beepo!',add:'Two groups! Tap the right total!',more:'Which side has MORE? Tap the bigger side!',find:'Hear a number, tap its tile!'};
-  var MODE_DOCK={count:['d-hear','d-next'],add:['d-hear','d-next'],more:['d-hear','d-next'],find:['d-hear','d-next']};
-  var MODE_PILL={count:'🔢 Count',add:'➕ Add',more:'⚖️ More',find:'🔍 Find'};
+  var MODE_BLURBS={add:'Two groups! Tap the right total!',sub:'Take some away, then tell me how many are left!',seq:'A number is missing — which one fits?',more:'Which side has MORE? Tap the bigger side!',find:'Hear a number, tap its tile!'};
+  var MODE_DOCK={add:['d-hear','d-next'],sub:['d-hear','d-next'],seq:['d-hear','d-next'],more:['d-hear','d-next'],find:['d-hear','d-next']};
+  var MODE_PILL={add:'➕ Add',sub:'➖ Take',seq:'🔢 Order',more:'⚖️ More',find:'🔍 Find'};
   function applyDock(mo){ var vis=MODE_DOCK[mo]||[];
     ['d-hear','d-next'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display=(vis.indexOf(id)>=0)?'':'none'; });
     var mp=document.getElementById('modePill'); if(mp) mp.textContent=MODE_PILL[mo]||''; }
   function shakeSlot(i){ var s=slotsEl.children[i]; if(!s) return; s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); setTimeout(function(){ s.classList.remove('shake'); },450); }
   function setMode(mo){
     mode=mo; locked=false;
-    document.getElementById('m-count').classList.toggle('on',mo==='count');
+    document.getElementById('m-sub').classList.toggle('on',mo==='sub');
+    document.getElementById('m-seq').classList.toggle('on',mo==='seq');
     document.getElementById('m-add').classList.toggle('on',mo==='add');
     document.getElementById('m-more').classList.toggle('on',mo==='more');
     document.getElementById('m-find').classList.toggle('on',mo==='find');
     var mb=document.getElementById('modeBlurb'); if(mb) mb.textContent=MODE_BLURBS[mo]||'';
     applyDock(mo);
     document.getElementById('dock').style.display='flex';
-    if(mo==='count') newCount();
+    if(mo==='sub') newSub();
+    else if(mo==='seq') newSeq();
     else if(mo==='add') newAdd();
     else if(mo==='more') newMore();
     else if(mo==='find') newFind();
-    else newCount();
+    else newAdd();
   }
 
   /* ---------- panel ---------- */
-  document.getElementById('m-count').addEventListener('click',function(){ setMode('count'); });
+  document.getElementById('m-sub').addEventListener('click',function(){ setMode('sub'); });
+  document.getElementById('m-seq').addEventListener('click',function(){ setMode('seq'); });
   document.getElementById('m-add').addEventListener('click',function(){ setMode('add'); });
   document.getElementById('m-more').addEventListener('click',function(){ setMode('more'); });
   document.getElementById('m-find').addEventListener('click',function(){ setMode('find'); });
@@ -884,23 +971,49 @@
     showToast(slowVoice?'🐢 Slow talking on!':'Talking speed normal!'); });
 
   function hearMath(){
-    if(mode==='count') speakNow('Tap each one and count with Beepo!',0.9,1.2);
+    if(mode==='sub'){ if(subPhase===0) speakNow('Take away '+subK+'! Then tell me how many are left!',0.9,1.2); else speakNow('How many are left?',0.9,1.2); }
     else if(mode==='add') speakNow('What is '+numWord(addA)+' plus '+numWord(addB)+'? Tap the answer!',0.9,1.2);
     else if(mode==='more') speakNow('Which side has more? Tap the bigger side!',0.9,1.2);
     else if(mode==='find') speakNow('Find the number '+numWord(findN)+'!',0.85,1.25);
+    else if(mode==='seq') speakNow('A number is missing! Count along and tap it!',0.9,1.2);
   }
   function nextProblem(){
-    if(mode==='count') newCount();
+    if(mode==='sub') newSub();
     else if(mode==='add') newAdd();
     else if(mode==='more') newMore();
     else if(mode==='find') newFind();
-    else newCount();
+    else if(mode==='seq') newSeq();
+    else newSub();
   }
   document.getElementById('b-next').addEventListener('click',nextProblem);
   document.getElementById('b-hear').addEventListener('click',hearMath);
   document.getElementById('d-hear').addEventListener('click',hearMath);
   document.getElementById('d-next').addEventListener('click',nextProblem);
   var voiceBtn=document.getElementById('b-voice');
+  /* ---------- beepo paint shop ---------- */
+  var PAINTS=[{n:'Coral',b:'#e8f4f4',a:'#ff7a59'},{n:'Ocean',b:'#d8ecf5',a:'#2e9fc3'},{n:'Grape',b:'#e6ddf5',a:'#8a5fd0'},{n:'Sunny',b:'#fdf3d8',a:'#e8a13a'}];
+  function paintBeepo(i,quiet){
+    i=Math.max(0,Math.min(PAINTS.length-1,i));
+    var p=PAINTS[i];
+    bWhite.color.setHex(parseInt(p.b.slice(1),16));
+    bRed.color.setHex(parseInt(p.a.slice(1),16));
+    try{ localStorage.setItem('beepo-paint',String(i)); }catch(e){}
+    var btns=document.querySelectorAll('#paintRow .swatch');
+    for(var k=0;k<btns.length;k++) btns[k].classList.toggle('on',k===i);
+    if(!quiet){ bSpinV+=5; showToast('🎨 Beepo is '+p.n+' now!'); speakNow('Beepo is '+p.n+'!',0.95,1.25); }
+  }
+  (function buildPaintRow(){
+    var row=document.getElementById('paintRow'); if(!row) return;
+    var saved=0;
+    try{ saved=parseInt(localStorage.getItem('beepo-paint')||'0',10)||0; }catch(e){}
+    for(var i=0;i<PAINTS.length;i++){ (function(idx){
+      var b=document.createElement('button'); b.className='swatch'; b.title=PAINTS[idx].n;
+      b.style.background='linear-gradient(135deg,'+PAINTS[idx].b+' 50%,'+PAINTS[idx].a+' 50%)';
+      b.addEventListener('click',function(){ paintBeepo(idx); });
+      row.appendChild(b);
+    })(i); }
+    paintBeepo(Math.max(0,Math.min(PAINTS.length-1,saved)),true);
+  })();
   voiceBtn.addEventListener('click',function(){ voiceOn=!voiceOn; voiceBtn.classList.toggle('on',voiceOn);
     if(!voiceOn){ try{ window.speechSynthesis.cancel(); }catch(e){} } });
 
@@ -918,13 +1031,6 @@
     if(!savedName) savedName='AURY';
     try{ document.getElementById('nameInput').value=savedName; }catch(e){}
   }catch(e){}
-  function buildNumberGrid(){
-    var grid=document.getElementById('wordGrid');
-    grid.innerHTML='';
-    for(var n=1;n<=10;n++){ (function(num){ var b=document.createElement('button'); b.textContent=num; b.title='Count to '+num;
-      b.addEventListener('click',function(){ if(mode!=='count') setMode('count'); newCount(num); }); grid.appendChild(b); })(n); }
-  }
-  buildNumberGrid();
   refreshMathBest();
   document.getElementById('b-name').addEventListener('click',function(){
     var nm=(document.getElementById('nameInput').value||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,8);
@@ -972,13 +1078,13 @@
         if(u.hint){
           var hp=1.12+Math.sin(t*6+u.phase)*0.1;
           m.scale.set(hp*thx,hp*thy,hp*thx);
-          u.mats[1].emissiveIntensity=0.6;
+          u.mats[1].emissiveIntensity=0.45;
         } else {
           var targetS=(hovered===m)?1.18:1;
           if(u.hov===undefined) u.hov=1;
           u.hov+=(targetS-u.hov)*Math.min(1,rawDt*10);
           m.scale.set(u.hov*thx,u.hov*thy,u.hov*thx);
-          u.mats[1].emissiveIntensity=0.18+((u.hov-1)/0.18)*0.3;
+          u.mats[1].emissiveIntensity=0.12+((u.hov-1)/0.18)*0.3;
         }
       } else if(u.state==='jump'){
         u.anim+=rawDt;
@@ -1094,8 +1200,8 @@
 
   applyCam();
   buddyFit();
-  setMode('count');
-  showToast('👆 Go Aury! Tap and count! 🧮');
+  setMode('add');
+  showToast('👆 Go Aury! Add them up! 🧮');
   window.addEventListener('pointerdown',function(){
     speak('Hello Aury! I am Beepo! Tap and count with me!',0.9,1.25);
   },{once:true});
