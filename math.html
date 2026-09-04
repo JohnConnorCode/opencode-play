@@ -46,10 +46,10 @@
   .chip{background:linear-gradient(180deg,rgba(20,26,52,.9),rgba(10,14,28,.85));border:1px solid var(--stroke);backdrop-filter:blur(12px);border-radius:14px;padding:8px 14px;font-size:16px;font-weight:800;min-width:86px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:var(--card-shadow)}
   .chip small{display:block;font-size:9px;letter-spacing:.2em;color:var(--dim);font-weight:700;margin-bottom:2px}
   .chip.hero{border-color:var(--accent);box-shadow:0 0 22px rgba(255,122,89,.25),var(--card-shadow)}
-  #panelToggle{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:11;border:1px solid var(--stroke);background:linear-gradient(180deg,rgba(30,34,64,.95),rgba(12,16,32,.9));backdrop-filter:blur(12px);color:var(--text);border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:var(--card-shadow);transition:.18s;font-family:Inter,sans-serif}
+  #panelToggle{position:fixed;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));z-index:11;border:1px solid var(--stroke);background:linear-gradient(180deg,rgba(30,34,64,.95),rgba(12,16,32,.9));backdrop-filter:blur(12px);color:var(--text);border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:var(--card-shadow);transition:.18s;font-family:Inter,sans-serif}
   #panelToggle:hover{border-color:var(--accent);transform:translateY(-1px)}
-  #panel{position:fixed;top:92px;right:20px;z-index:11;width:272px;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(18,22,44,.92),rgba(10,13,28,.88));border:1px solid var(--stroke);backdrop-filter:blur(18px);border-radius:18px;padding:16px;scrollbar-width:thin;transition:transform .25s,opacity .25s;box-shadow:var(--card-shadow)}
-  #panel.hidden{transform:translateX(12px);opacity:0;pointer-events:none}
+  #panel{position:fixed;top:92px;left:20px;z-index:11;width:272px;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(18,22,44,.92),rgba(10,13,28,.88));border:1px solid var(--stroke);backdrop-filter:blur(18px);border-radius:18px;padding:16px;scrollbar-width:thin;transition:transform .25s,opacity .25s;box-shadow:var(--card-shadow)}
+  #panel.hidden{transform:translateX(-12px);opacity:0;pointer-events:none}
   #panel h2{font-size:10px;letter-spacing:.28em;color:var(--dim);font-weight:700}
   #panel .sec{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
   .btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
@@ -87,8 +87,9 @@
   #nameInput{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1px solid var(--stroke);border-radius:12px;color:var(--text);padding:10px 12px;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:Inter,sans-serif}
   #nameInput:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   /* clue dock */
-  #dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;width:min(94vw,660px)}
-  #clueWrap{background:rgba(8,10,24,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);border-radius:24px;padding:10px 22px;box-shadow:var(--card-shadow)}
+  #dock{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;background:linear-gradient(180deg,rgba(10,32,34,.88),rgba(4,18,20,.96));border-top:1px solid var(--stroke);border-radius:24px 24px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+  #clueWrap{background:transparent;border:none;backdrop-filter:none;border-radius:0;padding:0;box-shadow:none;cursor:pointer;pointer-events:auto}
+  #clue{font-family:var(--font-display);font-weight:800}
   #clue{font-size:60px;line-height:1;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));animation:bob 2.4s ease-in-out infinite;text-align:center}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
   #clue.happy{animation:cheer .7s ease}
@@ -104,7 +105,7 @@
   .slot.filled{border-style:solid;border-color:var(--good);background:linear-gradient(180deg,rgba(24,80,44,.85),rgba(14,50,28,.85));animation:pop .35s ease;box-shadow:0 0 16px rgba(92,240,138,.35)}
   .slot.word{width:auto;min-width:54px;padding:0 13px;font-size:21px;height:60px}
   @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-  #dockbtns{display:flex;gap:10px;pointer-events:auto}
+  #dockbtns{display:flex;gap:10px;pointer-events:auto;flex-wrap:wrap;justify-content:center;max-width:100%}#dockbtns #d-next{flex:1 1 200px;font-size:17px;padding:14px 20px}#dockbtns #d-hear{flex:0 1 auto}
   #dockbtns button{font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   #dockbtns #d-hear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
   #dockbtns #d-say{background:linear-gradient(180deg,#ff7a7a,#d63a4a);border-color:#ffb3b3;color:#fff;font-weight:800;box-shadow:0 0 18px rgba(255,90,90,.45)}
@@ -168,18 +169,18 @@
   #traceBtns button:disabled{opacity:.4;cursor:default}
   #traceCard.flash #traceCanvas{animation:tflash .5s ease}
   @keyframes tflash{0%{box-shadow:0 0 0 0 rgba(90,214,111,.9)}100%{box-shadow:0 0 0 40px rgba(90,214,111,0)}}
-  #madefor{position:fixed;left:20px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--dim);background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px);pointer-events:none}
+  #madefor{display:none}
   #madefor b{color:var(--accent)}
   #progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:20;background:rgba(255,255,255,.08)}
   #progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:0 99px 99px 0;box-shadow:0 0 12px rgba(255,122,89,.7);transition:width .5s ease}
   body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #dock,body.ui-hidden #panelToggle,body.ui-hidden #madefor{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:158px;right:12px;width:226px;max-height:38vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}header{padding:calc(14px + env(safe-area-inset-top)) 14px 14px}#dockbtns button{padding:12px 18px;font-size:14px}#traceCanvas{max-height:46vh}#traceLbl{font-size:14px}#traceBtns button{padding:10px 14px;font-size:12px}#traceCard{padding:10px;gap:8px}nav a{padding:8px 12px;font-size:11px}.btns{grid-template-columns:1fr 1fr}#wordGrid{gap:4px}.chip{min-width:0;padding:6px 9px;font-size:13px}#chips{gap:6px}}}
-  @media(max-width:380px){.btns{grid-template-columns:1fr}.btns.modes{grid-template-columns:1fr 1fr}#panel{width:200px;bottom:150px}#mapCard{max-height:92vh}#wotdMain{font-size:24px}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 14px;font-size:12px}}
+  @media(max-width:720px){#panel{top:auto;bottom:calc(236px + env(safe-area-inset-bottom));left:12px;right:auto;width:226px;max-height:34vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}.brand p,.brand .rule{display:none}.brand nav{flex-wrap:nowrap;overflow-x:auto;max-width:58vw;padding-bottom:4px;scrollbar-width:none}.brand nav::-webkit-scrollbar{display:none}header{padding:calc(14px + env(safe-area-inset-top)) 14px 14px}#toast{top:118px}#dockbtns button{padding:12px 18px;font-size:14px}#traceCanvas{max-height:46vh}#traceLbl{font-size:14px}#traceBtns button{padding:10px 14px;font-size:12px}#traceCard{padding:10px;gap:8px}nav a{padding:8px 12px;font-size:11px;flex:none}.btns{grid-template-columns:1fr 1fr}#wordGrid{gap:4px}.chip{min-width:0;padding:6px 9px;font-size:13px}#chips{gap:6px}}}
+  @media(max-width:380px){.btns{grid-template-columns:1fr}.btns.modes{grid-template-columns:1fr 1fr}#panel{width:200px}#mapCard{max-height:92vh}#wotdMain{font-size:24px}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 14px;font-size:12px}}
   @media(hover:none){button:hover,.brand a:hover,#panelToggle:hover,.stop:hover{transform:none!important;filter:none}}
   #panelToggle:active{transform:scale(.97)}
   .brand a:active{transform:scale(.97)}
   .stop:active{transform:scale(.98)}
-  @media(max-height:500px) and (orientation:landscape){#clue{font-size:38px}#clueWrap{padding:6px 16px}.slot{width:40px;height:48px;font-size:24px;border-radius:12px}.slot.word{font-size:15px;height:44px}#dock{gap:8px;bottom:calc(10px + env(safe-area-inset-bottom))}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 16px;font-size:13px}.brand p,.brand .rule,.brand nav{display:none}.brand h1{font-size:17px}header{padding-top:calc(8px + env(safe-area-inset-top))}#panel{top:auto;bottom:calc(110px + env(safe-area-inset-bottom));max-height:62vh;max-height:62dvh}#traceCanvas{max-height:52vh;max-height:52dvh}#mapCard{max-height:94vh;max-height:94dvh}}
+  @media(max-height:500px) and (orientation:landscape){#clue{font-size:38px}#clueWrap{padding:6px 16px}.slot{width:40px;height:48px;font-size:24px;border-radius:12px}.slot.word{font-size:15px;height:44px}#dock{gap:8px;bottom:0}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 16px;font-size:13px}.brand p,.brand .rule,.brand nav{display:none}.brand h1{font-size:17px}header{padding-top:calc(8px + env(safe-area-inset-top))}#panel{top:auto;bottom:calc(170px + env(safe-area-inset-bottom));max-height:62vh;max-height:62dvh}#traceCanvas{max-height:52vh;max-height:52dvh}#mapCard{max-height:94vh;max-height:94dvh}}
   @media(prefers-reduced-motion:reduce){#clue,.slot.next,.stop.next,#loader .bar i,#loader .rocket,#traceCard.flash #traceCanvas{animation:none!important}#bigmsg{transition:opacity .2s ease}}
 </style>
 </head>
@@ -237,8 +238,8 @@
 <button id="panelToggle">⚙️ CONTROLS</button>
 
 <div id="dock">
-  <div id="modePill">✏️ Spell</div>
-  <div id="clueWrap"><div id="clue">🐱</div></div>
+  <div id="modePill">➕ Add</div>
+  <div id="clueWrap" title="Tap to hear it"><div id="clue">❓</div></div>
   <div id="slots"></div>
   <div id="dockbtns"><button id="d-hear">🔊 Hear it</button><button id="d-next">Next ➜</button></div>
 </div>
@@ -577,7 +578,7 @@
       if(stars===next){ showToast('🌈 '+stars+' stars total! Amazing!'); } } }
   function pilotName(){ try{ return (localStorage.getItem('words-name')||'AURY').toUpperCase(); }catch(e){ return 'AURY'; } }
   var taps=0,correct=0;
-  function noteTap(ok){ taps++; correct+=ok?1:0; refreshAcc(); logActivity({taps:1,correct:ok?1:0}); }
+  function noteTap(ok){ taps++; correct+=ok?1:0; refreshAcc(); logActivity({taps:1,correct:ok?1:0}); if(ok&&navigator.vibrate){ try{ navigator.vibrate(15); }catch(e){} } }
   function refreshAcc(){ var el=document.getElementById('acc'); if(el) el.textContent=taps?('🎯 '+Math.round(correct/taps*100)+'% · '+correct+'/'+taps+' taps'):'🎯 —'; }
   function showToast(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(toastH); toastH=setTimeout(function(){toast.classList.remove('show')},1800); }
   function bigMsg(t,ms){ bigmsg.textContent=t; bigmsg.classList.add('show'); setTimeout(function(){ bigmsg.classList.remove('show'); },ms||1400); }
@@ -638,6 +639,7 @@
   }
   function mathWin(starN,bigText,sayText,toastText,nextFn){
     locked=true;
+    if(navigator.vibrate){ try{ navigator.vibrate([30,50,30]); }catch(e){} }
     addStars(starN); mathRounds++;
     mathProgress(Math.min(100,mathRounds*12));
     if(mathRounds>mathBest){ mathBest=mathRounds; try{localStorage.setItem('aury-mathbest',String(mathBest));}catch(e){} refreshMathBest(); }
@@ -988,6 +990,7 @@
   document.getElementById('b-next').addEventListener('click',nextProblem);
   document.getElementById('b-hear').addEventListener('click',hearMath);
   document.getElementById('d-hear').addEventListener('click',hearMath);
+  document.getElementById('clueWrap').addEventListener('click',hearMath);
   document.getElementById('d-next').addEventListener('click',nextProblem);
   var voiceBtn=document.getElementById('b-voice');
   /* ---------- beepo paint shop ---------- */

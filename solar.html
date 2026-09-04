@@ -8,9 +8,9 @@
   :root{ --accent:#ffb300; --bg:#04040c; --panel:rgba(10,14,28,.78);
     --stroke:rgba(255,179,0,.22); --text:#eaf6ff; --dim:#8fa0b8; }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;overflow:hidden;background:radial-gradient(1100px 700px at 50% 18%,#101230 0%,#05050f 55%,#020207 100%);color:var(--text);font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif}
+  html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;background:radial-gradient(1100px 700px at 50% 18%,#101230 0%,#05050f 55%,#020207 100%);color:var(--text);font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
   #scene-container{position:fixed;inset:0}
-  #scene-container canvas{display:block;cursor:grab}
+  #scene-container canvas{display:block;cursor:grab;touch-action:none}
   #scene-container canvas:active{cursor:grabbing}
   #vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,8,.5) 100%)}
   #loader{position:fixed;inset:0;z-index:60;background:#04040c;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .5s}
@@ -32,7 +32,7 @@
   .chip{background:var(--panel);border:1px solid var(--stroke);backdrop-filter:blur(12px);border-radius:10px;padding:7px 12px;font-size:12px;font-variant-numeric:tabular-nums;min-width:78px;text-align:center}
   .chip small{display:block;font-size:9px;letter-spacing:.22em;color:var(--dim)}
   #panelToggle{position:fixed;right:20px;bottom:20px;z-index:11;border:1px solid var(--stroke);background:var(--panel);backdrop-filter:blur(12px);color:var(--text);border-radius:999px;padding:10px 18px;font-size:12px;letter-spacing:.14em;cursor:pointer}
-  #panel{position:fixed;top:86px;right:20px;z-index:11;width:264px;max-height:calc(100vh - 190px);overflow-y:auto;background:var(--panel);border:1px solid var(--stroke);backdrop-filter:blur(16px);border-radius:14px;padding:14px;scrollbar-width:thin}
+  #panel{position:fixed;top:86px;right:20px;z-index:11;width:264px;max-height:calc(100vh - 190px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--stroke);backdrop-filter:blur(16px);border-radius:14px;padding:14px;scrollbar-width:thin}
   #panel.hidden{transform:translateX(12px);opacity:0;pointer-events:none}
   #panel h2{font-size:10px;letter-spacing:.3em;color:var(--dim)}
   #panel .sec{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
@@ -79,7 +79,8 @@
   body.kid #hint{font-size:13px}
   body.kid button{font-size:13px}
   body.kid .grown{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:70px;right:12px;width:230px;max-height:46vh}#hint{display:none}.chip:nth-child(3){display:none}.brand a{padding:5px 9px;font-size:10px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+  @media(max-width:720px){#panel{top:auto;bottom:70px;right:12px;width:230px;max-height:46vh}#hint{display:none}.chip:nth-child(3){display:none}.chip{min-width:0;padding:6px 9px;font-size:11px}#chips{gap:6px}.brand p,.brand .rule{display:none}.brand h1{font-size:17px}.brand nav{flex-wrap:nowrap;overflow-x:auto;max-width:58vw;padding-bottom:4px;scrollbar-width:none}.brand nav::-webkit-scrollbar{display:none}.brand a{padding:8px 12px;font-size:11px;flex:none}#toast{top:118px}#quizbar{top:170px;font-size:14px}#infocard{max-width:56vw}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+  @media(pointer:coarse){input[type=range]{height:28px}input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px}input[type=range]::-moz-range-thumb{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -873,7 +874,7 @@
     target.addScaledVector(right,-dx*s*60); target.addScaledVector(up,dy*s*60);
     targetGoal=null;
   }
-  canvas.addEventListener('pointerdown',function(e){ dragging=true; movedPx=0; lastX=e.clientX; lastY=e.clientY; panning=(e.button===2||e.shiftKey); try{canvas.setPointerCapture(e.pointerId);}catch(err){} });
+  canvas.addEventListener('pointerdown',function(e){ if(dragging) return; dragging=true; movedPx=0; lastX=e.clientX; lastY=e.clientY; panning=(e.button===2||e.shiftKey); try{canvas.setPointerCapture(e.pointerId);}catch(err){} });
   window.addEventListener('pointermove',function(e){
     mouseX=e.clientX; mouseY=e.clientY;
     if(!dragging) return;
@@ -885,7 +886,9 @@
     var was=dragging; dragging=false; panning=false;
     if(was&&movedPx<7) handleClick(e.clientX,e.clientY);
   });
+  window.addEventListener('pointercancel',function(){ dragging=false; panning=false; });
   canvas.addEventListener('wheel',function(e){ e.preventDefault(); tRadius=clamp(tRadius*(1+e.deltaY*0.0011),4,120); },{passive:false});
+  canvas.addEventListener('contextmenu',function(e){ e.preventDefault(); });
   canvas.addEventListener('dblclick',function(){ clearFocus(); showToast('Free camera'); });
 
   /* ---------- picking ---------- */
