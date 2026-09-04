@@ -53,6 +53,23 @@
   #panel h2{font-size:10px;letter-spacing:.28em;color:var(--dim);font-weight:700}
   #panel .sec{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
   .btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  #modePill{align-self:center;font-size:11px;font-weight:800;letter-spacing:.14em;color:#1a1000;background:linear-gradient(180deg,#ffe89a,var(--accent));border-radius:999px;padding:5px 14px;box-shadow:0 4px 14px rgba(255,207,63,.4);pointer-events:none}
+  .slot.shake{animation:slotshake .4s ease;border-color:#ff7a7a!important}
+  @keyframes slotshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+  #modeBlurb{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.55;min-height:32px}
+  .btns.modes{grid-template-columns:1fr 1fr;gap:8px}
+  button.mode{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.15);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+  button.mode .mi{font-size:26px;line-height:1.25}
+  button.mode .ml{font-size:11px;font-weight:800;letter-spacing:.1em;font-family:var(--font-display)}
+  button.mode.on{background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:#fff3c4;color:#1a1000;box-shadow:0 3px 0 rgba(120,70,0,.55),0 0 20px rgba(255,207,63,.5)}
+  button.mode:active{transform:scale(.96)}
+  .switches{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  button.switch{position:relative;display:flex;align-items:center;padding:9px 10px 9px 48px;border-radius:12px;font-size:12px;text-align:left}
+  button.switch::before{content:'';position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:18px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);transition:.18s}
+  button.switch::after{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#8a93a8;transition:.18s}
+  button.switch.on{background:rgba(92,240,138,.08);border-color:rgba(92,240,138,.45);color:var(--text);box-shadow:none}
+  button.switch.on::before{background:rgba(92,240,138,.35);border-color:var(--good)}
+  button.switch.on::after{transform:translateY(-50%) translateX(12px);background:var(--good);box-shadow:0 0 8px rgba(92,240,138,.7)}
   button{border:1px solid rgba(255,207,63,.22);background:rgba(255,207,63,.08);color:var(--text);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:600;cursor:pointer;transition:.16s;font-family:Inter,sans-serif}
   button:hover{background:rgba(255,207,63,.2);transform:translateY(-1px)}
   button:active{transform:translateY(0) scale(.98)}
@@ -62,6 +79,7 @@
   #wordGrid button{font-size:20px;padding:9px 2px;position:relative;border-radius:12px}
   #wordGrid button.done{border-color:var(--good)}
   #wordGrid button.done::after{content:'✓';position:absolute;top:2px;right:5px;font-size:10px;font-weight:800;color:var(--good)}
+  #wordCount{color:var(--accent);letter-spacing:.1em;font-size:10px}
   #nameRow{display:flex;gap:6px;margin-top:10px}
   #nameInput{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1px solid var(--stroke);border-radius:12px;color:var(--text);padding:10px 12px;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:Inter,sans-serif}
   #nameInput:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
@@ -86,6 +104,7 @@
   #dockbtns{display:flex;gap:10px;pointer-events:auto}
   #dockbtns button{font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   #dockbtns #d-hear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+  #dockbtns #d-say{background:linear-gradient(180deg,#ff7a7a,#d63a4a);border-color:#ffb3b3;color:#fff;font-weight:800;box-shadow:0 0 18px rgba(255,90,90,.45)}
   #dockbtns #d-next{background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800}
   #bigmsg{position:fixed;top:32%;left:50%;transform:translate(-50%,-46%) scale(.92);z-index:14;font-family:var(--font-display);font-size:clamp(42px,9vw,96px);font-weight:800;letter-spacing:.02em;opacity:0;pointer-events:none;text-shadow:0 0 32px var(--accent),0 4px 0 rgba(0,0,0,.45);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);text-align:center;white-space:nowrap}
   #bigmsg.show{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,1.4,.4,1)}
@@ -100,6 +119,7 @@
   #mapTitle{font-family:var(--font-display);font-size:19px;font-weight:800;letter-spacing:.06em}
   #m-close{border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px}
   #mapScroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 20px;scrollbar-width:thin}
+  #m-report{width:100%;margin-bottom:14px;background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:var(--accent);color:#1a1000;font-weight:800;font-size:14px;padding:12px;border-radius:14px}
   #mapScroll h2{font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:10px}
   #mapScroll h2 small{letter-spacing:.05em;text-transform:none}
   .sec{margin-bottom:18px}
@@ -108,7 +128,7 @@
   #wotdMain{font-size:30px;font-weight:900;letter-spacing:.08em}
   #wotdMain #wotdEmoji{font-size:34px;margin-right:8px}
   #wotdCard.done #wotdMain{color:#7dff9a}
-  #wotdCard button{margin-top:2px}
+  #wotdCard button{margin-top:2px;background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800}
   #crewShelf{display:flex;flex-wrap:wrap;gap:10px}
   .crew{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;min-width:64px}
   .crew .em{font-size:26px;line-height:1}
@@ -140,6 +160,8 @@
   #traceCanvas{background:#fffdf6;border-radius:20px;box-shadow:0 16px 50px rgba(0,0,0,.55);touch-action:none;cursor:crosshair;max-width:86vw;max-height:58vh;max-height:58dvh}
   #traceBtns{display:flex;gap:10px}
   #traceBtns button{padding:11px 18px;font-size:14px;border-radius:999px}
+  #traceBtns #t-next:not(:disabled){background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800;box-shadow:0 4px 16px rgba(255,207,63,.4)}
+  #traceLbl{font-family:var(--font-display)}
   #traceBtns button:disabled{opacity:.4;cursor:default}
   #traceCard.flash #traceCanvas{animation:tflash .5s ease}
   @keyframes tflash{0%{box-shadow:0 0 0 0 rgba(90,214,111,.9)}100%{box-shadow:0 0 0 40px rgba(90,214,111,0)}}
@@ -149,7 +171,7 @@
   #progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:0 99px 99px 0;box-shadow:0 0 12px rgba(255,207,63,.7);transition:width .5s ease}
   body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #dock,body.ui-hidden #panelToggle,body.ui-hidden #madefor{display:none}
   @media(max-width:720px){#panel{top:auto;bottom:158px;right:12px;width:226px;max-height:38vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}header{padding:calc(14px + env(safe-area-inset-top)) 14px 14px}#dockbtns button{padding:12px 18px;font-size:14px}#traceCanvas{max-height:46vh}#traceLbl{font-size:14px}#traceBtns button{padding:10px 14px;font-size:12px}#traceCard{padding:10px;gap:8px}nav a{padding:8px 12px;font-size:11px}.btns{grid-template-columns:1fr 1fr}#wordGrid{gap:4px}.chip{min-width:0;padding:6px 9px;font-size:13px}#chips{gap:6px}}}
-  @media(max-width:380px){.btns{grid-template-columns:1fr}#panel{width:200px;bottom:150px}#mapCard{max-height:92vh}#wotdMain{font-size:24px}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 14px;font-size:12px}}
+  @media(max-width:380px){.btns{grid-template-columns:1fr}.btns.modes{grid-template-columns:1fr 1fr}#panel{width:200px;bottom:150px}#mapCard{max-height:92vh}#wotdMain{font-size:24px}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 14px;font-size:12px}}
   @media(hover:none){button:hover,.brand a:hover,#panelToggle:hover,.stop:hover{transform:none!important;filter:none}}
   #panelToggle:active{transform:scale(.97)}
   .brand a:active{transform:scale(.97)}
@@ -165,7 +187,7 @@
 <div id="vignette"></div>
 
 <header>
-  <div class="brand"><h1>AURY'S <span>WORD ROCKET</span></h1><p>3D SPELLING ADVENTURE · AGE 3+</p><div class="pilot">🚀 PILOT: AURY</div><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" class="active" title="You are here: Word Rocket">🚀 Words</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
+  <div class="brand"><h1>AURY'S <span>WORD ROCKET</span></h1><p>3D SPELLING ADVENTURE · AGE 3+</p><div class="pilot">🚀 PILOT: AURY</div><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" class="active" title="You are here: Word Rocket">🚀 Words</a><a href="math.html" title="Math Meadow">🧮 Math</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
   <div id="chips">
     <div class="chip hero"><small>⭐ STARS</small><span id="stars">0</span></div>
     <div class="chip"><small>📝 WORDS</small><span id="words">0</span></div>
@@ -174,33 +196,40 @@
 
 <aside id="panel">
   <h2>PLAY</h2>
+  <div id="modeBlurb">Tap the letters in order to spell the word.</div>
+  <div class="btns modes">
+    <button id="m-spell" class="on mode"><span class="mi">✏️</span><span class="ml">Spell</span></button>
+    <button id="m-letters" class="mode"><span class="mi">🔤</span><span class="ml">Letters</span></button>
+    <button id="b-trace" class="mode"><span class="mi">✍️</span><span class="ml">Trace</span></button>
+    <button id="b-rhyme" class="mode"><span class="mi">👯</span><span class="ml">Rhyme</span></button>
+    <button id="b-read" class="mode"><span class="mi">📖</span><span class="ml">Read</span></button>
+    <button id="b-sounds" class="mode"><span class="mi">👂</span><span class="ml">Sounds</span></button>
+    <button id="b-sight" class="mode"><span class="mi">👁️</span><span class="ml">Sight</span></button>
+    <button id="b-first" class="mode"><span class="mi">🧩</span><span class="ml">First</span></button>
+  </div>
+  <div class="sec"><h2>ACTIONS</h2>
   <div class="btns">
-    <button id="m-spell" class="on">✏️ Spell</button>
-    <button id="m-letters">🔤 Letters</button>
-    <button id="b-trace">✍️ Trace</button>
-    <button id="b-rhyme">👯 Rhyme</button>
-    <button id="b-read">📖 Read</button>
-    <button id="b-sounds">👂 Sounds</button>
-    <button id="b-sight">👁️ Sight</button>
-    <button id="b-first">🧩 First</button>
-    <button id="b-sky">🌈 Sky</button>
-    <button id="b-case">🔠 abc</button>
-    <button id="b-slow">🐢 Slow voice</button>
     <button id="b-next">🎲 New word</button>
     <button id="b-hear">🔊 Hear word</button>
     <button id="b-abc">🎵 ABC song</button>
-    <button id="b-voice" class="on">🔊 Voice</button>
-    <button id="b-tricky">😈 Tricky</button>
-    <button id="b-vowels" class="on">🔴 Vowels</button>
     <button id="b-reset">Reset ⭐</button>
-  </div>
+  </div></div>
+  <div class="sec"><h2>SWITCHES</h2>
+  <div class="switches">
+    <button id="b-sky" class="switch">🌈 Sky</button>
+    <button id="b-case" class="switch">🔠 abc</button>
+    <button id="b-slow" class="switch">🐢 Slow voice</button>
+    <button id="b-voice" class="switch on">🔊 Voice</button>
+    <button id="b-tricky" class="switch">😈 Tricky</button>
+    <button id="b-vowels" class="switch on">🔴 Vowels</button>
+  </div></div>
   <div class="sec"><h2>⭐ PILOT AURY</h2>
     <div id="nameRow">
       <input id="nameInput" maxlength="8" placeholder="AURY" value="AURY">
       <button id="b-name" style="white-space:nowrap">Save ➜</button>
     </div>
   </div>
-  <div class="sec"><h2>PICK A WORD</h2><div id="wordGrid"></div></div>
+  <div class="sec"><h2>PICK A WORD <span id="wordCount"></span></h2><div id="wordGrid"></div></div>
   <div class="sec"><h2>💡 FOR GROWN-UPS</h2>
     <div style="font-size:11px;color:var(--dim);line-height:1.7;margin-top:6px">Say each <b>sound</b> together with Aury as he taps (“mmm!”). Wrong taps are free — no penalty, just the sound. Tricky adds extra letters when spelling gets easy. Progress saves on this device.</div>
     <div id="acc" style="font-size:12px;color:var(--text);margin-top:6px;font-variant-numeric:tabular-nums">🎯 —</div>
@@ -209,6 +238,7 @@
 <button id="panelToggle">⚙️ CONTROLS</button>
 
 <div id="dock">
+  <div id="modePill">✏️ Spell</div>
   <div id="clueWrap"><div id="clue">🐱</div></div>
   <div id="slots"></div>
   <div id="dockbtns"><button id="d-hear">🔊 Hear it</button><button id="d-say">🎤 Say it!</button><button id="d-stretch">🐌 Stretch</button><button id="d-next">Next ➜</button><button id="d-map">🗺️ Map</button></div>
@@ -225,6 +255,7 @@
       <button id="m-close">✕</button>
     </div>
     <div id="mapScroll">
+      <button id="m-report">⭐ See my report card</button>
       <div id="wotdCard">
         <div id="wotdLabel">🎁 TODAY'S GIFT WORD</div>
         <div id="wotdMain"><span id="wotdEmoji"></span><span id="wotdWord"></span></div>
@@ -532,9 +563,14 @@
   function clearHints(){ for(var i=0;i<tiles.length;i++) tiles[i].userData.hint=false; }
   function hintNeeded(need){
     for(var i=0;i<tiles.length;i++){ var u=tiles[i].userData;
-      if(u.state==='idle'&&tiles[i].userData.letter===need&&!u.hint){ u.hint=true; break; } }
+      if(u.state==='idle'&&tiles[i].userData.letter===need&&!u.hint){ u.hint=true; pupilPop=Math.max(pupilPop,0.6); break; } }
     showToast('✨ Look for the glowing “'+need+'”!');
   }
+
+  /* ---------- fly trails ---------- */
+  var trails=[];
+  var trailTex=radialTex('rgba(255,210,110,0.9)');
+  function spawnTrail(x,y,z){ var sm=new THREE.SpriteMaterial({map:trailTex,color:0xffd76a,transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false}); var sp=new THREE.Sprite(sm); sp.position.set(x,y,z); var sc=0.45+Math.random()*0.3; sp.scale.set(sc,sc,1); scene.add(sp); trails.push({m:sp,life:0}); }
 
   /* ---------- confetti ---------- */
   var bursts=[];
@@ -566,7 +602,7 @@
   starsEl.textContent=stars;
   function saveWords(){ try{ localStorage.setItem('aury-words',JSON.stringify(doneSet)); }catch(e){} }
   function updateProgress(){ try{ var n=0; for(var k in doneSet){ if(doneSet.hasOwnProperty(k)) n++; } var pct=Math.round(n/WORDS.length*100); document.getElementById('progressFill').style.width=pct+'%'; }catch(e){} }
-  function refreshWordsChip(){ var n=0; for(var k in doneSet){ if(doneSet.hasOwnProperty(k)) n++; } wordsEl.textContent=n+'/'+WORDS.length; updateProgress(); return n; }
+  function refreshWordsChip(){ var n=0; for(var k in doneSet){ if(doneSet.hasOwnProperty(k)) n++; } wordsEl.textContent=n+'/'+WORDS.length; updateProgress(); var wc=document.getElementById('wordCount'); if(wc) wc.textContent='· '+n+'/'+WORDS.length; return n; }
   refreshWordsChip();
   function saveStars(){ try{ localStorage.setItem('kid-stars',String(stars)); }catch(e){} }
   /* ---------- activity log (fuels the report card) ---------- */
@@ -617,6 +653,7 @@
       var d=document.createElement('div');
       d.className='slot'+(i===nextIdx?' next':'')+(i<nextIdx?' filled':'');
       d.textContent=(i<nextIdx)?w[i]:'';
+      d.style.animationDelay=(i*70)+'ms';
       slotsEl.appendChild(d);
     }
   }
@@ -624,6 +661,7 @@
     wordIdx=(i===undefined)?wordIdx:((i%WORDS.length+WORDS.length)%WORDS.length);
     nextIdx=0; locked=false; wrongStreak=0;
     var W=WORDS[wordIdx];
+    try{ localStorage.setItem('aury-nextup',JSON.stringify({w:W.w,e:W.e})); }catch(e){}
     clueEl.textContent=W.e;
     clueEl.classList.remove('happy','sad','dance');
     renderSlots();
@@ -731,6 +769,7 @@
       wrongStreak++; noteTap(false);
       if(wrongStreak>=2) hintNeeded(need);
       bWob=0.7; clueAnim('sad',550);
+      shakeSlot(nextIdx);
       speak(u.letter+'. Hmm! We need '+need+'. '+PHONICS[need]+'!',0.9,1.2);
       showToast('We need “'+need+'” — listen! 👂');
     }
@@ -768,7 +807,7 @@
   function renderRhymeSlots(){
     slotsEl.innerHTML='';
     var w=rhymeTarget.w;
-    for(var i=0;i<w.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=w[i]; slotsEl.appendChild(d); }
+    for(var i=0;i<w.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=w[i]; d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
   }
   function rhymeTap(m){
     var u=m.userData;
@@ -778,6 +817,7 @@
       addStars(1);
       bSpinV+=7; clueAnim('happy',750); tuneNote(2); smallBurst(m.position);
       celebrateAt(m.position.x,m.position.y+1,m.position.z);
+      tuneFanfare(); haloPulse=1;
       speakNow('Yes! '+rhymeTarget.w+' and '+rhymeAnswer.w+' rhyme! Yay!',0.9,1.2);
       bigMsg('🎉 '+rhymeTarget.w+' + '+rhymeAnswer.w+'!');
       locked=true;
@@ -851,7 +891,7 @@
     slotsEl.innerHTML='';
     for(var i=0;i<readWords.length;i++){ var d=document.createElement('div');
       d.className='slot word'+(i<readNext?' filled':'')+(i===readNext?' next':'');
-      d.textContent=readWords[i]; slotsEl.appendChild(d); }
+      d.textContent=readWords[i]; d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
   }
   function readTap(m){
     var u=m.userData,need=readWords[readNext];
@@ -980,7 +1020,7 @@
   }
   function renderSightSlots(w){
     slotsEl.innerHTML='';
-    for(var i=0;i<w.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=w[i]; slotsEl.appendChild(d); }
+    for(var i=0;i<w.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=w[i]; d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
   }
   function sightTap(m){
     var w=SIGHT[sightIdx%SIGHT.length];
@@ -990,6 +1030,7 @@
       m.userData.state='fly'; m.userData.anim=0;
       noteTap(true);
       tuneNote(3); smallBurst(m.position); bSpinV+=5;
+      celebrateAt(m.position.x,m.position.y+1,m.position.z);
       renderSightSlots(w); clueAnim('happy',750);
       if(!sightStarred){ sightStarred=true; addStars(1); }
       speakNow(w+'! Great reading!',0.9,1.2);
@@ -1021,7 +1062,7 @@
     clueEl.classList.remove('happy','sad','dance');
     slotsEl.innerHTML='';
     for(var i=0;i<missTarget.w.length;i++){ var d=document.createElement('div');
-      d.className='slot'+(i===0?' next':' filled'); d.textContent=(i===0?'':missTarget.w[i]); slotsEl.appendChild(d); }
+      d.className='slot'+(i===0?' next':' filled'); d.textContent=(i===0?'':missTarget.w[i]); d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
     swapTiles(function(){
       for(var k=0;k<opts.length;k++) makeTile(opts[k],tileColorFor(opts[k],k));
       layoutTiles();
@@ -1036,6 +1077,7 @@
       noteTap(true); missWrong=0; clearHints();
       addStars(1);
       bSpinV+=7; clueAnim('happy',750); tuneNote(3);
+      celebrateAt(0,2.5,0); tuneFanfare(); haloPulse=1;
       var W=missTarget.w;
       slotsEl.innerHTML='';
       for(var i=0;i<W.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=W[i]; slotsEl.appendChild(d); }
@@ -1048,6 +1090,7 @@
       noteTap(false); missWrong++; bWob=0.7; clueAnim('sad',550);
       if(missWrong>=2) hintNeeded(missOnset);
       speak(L+'. Hmm! Listen! '+PHONICS[missOnset]+'...!',0.9,1.2);
+      shakeSlot(0);
       showToast('Listen for the first sound! 👂');
     }
   }
@@ -1214,8 +1257,16 @@
   function openMap(){ renderMap(); document.getElementById('mapOverlay').classList.add('show'); ac(); }
   document.getElementById('d-map').addEventListener('click',openMap);
   document.getElementById('m-close').addEventListener('click',function(){ document.getElementById('mapOverlay').classList.remove('show'); });
+  document.getElementById('m-report').addEventListener('click',function(){ location.href='report.html'; });
 
   /* ---------- modes ---------- */
+  var MODE_BLURBS={spell:'Tap the letters in order to spell the word.',letters:'Free play — tap any letter to hear its name and sound.',trace:'Trace the letter with a finger. Start at the green dot.',rhyme:'Which word rhymes? Listen for the matching ending.',read:'Tap each word left to right, then read the sentence.',sounds:'Hear a sound, tap its letter. S-A-T first!',sight:'Which tile says the word? Look carefully!',missing:'The first sound is missing — which letter starts it?'};
+  var MODE_DOCK={spell:['d-hear','d-stretch','d-next','d-map'],rhyme:['d-hear','d-stretch','d-next','d-map'],read:['d-hear','d-say','d-stretch','d-next','d-map'],sounds:['d-hear','d-next','d-map'],sight:['d-hear','d-next','d-map'],missing:['d-hear','d-stretch','d-next','d-map'],letters:[],trace:[]};
+  var MODE_PILL={spell:'✏️ Spell',letters:'🔤 Letters',trace:'✍️ Trace',rhyme:'👯 Rhyme',read:'📖 Read',sounds:'👂 Sounds',sight:'👁️ Sight',missing:'🧩 First sound'};
+  function applyDock(mo){ var vis=MODE_DOCK[mo]||[];
+    ['d-hear','d-say','d-stretch','d-next','d-map'].forEach(function(id){ document.getElementById(id).style.display=(vis.indexOf(id)>=0)?'':'none'; });
+    var mp=document.getElementById('modePill'); if(mp) mp.textContent=MODE_PILL[mo]||''; }
+  function shakeSlot(i){ var s=slotsEl.children[i]; if(!s) return; s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); setTimeout(function(){ s.classList.remove('shake'); },450); }
   function setMode(mo){
     mode=mo; locked=false;
     document.getElementById('m-spell').classList.toggle('on',mo==='spell');
@@ -1226,7 +1277,9 @@
     document.getElementById('b-sight').classList.toggle('on',mo==='sight');
     document.getElementById('b-first').classList.toggle('on',mo==='missing');
     document.getElementById('b-trace').classList.toggle('on',mo==='trace');
+    var mb=document.getElementById('modeBlurb'); if(mb) mb.textContent=MODE_BLURBS[mo]||'';
     document.getElementById('traceOverlay').classList.toggle('show',mo==='trace');
+    applyDock(mo);
     if(mo==='trace'){
       document.getElementById('dock').style.display='none';
       if(!TRACE_SEQ.length) buildTraceSeq();
@@ -1418,21 +1471,23 @@
           var cc=clamp(p,0,1),k=1+2.70158*Math.pow(cc-1,3)+1.70158*Math.pow(cc-1,2);
           m.position.set(u.home.x,u.home.y+9*(1-k),u.home.z);
           m.rotation.y=3*(1-cc);
-          if(cc>=1){ u.state='idle'; m.position.copy(u.home); m.rotation.set(0,faceYaw,0); }
+          if(cc>=1){ u.state='idle'; u.thump=1; m.position.copy(u.home); m.rotation.set(0,faceYaw,0); }
         }
       } else if(u.state==='idle'){
         m.position.y=u.home.y+Math.sin(t*1.6+u.phase)*0.22;
         m.rotation.y=faceYaw+Math.sin(t*0.9+u.phase)*0.06;
         m.rotation.x=0;
+        var thx=1,thy=1;
+        if(u.thump>0){ u.thump=Math.max(0,u.thump-rawDt*2.5); var tsq=Math.sin(u.thump*Math.PI); thx=1+0.22*tsq; thy=1-0.22*tsq; }
         if(u.hint){
           var hp=1.12+Math.sin(t*6+u.phase)*0.1;
-          m.scale.set(hp,hp,hp);
+          m.scale.set(hp*thx,hp*thy,hp*thx);
           u.mats[1].emissiveIntensity=0.6;
         } else {
           var targetS=(hovered===m)?1.18:1;
           if(u.hov===undefined) u.hov=1;
           u.hov+=(targetS-u.hov)*Math.min(1,rawDt*10);
-          m.scale.set(u.hov,u.hov,u.hov);
+          m.scale.set(u.hov*thx,u.hov*thy,u.hov*thx);
           u.mats[1].emissiveIntensity=0.18+((u.hov-1)/0.18)*0.3;
         }
       } else if(u.state==='jump'){
@@ -1453,6 +1508,7 @@
         u.anim+=rawDt;
         m.position.y+=rawDt*7;
         m.rotation.y+=rawDt*9;
+        if((frame&1)===0) spawnTrail(m.position.x,m.position.y,m.position.z);
         var f=1-u.anim/0.55;
         for(var j=0;j<u.mats.length;j++){ u.mats[j].opacity=Math.max(0,f); }
         var s=1+u.anim*0.8; m.scale.set(s,s,s);
@@ -1467,7 +1523,11 @@
         B.v[bj].multiplyScalar(0.985); }
       B.m.geometry.attributes.position.needsUpdate=true;
       B.m.material.opacity=Math.max(0,1-B.life/1.3);
-      if(B.life>1.3){ scene.remove(B.m); B.m.geometry.dispose(); B.m.material.dispose(); bursts.splice(bi,1); } }
+          if(B.life>1.3){ scene.remove(B.m); B.m.geometry.dispose(); B.m.material.dispose(); bursts.splice(bi,1); } }
+        for(var tri=trails.length-1;tri>=0;tri--){ var TR=trails[tri]; TR.life+=rawDt;
+          TR.m.material.opacity=Math.max(0,0.85*(1-TR.life/0.4));
+          var tsc=TR.m.scale.x,ns=Math.max(0.01,tsc-rawDt*1.2); TR.m.scale.set(ns,ns,1);
+          if(TR.life>=0.4){ scene.remove(TR.m); TR.m.material.dispose(); trails.splice(tri,1); } }
 
     halo.material.opacity=0.3+Math.sin(t*1.8)*0.06+haloPulse*0.45;
     halo.scale.set(20+haloPulse*7,12+haloPulse*4,1);
@@ -1503,12 +1563,14 @@
     }
 
     /* buddy */
-    bLook+=(((hovered)?clamp((hovered.position.x-buddy.position.x)*0.09,-0.5,0.5):0)-bLook)*Math.min(1,rawDt*5);
+    var lookTarget=hovered;
+    if(!lookTarget){ for(var qj=0;qj<tiles.length;qj++){ if(tiles[qj].userData.hint&&tiles[qj].userData.state==='idle'){ lookTarget=tiles[qj]; break; } } }
+    bLook+=(((lookTarget)?clamp((lookTarget.position.x-buddy.position.x)*0.09,-0.5,0.5):0)-bLook)*Math.min(1,rawDt*5);
     bSpin+=bSpinV*rawDt; bSpinV*=Math.pow(0.2,rawDt);
     bLoop+=bLoopV*rawDt; bLoopV*=Math.pow(0.25,rawDt);
     if(bJumpY>0||bJumpV!==0){ bJumpY+=bJumpV*rawDt; bJumpV-=9*rawDt; if(bJumpY<=0){ bJumpY=0; bJumpV=0; } }
     bWob=Math.max(0,bWob-rawDt*1.4);
-    buddy.position.y=BUDDY_Y+Math.sin(t*2)*0.22+bJumpY;
+    buddy.position.y=BUDDY_Y+Math.sin(t*2)*0.22+bJumpY+((lookTarget&&lookTarget.userData.hint)?Math.abs(Math.sin(t*6))*0.35:0);
     buddy.rotation.set(bLoop,bLook+bSpin,Math.sin(t*1.3)*0.06+Math.sin(t*30)*0.14*bWob);
     bFlame.scale.set(0.85+Math.sin(t*28)*0.18+(bJumpV>0?0.5:0),1.1+Math.sin(t*31)*0.22+(bJumpV>0?0.7:0),1);
     var bss=0.45+Math.sin(t*5)*0.1+pupilPop*0.25; bStar.scale.set(bss,bss,1);
@@ -1543,7 +1605,14 @@
   applyCam();
   buddyFit();
   newWord(0);
-  showToast('👆 Go Aury! Tap the letters to spell! 🔊');
+  (function(){
+    var qi=-1;
+    try{ var m=/[?&]word=([A-Za-z]{1,8})/.exec(location.search);
+      if(m){ var qw=m[1].toUpperCase();
+        for(var i=0;i<WORDS.length;i++){ if(WORDS[i].w===qw){ qi=i; break; } } } }catch(e){}
+    if(qi>=0){ newWord(qi); hearWord(); }
+    else showToast('👆 Go Aury! Tap the letters to spell! 🔊');
+  })();
   window.addEventListener('pointerdown',function(){
     speak('Hello Aury! Tap the letters to spell '+WORDS[wordIdx].w+'!',0.9,1.25);
   },{once:true});

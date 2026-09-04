@@ -64,8 +64,15 @@
   #toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:12;background:rgba(0,20,30,.92);border:1px solid var(--accent);padding:8px 18px;border-radius:999px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1}
   #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
-  body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #hint,body.ui-hidden #infocard,body.ui-hidden #panelToggle{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:70px;right:12px;width:228px;max-height:46vh}#chips .chip:nth-child(3){display:none}#hint{display:none}.brand a{padding:5px 9px;font-size:10px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+  #hub{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;gap:10px;pointer-events:none;max-width:96vw}
+  #hub a{pointer-events:auto;flex:1;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);background:rgba(8,12,28,.72);border:1px solid var(--stroke);backdrop-filter:blur(14px);border-radius:18px;padding:10px 16px;min-width:150px;transition:.18s;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  #hub a:hover{border-color:#ffcf3f;transform:translateY(-3px);box-shadow:0 0 22px rgba(255,207,63,.35)}
+  #hub a:active{transform:scale(.97)}
+  #hub .em{font-size:34px;line-height:1;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+  #hub .tx b{display:block;font-size:14px;letter-spacing:.06em}
+  #hub .tx small{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+  body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #hint,body.ui-hidden #infocard,body.ui-hidden #panelToggle,body.ui-hidden #hub{display:none}
+  @media(max-width:720px){#panel{top:calc(150px + env(safe-area-inset-top));bottom:auto;right:12px;width:228px;max-height:46vh;max-height:46dvh}#chips .chip:nth-child(1){display:none}#hint{display:none}.brand a{padding:5px 9px;font-size:10px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#hub{gap:8px;bottom:calc(12px + env(safe-area-inset-bottom))}#hub a{min-width:0;padding:8px 10px;gap:7px;border-radius:14px}#hub .em{font-size:26px}#hub .tx b{font-size:12px}#hub .tx small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -74,11 +81,12 @@
 <div id="vignette"></div>
 
 <header>
-  <div class="brand"><h1>NEBULA <span>CORE</span></h1><p>REALTIME · WEBGL · R128</p><div class="rule"></div><nav><a href="index.html" class="active" title="You are here: Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" title="Aury's Word Rocket">🚀 Words</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
+  <div class="brand"><h1>AURY'S <span>SPACE</span></h1><p>PICK AN ADVENTURE · TAP A CARD</p><div class="rule"></div><nav><a href="index.html" class="active" title="You are here: Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" title="Aury's Word Rocket">🚀 Words</a><a href="math.html" title="Math Meadow">🧮 Math</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
   <div id="chips">
     <div class="chip"><small>FPS</small><span id="fps">—</span></div>
     <div class="chip"><small>SCORE</small><span id="score">0</span></div>
     <div class="chip"><small>BEST</small><span id="best">0</span></div>
+    <div class="chip hero"><small>⭐ STARS</small><span id="wstars">0</span></div>
   </div>
 </header>
 
@@ -143,6 +151,12 @@
 <button id="panelToggle">CONTROLS</button>
 
 <div id="infocard"></div>
+<div id="hub">
+  <a id="hubWordsLink" href="words.html"><span class="em">🚀</span><span class="tx"><b>Word Rocket</b><small id="hubWords">words…</small></span></a>
+  <a id="hubMathLink" href="math.html"><span class="em">🧮</span><span class="tx"><b>Math Meadow</b><small id="hubMath">numbers…</small></span></a>
+  <a href="solar.html"><span class="em">🪐</span><span class="tx"><b>Solar System</b><small id="hubSolar">space…</small></span></a>
+  <a href="report.html"><span class="em">⭐</span><span class="tx"><b>Star Report</b><small id="hubReport">stars…</small></span></a>
+</div>
 <div id="hint"><b>Drag</b> orbit · <b>Right-drag</b> pan · <b>Scroll</b> zoom · <b>Double-click</b> focus · <b>WASD</b> fly · <b>F</b> fire · <b>G</b> fireworks · <b>N</b> supernova · <b>P</b> party · <b>Click</b> core/rocks · <b>H</b> UI</div>
 <div id="marker"></div>
 <div id="tooltip"></div>
@@ -387,6 +401,29 @@
   var ray=new THREE.Raycaster(),mouseNX=-2,mouseNY=-2,mouseX=0,mouseY=0;
   var tooltip=document.getElementById('tooltip'),toast=document.getElementById('toast'),infocard=document.getElementById('infocard');
   var score=0,best=0,scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
+  /* ---------- suite hub: live progress from the shared wallet ---------- */
+  function hubRead(key,fb){ try{ var v=localStorage.getItem(key); return (v===null||v===undefined)?fb:v; }catch(e){ return fb; } }
+  function refreshHub(){
+    var stars=parseInt(hubRead('kid-stars','0'),10)||0;
+    var done={}; try{ done=JSON.parse(hubRead('aury-words','{}'))||{}; }catch(e){ done={}; }
+    var n=0; for(var k in done){ if(done.hasOwnProperty(k)) n++; }
+    var sq=parseInt(hubRead('nebula-stars-best','0'),10)||0;
+    var ws=document.getElementById('wstars'); if(ws) ws.textContent=stars;
+    var hw=document.getElementById('hubWords'); if(hw) hw.textContent=n?n+' words spelled':'start spelling!';
+    var nu=null; try{ nu=JSON.parse(hubRead('aury-nextup','null')); }catch(e){ nu=null; }
+    var hl=document.getElementById('hubWordsLink');
+    if(hl&&nu&&nu.w){ hl.href='words.html?word='+encodeURIComponent(nu.w);
+      if(hw&&n) hw.textContent=n+' words · ▶ '+nu.w; }
+    var hs=document.getElementById('hubSolar'); if(hs) hs.textContent=sq?('best quiz '+sq):'blast off!';
+    var mb=parseInt(hubRead('aury-mathbest','0'),10)||0;
+    var hm=document.getElementById('hubMath'); if(hm) hm.textContent=mb?('best '+mb+' rounds'):'tap and count!';
+    var hr=document.getElementById('hubReport'); if(hr) hr.textContent=stars?(stars+' stars earned'):'earn stars!';
+  }
+  refreshHub();
+  setInterval(refreshHub,2000);
+  window.addEventListener('storage',refreshHub);
+  setTimeout(function(){ var s=parseInt(hubRead('kid-stars','0'),10)||0;
+    if(s>0) showToast('Welcome back! ⭐ '+s+' stars in your wallet — pick an adventure!'); },1600);
   try{ best=parseInt(localStorage.getItem('nebula-best')||'0',10)||0; }catch(e){ best=0; }
   bestEl.textContent=best;
   var pulse=1,toastH=null;
