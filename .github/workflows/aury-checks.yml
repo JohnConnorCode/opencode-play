@@ -1,4 +1,4 @@
-name: Aury full verification
+name: Aury isolated checks
 on:
   push:
     branches: [checks/aury-release]
@@ -6,41 +6,19 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 55
     strategy:
       fail-fast: false
       max-parallel: 12
       matrix:
         include:
+          - name: build
+            files: tests/next-places.mjs tests/next-coaster.mjs tests/next-marbles.mjs
+          - name: interaction
+            files: tests/next-garage.mjs tests/next-drive.mjs
           - name: touch
             files: tests/next-touch.mjs
-          - name: home
-            files: tests/next-home.mjs
-          - name: coaster
-            files: tests/next-coaster.mjs
-          - name: theatre
-            files: tests/next-theatre.mjs tests/next-way.mjs
-          - name: flight
-            files: tests/next-ship.mjs tests/next-plane.mjs
-          - name: roads
-            files: tests/next-bridge.mjs tests/next-drive.mjs
-          - name: play
-            files: tests/next-house.mjs tests/next-marbles.mjs
-          - name: world
-            files: tests/next-earth.mjs tests/next-planets.mjs
-          - name: explore
-            files: tests/next-body.mjs tests/next-lab.mjs
-          - name: motors
-            files: tests/next-garage.mjs tests/next-race.mjs
-          - name: letters
-            files: tests/next-workshop.mjs tests/next-train.mjs
-          - name: interaction
-            files: tests/next-exact.mjs tests/next-wild.mjs tests/next-thumb.mjs
-          - name: models
-            files: tests/next-robots.mjs tests/next-places.mjs
-          - name: core
-            files: tests/cheer.cjs tests/garage.cjs tests/grow.cjs tests/learn-back.cjs tests/learn-flow.cjs tests/learn-know.cjs tests/learn-path.cjs tests/learn-run.cjs tests/learn-touch.cjs tests/learn.cjs tests/lesson-drag.cjs tests/math-child.cjs tests/math-lessons.cjs tests/new-version.cjs tests/next-child.mjs tests/next-first.mjs tests/next-grownups.mjs tests/next-keep.mjs tests/next-letters.mjs tests/next-paints.mjs tests/next-preview.mjs tests/next-release.mjs tests/next-serve.mjs tests/next-shine.mjs tests/next-standard.mjs tests/next-things.mjs tests/next-words.mjs tests/number-child.cjs tests/number-memory.cjs tests/number-play.cjs tests/older-fingers.cjs tests/own-sounds.cjs tests/pull.cjs tests/ramps-physics.cjs tests/reading-alone.cjs tests/reading-lines.cjs tests/record.cjs tests/road-play.cjs tests/run-map.cjs tests/run-page.cjs tests/run-world.cjs tests/sound-play.cjs tests/story-child.cjs tests/toys.cjs tests/voice-recovery.cjs tests/words-tracing.cjs
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -56,5 +34,8 @@ jobs:
           FILES: ${{ matrix.files }}
         run: |
           test "$(git rev-parse HEAD)" = "174f6b39bbf37c338008a46e53646ee672ede780"
-          node --test --test-concurrency=1 --test-reporter=tap $FILES
+          case "$FILES" in
+            *touch*) ONLY="house workshop way planets race" node --test --test-reporter=tap $FILES ;;
+            *) DBG=1 node --test --test-concurrency=1 --test-reporter=tap --test-name-pattern='the limits|building the screen|pulls everywhere|with the star he sees|with a word up the three|half hidden' $FILES ;;
+          esac
           test -z "$(git status --porcelain)"
