@@ -140,7 +140,7 @@ if (!process.env.ROAD || process.env.ROAD === "numbers") test("who only does wha
 if (!process.env.ROAD || process.env.ROAD === "numbers") test("a child alone: the robot stands there, voice and hand show what to do; one touch and he folds into the truck; who waits gets help", async () => {
   const p = open("run", {}), page = p.box.runPage, hand = () => p.box.Hand.node;
   await p.wait(2);
-  assert.deepEqual([page.mode, page.run.road, R.ROADS.numbers[page.run.i][0], page.toy.m], ["ready", "numbers", "teens", 1]);
+  assert.deepEqual([page.mode, page.run.road, R.ROADS.numbers[page.run.i][0], page.toy.m], ["ready", "numbers", "look", 1]);
   assert.deepEqual(p.said, ["tap", "the", "robot"]);
   assert.ok(hand() && !p.$("begin").hidden);
   await p.wait(8);
@@ -151,13 +151,13 @@ if (!process.env.ROAD || process.env.ROAD === "numbers") test("a child alone: th
   await p.wait(8, () => page.ride.phase === "go");
   assert.equal(page.toy.m, 0, "a truck before he drives");
   assert.deepEqual(p.said.slice(from), ["ready", "go"]);
-  // The first wall of all: the hand shows it at once, and it is his. At the second it waits: the question again, then the right wall.
+  // The first wall is demonstrated if he waits. It is supported practice. At the second it waits: the question again, then the right wall.
   const ask = () => p.wait(30, () => page.ride.phase === "ask" && page.ride.t > 0.5), touch = () => [...p.$("walls").children].find((b) => b.wall === page.run.qs[page.ride.i].right).click();
   await ask();
-  await p.wait(3, hand);
+  await p.wait(5, hand);
   touch();
   await p.wait(6, () => page.ride.i === 1);
-  assert.equal(page.run.good, 1);
+  assert.equal(page.run.good, 0);
   await ask();
   await p.wait(4);
   assert.equal(hand(), null, "now he tries by himself");
@@ -173,7 +173,7 @@ if (!process.env.ROAD || process.env.ROAD === "numbers") test("a child alone: th
   touch();
   assert.equal(hand(), null);
   await p.wait(6, () => page.ride.i === 2);
-  assert.equal(page.run.good, 1, "a wall he was shown is not one he knew");
+  assert.equal(page.run.good, 0, "a wall he was shown is not one he knew");
   await race(p);
   await p.wait(6, () => !p.$("done").hidden);
   await p.wait(9, hand);
@@ -241,7 +241,7 @@ if (!process.env.ROAD || process.env.ROAD === "numbers") test("a whole first rac
     assert.ok(Math.abs(ride.x) <= 3.5);
   }
   assert.equal(walls, page.run.qs.length);
-  assert.equal(page.run.good, walls, "each was the wall he meant");
+  assert.equal(page.run.good, walls - 1, "all but the demonstration were independent");
   assert.deepEqual(p.missing, []);
 });
 

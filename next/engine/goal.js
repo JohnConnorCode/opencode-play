@@ -28,11 +28,18 @@ export class Goal {
   /** It is his the moment he did it, also when he goes home before it has flown in. (The whole star the same: keep.star() before give().) */
   won() { if (this.n < 3) this.has(this.n + 1); }
   /** A part comes flying from where he did it. */
-  async add(from) {
-    const m = this.parts[this.n]; if (!m) return; this.has(++this.n);
+  async add(from, demonstration = false) {
+    const m = this.parts[this.n]; if (!m) return; if (!demonstration) this.has(++this.n);
     const { film, sound } = this.app; m.visible = true;
     await film.play(0.75, (t) => { const k = ease.inOut(t); this.body.worldToLocal(A.copy(from)); m.position.copy(A).multiplyScalar(1 - k); m.position.z += Math.sin(Math.PI * t) * 0.9; m.scale.setScalar(mix(0.4, 1, ease.out(t)) + Math.sin(Math.PI * t) * 0.5); m.rotation.z = (1 - k) * 5; }, (t) => t);
     m.position.set(0, 0, 0); m.rotation.z = 0; m.scale.setScalar(1);
+    // A demonstration shows where a piece goes, then leaves that space for his own attempt.
+    if (demonstration) {
+      this.swing.kick(0.55);
+      await film.play(0.32, t => m.scale.setScalar(1 - ease.in(t)));
+      m.visible = false; m.scale.setScalar(1);
+      return;
+    }
     sound.play("ding", { rate: [1, 1.12, 1.335][this.n - 1] }); this.swing.kick(0.55); this.big.kick(2.4); this.bits?.spark(this.where(), 10);
   }
   /** The full star leaves its frame, turns once in front, and goes where to() says. */

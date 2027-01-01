@@ -40,8 +40,11 @@ export class Guide {
   do(g) { return this.set(g); }
   find(g) { return this.set(g); }
   set(g) {
+    this.replay?.remove(); this.replay = null;
     this.stop(); const goal = (this.goal = { wait: g.among ? CHOOSE : QUIET, show: true, due: true, ...g, n: 0, missed: 0 }); this.quiet = -(g.after || 0); this.seen = this.app.touch.last;
-    goal.done = () => { if (this.goal !== goal) return; this.goal = null; this.stop(); };
+    // One speaker for the current question. Replaying a prompt does not reveal the answer.
+    if (g.among && this.app.ui?.repeat) this.replay = this.app.ui.repeat(() => goal.again());
+    goal.done = () => { if (this.goal !== goal) return; this.replay?.remove(); this.replay = null; this.goal = null; this.stop(); };
     goal.again = () => { if (this.goal === goal) { this.stop(); goal.due = true; this.quiet = 0; } };
     goal.wrong = async (i) => {
       if (this.goal !== goal) return; this.stop(); goal.missed++; goal.n = 0; goal.due = false; this.quiet = 0; this.seen = this.app.touch.last;
@@ -50,7 +53,7 @@ export class Guide {
     return goal;
   }
   /** Another game: nothing of this one is said or shown any more. */
-  clear() { this.goal = null; this.stop(); this.shown.clear(); this.k = 0; if (this.group) this.group.visible = false; }
+  clear() { this.replay?.remove(); this.replay = null; this.goal = null; this.stop(); this.shown.clear(); this.k = 0; if (this.group) this.group.visible = false; }
   stop() { this.pose?.moves?.(0); this.run = this.pose = null; }
 
   said(x) { return Promise.resolve(typeof x === "function" ? x() : this.app.sound.say(x)).catch(() => {}); }
@@ -86,6 +89,7 @@ export class Guide {
 
   step(dt) {
     const { touch, sound } = this.app, g = this.goal; if (sound.awake && !this.awake) { this.awake = true; if (g) g.due = true; } // A browser says nothing before his first touch: then he hears it.
+    if (this.replay) this.replay.el.hidden = !!g?.off?.();
     if (touch.held || touch.last !== this.seen) { this.seen = touch.last; this.quiet = g?.due ? -(g.after || 0) : 0; if (g) g.n = 0; if (this.run) this.stop(); } // He does it himself.
     if (g && !this.run) {
       if (touch.held || g.off?.()) this.quiet = min(0, this.quiet);

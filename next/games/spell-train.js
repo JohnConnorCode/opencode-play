@@ -671,7 +671,7 @@ export default {
       if (mine) board(rider.word);
       else { example = false; nowYou = true; lead = 2.5; touched = false; }
       act(rider, 1.2);
-      if (third) await after(goal.add(V(car.x, RIDER + 1.2, 0)));
+      if (third) await after(goal.add(V(car.x, RIDER + 1.2, 0), !mine));
       if (goal.n >= 3) await celebrate();
       else await wait(0.4);
       leave();

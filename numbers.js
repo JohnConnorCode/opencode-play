@@ -345,7 +345,7 @@
           .filter(([n]) => n).map(([n, what]) => el("span", {}, `${n} ${what}${n === 1 ? "" : "s"}`))),
         el("div", { class: "row" },
         el("a", { class: "big", href: "spell.html?world" }, picture("wand"), "See your world"),
-        el("a", { class: "big plain", href: "index.html" }, "Home"))), fit();
+        el("a", { class: "big plain", href: "/" }, "Home"))), fit();
     }
     $("party").replaceChildren();
     window.LearnFlow.onward($("party"), "numbers", () => start(mine()));

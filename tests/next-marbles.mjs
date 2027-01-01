@@ -51,9 +51,9 @@ test.after(() => rmSync(out, { recursive: true, force: true }));
 const play = (name, size, env = {}) => new Promise((yes) => execFile("node", ["scripts/play.mjs", "next/games/marbles.js", `tests/plays/${name === "alone" ? "" : "marbles-"}${name}.mjs`, out, ...size.split(" ")], { cwd: root, env: { ...process.env, SEED: "1", ...(name === "alone" && { PLAIN: "1" }), ...env }, maxBuffer: 1 << 26 }, (_, text) => { assert.doesNotMatch(text, /FAILED/, text.slice(text.indexOf("FAILED"), text.indexOf("FAILED") + 700)); assert.doesNotMatch(text, /TOUCH OUTSIDE THE SCREEN/); yes(text); }));
 const first = async (env) => JSON.parse((await play("first", PHONE, env)).match(/FIRST (\{.*\})/)[1]);
 
-test("the first visit: one pipe and the hand, he does the rest, and the machine grows with each star", async () => {
+test("the first visit: two pipes and the hand, he does the rest, and the machine grows with each star", async () => {
   const r = await first();
-  assert.equal(r.one, 1, "the first ball of all cannot go wrong"); assert.equal(r.shown, true, "what only the hand showed is not his try"); assert.ok(r.hand < 8, `${r.hand} s`);
+  assert.equal(r.one, 2, "two different first sounds"); assert.equal(r.shown, true, "following the hand is recorded as supported"); assert.ok(r.hand < 8, `${r.hand} s`);
   assert.equal(r.kept, true, "after a miss everything stays"); assert.equal(r.taught, true, "the wrong pipe says its letter and its thing, then the question again"); assert.equal(r.helped, true, "after the second miss the hand goes to the right pipe"); assert.equal(r.held, true, "and brings no third");
   assert.deepEqual(r.first, { stars: 1, piece: 1, has: true }); assert.deepEqual(r.second, { stars: 2, piece: 2 });
   assert.equal(r.lines.filter((x) => x === "A new piece!").length, 2);

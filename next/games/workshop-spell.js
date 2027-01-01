@@ -41,7 +41,7 @@ export default async function spell(w) {
   w.tray = tray; w.busy = () => busy;
   try {
     while (goal.n < 3) {
-      const rules = show ? { ...keep.rules("spell"), size: 3, pairs: false, gaps: 1, extra: 0 } : keep.rules("spell"), known = await sound.knows(pool(ACTS, rules)), words = known.length > 2 ? known : await sound.knows([...ACTS[3], ...ACTS[4]]), word = show && words.includes("hop") ? "hop" : ask({ ...rules, of: 1 }, { only: words, skip: had, keep, skill: "spell" }).right, units = sounds(word), need = Math.min(rules.gaps, units.length), open = need === 1 ? [late ? [0, units.length - 1, 1][goal.n % 3] : 0] : units.map((_, i) => i).slice(0, need); // Which letters are missing.
+      const rules = show ? { ...keep.rules("spell"), size: 3, pairs: false, gaps: 1, extra: 1 } : keep.rules("spell"), known = await sound.knows(pool(ACTS, rules)), words = known.length > 2 ? known : await sound.knows([...ACTS[3], ...ACTS[4]]), word = show && words.includes("hop") ? "hop" : ask({ ...rules, of: 1 }, { only: words, skip: had, keep, skill: "spell" }).right, units = sounds(word), need = Math.min(rules.gaps, units.length), open = need === 1 ? [late ? [0, units.length - 1, 1][goal.n % 3] : 0] : units.map((_, i) => i).slice(0, need); // Which letters are missing.
       had.push(word); had.splice(0, had.length - 5); keep.put(w.id, "spelt", [...had]); task = new Task(app, { game: "workshop", skill: "spell", item: word, most: need > 1 ? 3 : 2 }); // A word of several letters: the first slip is not written down.
       const first = show && sound.say("Watch me!"); hands.face(yaw - 0.77);
       if (robot.whole > 0) { hands.go(0); while (robot.whole > 0) await w.wait(0.1); sound.play("horn", { gain: 0.5 }); }
@@ -56,7 +56,7 @@ export default async function spell(w) {
       laid = []; // From the moment a letter can be seen, it can be put.
       loose.forEach((u, i) => { const h = homeAt(i, loose.length), it = tray.add({ name: u, mesh: solid(block(u, COLORS[i % COLORS.length])), home: h.at, high: B / 2, scale: h.k }); Object.assign(it, { i, n: loose.length, k: h.k }); it.y.x = 6 + i; it.y.v = -4; it.land = true; });
       let done = 0; busy = false; await w.wait(0.7); if (!his || !show) { const now = w.mine; w.yours(); if (now) await w.wait(0.7); } if (!show && !done) task_(!app.guide.shown.has("letters"));
-      if (show) (async () => { await w.race(told); if (!his) again(); await w.wait(1.5); if (his || busy) return; const it = tray.items.find((x) => !x.fixed), s = tray.slots.find((x) => !x.item); tray.lay(it, s); for (const p of [it.x, it.y, it.z]) p.stiff = 1.7; })().catch(() => {});
+      if (show) (async () => { await w.race(told); if (!his) again(); await w.wait(1.5); if (his || busy) return; const s = tray.slots.find((x) => !x.item), it = tray.items.find((x) => !x.fixed && x.name === s.want); tray.lay(it, s); for (const p of [it.x, it.y, it.z]) p.stiff = 1.7; })().catch(() => {});
       const pieces = PIECES[Math.min(4, need)];
       const lamp = (i) => { const m = solid(bulb()); m.position.set((i - (units.length - 1) / 2) * SLOT, 0.31 + B, -0.36); m.castShadow = false; bar.add(m); lamps.push(m); };
       units.forEach((_, i) => { if (!open.includes(i)) lamp(i); });

@@ -66,8 +66,8 @@ for (const [size, env] of [[PHONE, {}], [SMALL, {}], [WIDE, {}], [PHONE, { WRONG
 test("the first visit: it shows the first pair, he does the rest, and the coaster grows with each star", async () => {
   const r = await first();
   assert.equal(r.shown, true, "what the app does itself is not his try"); assert.equal(r.kept, 3, "after a miss everything stays"); assert.equal(r.helped, true, "after the second miss the hand goes to the right one");
-  assert.deepEqual([r.after2, r.atLever], [1, 2], "the pair with two misses brings no third");
-  assert.deepEqual(r.first, { stars: 0, coaster: 0, goal: 2 }); assert.deepEqual(r.second, { stars: 1, coaster: 1, pieces: ["loop"] }); assert.deepEqual(r.third, { stars: 2, coaster: 2 });
+  assert.deepEqual([r.after2, r.atLever], [0, 1], "the pair with two misses brings no third");
+  assert.deepEqual(r.first, { stars: 0, coaster: 0, goal: 1 }); assert.deepEqual(r.second, { stars: 1, coaster: 1, pieces: ["loop"] }); assert.deepEqual(r.third, { stars: 2, coaster: 2 });
   assert.ok(r.lines[0].startsWith("Which one") && r.lines.indexOf("Now you!") > 0, "the example says the rule"); assert.ok(r.lines.includes("Now you!") && r.lines.includes("Pull the golden lever!") && r.lines.includes("A new piece!"));
 });
 test("the ride is 8 to 14 seconds, what he touches does its own act, and he goes on at once", async () => {

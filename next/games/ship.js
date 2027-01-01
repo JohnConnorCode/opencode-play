@@ -546,7 +546,7 @@ export default {
 
     let cheering = 0;
     async function right() {
-      const third = task.hit() || show, ship = ves, person = passenger, row = round.trays.map((id) => items[id]), id = ++shows, on = () => id === shows && !closed;
+      const demo = nowYou, third = demo || task.hit(), ship = ves, person = passenger, row = round.trays.map((id) => items[id]), id = ++shows, on = () => id === shows && !closed;
       show = false; phase = "show"; since = now; glowOn(null);
       save(); // Done: the next time there is a new word.
       pip.cheer(); toot(0.75); cheering = 1;
@@ -554,7 +554,7 @@ export default {
       // The letters nobody needed go; friends run onto the quay; the thing flies down.
       for (const it of items) if (!it.at) { it.gone = true; it.turn = (it.turn || 0) + 1; it.buoy = 0; it.mode = "free"; film.play(0.25, (t) => it.size.set(1 - t), ease.in).then(() => { it.mesh.visible = false; }); bits.puff(it.mesh.position.clone().setY(it.mesh.position.y + 0.3), 5, { size: 0.22 }); }
       const aboard = board(person, ship);
-      if (third) feast(frameAt(ship, 0).set(0, lay.clear + 0.6, 0.4)); // Counted at once: a touch may send her off before the show is over.
+      if (third) feast(frameAt(ship, 0).set(0, lay.clear + 0.6, 0.4), demo); // Counted at once: a touch may send her off before the show is over.
       // The letters light up from left to right, each with its sound, then the whole word.
       for (const [i, it] of row.entries()) {
         await wait(i ? 0.12 : 0.05); if (!on()) return;
@@ -579,9 +579,9 @@ export default {
     }
     offs.push(touch.add({ at: () => V(0, 1, 0), reach: () => 1e5, first: true, off: () => !(phase === "come" && since < Infinity), down: skip })); // The next one is on its way in: any touch hurries her.
     /* The full star: it flies down to Pip, while the harbour goes on. */
-    async function feast(from) {
+    async function feast(from, demo) {
       feasting = true;
-      if (from) await goal.add(from);
+      if (from) await goal.add(from, demo);
       if (!closed && goal.n >= 3) {
         const g = goal;
         keep.star("gus", "ship");

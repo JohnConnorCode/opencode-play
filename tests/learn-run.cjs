@@ -30,12 +30,12 @@ test("numbers: the right wall holds the answer", () => {
   each((run, road, name) => {
     if (road !== "numbers") return;
     for (const { board: b, faces, right, n, yes } of run) {
-      const sum = { group: b.n, blocks: b.n, plus: b.a + b.b, minus: b.a - b.b, groups: b.k * b.n, share: b.n / b.k, frame: 10 - b.n, ear: b.n, path: b.n, bigger: n, load: b.n }[b.show];
+      const sum = { target: b.n, group: b.n, blocks: b.n, plus: b.a + b.b, minus: b.a - b.b, groups: b.k * b.n, share: b.n / b.k, frame: 10 - b.n, ear: b.n, path: b.n, bigger: n, load: b.n }[b.show];
       assert.equal(sum, n, name);
       assert.equal(faces[right].group ?? Number(faces[right].text), n, name);
       assert.deepEqual(yes, L.name(n));
       assert.ok(n >= 1 && n <= 10000 && Number.isInteger(n));
-      if (b.show === "ear") assert.deepEqual(run.find((q) => q.board === b).say, ["find", ...L.name(n)]);
+      if (b.show === "ear" || b.show === "target") assert.deepEqual(run.find((q) => q.board === b).say, ["find", ...L.name(n)]);
       if (b.show === "bigger") assert.equal(Math[b.small ? "min" : "max"](...faces.map((f) => f.group ?? +f.text)), n);
       if (b.show === "path") {
         const step = b.list.filter((x) => x !== null), d = b.hole > 1 ? b.list[1] - b.list[0] : b.list[3] - b.list[2];
@@ -60,8 +60,8 @@ test("a number to build: the pieces are there, never more than twelve touches, a
       if (name.startsWith("load")) (sizes[name] ||= []).push(n);
     }
   });
-  const most = L.ROADS.numbers.map(([k]) => k).filter((k) => k.startsWith("load")).map((k) => Math.max(...sizes[k]));
-  assert.deepEqual(most.map((n) => String(n).length), [1, 2, 2, 2, 2, 3, 3, 4], "from race to race the numbers grow");
+  const most = L.ROADS.numbers.map(([k]) => k).filter((k) => k.startsWith("load") && !["load5", "load10"].includes(k)).map((k) => Math.max(...sizes[k]));
+  assert.deepEqual(most.map((n) => String(n).length), [2, 2, 2, 3, 3, 4], "from race to race the numbers grow");
 });
 
 test("the right wall is not always in the same place", () => {
@@ -81,8 +81,8 @@ test("no question comes twice at once, and hardly ever twice in a run", () => {
 test("the scale of all games takes his place along, and a race takes the scale along", () => {
   const kept = {}; globalThis.localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => (kept[k] = v) }; require("../next/engine/grow.js"); const G = globalThis.Grow, name = (s, road) => L.ROADS[road][L.place(road, s)][0];
   try {
-    let s = L.along(L.clean({})); assert.deepEqual(["numbers", "words", "spell"].map((r) => name(s, r)), ["teens", "read2", "little1"], "where he begins");
-    G.put("numbers", 8); s = L.along(s); assert.equal(name(s, "numbers"), "skip", "another game took him on"); assert.equal(name(s, "words"), "read2");
+    let s = L.along(L.clean({})); assert.deepEqual(["numbers", "words", "spell"].map((r) => name(s, r)), ["look", "rhyme1", "first1"], "where he begins");
+    G.put("numbers", 8); s = L.along(s); assert.equal(name(s, "numbers"), "skip", "another game took him on"); assert.equal(name(s, "words"), "rhyme1");
     const i = s.at.numbers + 2; s = { ...s, at: { ...s.at, numbers: i } }; assert.equal(L.along(s).at.numbers, i, "on the same step he stays at his race");
     const out = L.finish(s, L.key("numbers", i), 6, 60, 1, false, {}, () => false).store; L.tell("numbers", i, 6, out); assert.equal(L.along(out).at.numbers, out.at.numbers); assert.equal(G.place("road:numbers"), L.stepAt("numbers", out.at.numbers)); assert.ok(G.view()[0].step >= 8);
     const bad = L.finish(out, L.key("numbers", out.at.numbers), 1, 10, 1, false, {}, () => false).store; L.tell("numbers", out.at.numbers, 1, bad); assert.ok(bad.at.numbers < out.at.numbers); assert.equal(L.along(bad).at.numbers, bad.at.numbers);
@@ -128,10 +128,16 @@ test("spelling: the walls of a word bring its letters in order", () => {
   }
 });
 
-test("he starts beyond counting to five, and never gets stuck", () => {
+test("he starts by counting up to three, and never gets stuck", () => {
   let s = L.clean(null);
   const N = (name) => L.ROADS.numbers.findIndex(([k]) => k === name), drive = (i, right, day = 10) => (s = L.finish(s, L.key("numbers", i), right, right * 10, day).store);
-  assert.equal(L.onward("numbers", s), N("teens"));
+  assert.equal(L.onward("numbers", s), N("look"));
+  const qs = L.make("numbers", 0);
+  assert.deepEqual(qs.map(q => q.board.show), ["target","target","target","group","group","group"]);
+  for (const half of [qs.slice(0,3), qs.slice(3)]) assert.deepEqual(half.map(q => q.n).sort(), [1,2,3]);
+  for (let i=0; i<10; i++) for (const q of L.make("numbers", i)) assert.ok(q.faces.length >= 2 && !q.board.worths);
+  drive(0, 6); assert.equal(L.onward("numbers", s), 1);
+  drive(1, 6); assert.equal(L.onward("numbers", s), 2);
   assert.ok(N("teens") > N("count10"));
   drive(N("teens"), 5);
   assert.equal(L.onward("numbers", s), N("teens") + 1, "five of six: the next one");
@@ -161,12 +167,12 @@ test("the app finds how far he is from how he drives, up and down, and goes on g
     founds.push(found < 0 ? 99 : found);
     assert.ok(half(way.slice(20).map((i) => Math.abs(i - can))) <= 5, `can ${can}, and stays near it: ${way}`);
     }
-    assert.ok(half(founds) <= 8 && Math.max(...founds) <= 20, `can ${can}: ${founds}`);
+    assert.ok(half(founds) <= 15 && Math.max(...founds) <= 28, `can ${can}: ${founds}`);
   }
   // All right again and again: faster and faster. Then it is too much: back, not to the start.
   let s = L.clean(null);
   const way = [6, 6, 6, 1, 6, 5].map((right, day) => { const i = L.onward("numbers", s); s = L.finish(s, L.key("numbers", i), right, 0, day).store; return i; });
-  assert.deepEqual(way, [10, 12, 16, 24, 20, 21]);
+  assert.deepEqual(way, [0, 1, 2, 3, 1, 2]);
   // An easy one in between, picked from the list, does not throw him back, and a hard one that went wrong neither.
   const at = L.place("numbers", s);
   for (const [i, right] of [[2, 6], [at + 9, 1]]) assert.equal(L.place("numbers", L.finish(s, L.key("numbers", i), right, 0, 9).store), at);
@@ -224,7 +230,7 @@ test("what he drove before there were places counts; a grown-up can say where he
   const open = (s) => L.map("numbers", s).filter((m) => m.open).map((m) => m.i), old = L.clean({ points: 700, runs: Object.fromEntries(L.ROADS.numbers.slice(0, 15).map(([k]) => ["numbers:" + k, [1, 5, 3]])) });
   assert.equal(L.onward("numbers", old), 15, "behind the last one that went well");
   assert.equal(open(old).length, 16);
-  assert.equal(L.onward("numbers", L.clean({ runs: { "numbers:look": [1, 6, 3] } })), 10, "but not at the small ones");
+  assert.equal(L.onward("numbers", L.clean({ runs: { "numbers:look": [1, 6, 3] } })), 1, "the next count after the small groups");
   const s = L.clean({ ...old, ahead: { numbers: 20, nothing: 3, words: "x" }, at: { numbers: 7 }, leap: { numbers: 1, words: null } });
   assert.deepEqual([s.ahead, s.at, s.leap], [{ numbers: 20 }, { numbers: 7 }, { numbers: 1 }]);
   assert.equal(open(s).length, 21);

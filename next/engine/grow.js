@@ -1,7 +1,7 @@
 /* How far he is: one scale for numbers, one for reading, one for spelling. Every game goes by it, the earlier ones and the new ones, so what he shows in one game counts in all.
    STEPS says on which step each level of a game stands. A game asks level(game) before a puzzle and says saw(game, level, "alone" | "helped" | "missed") after it.
-   - Nobody is asked how old he is. He begins at BEGIN; every puzzle he does alone takes him a whole step on, until something is hard. From then on the steps are small, and larger again when it has been easy for a while.
-   - A miss takes him back three times as far as a success takes him on. So he does about three of four alone: hard enough to grow, easy enough to go on.
+   - Nobody is asked how old he is. He begins at BEGIN; three independent answers in the same game earn the first step. From then on the steps are small, and larger again when it has been easy for a while.
+   - A miss takes him back one step of practice. So he does about three of four alone: hard enough to grow, easy enough to go on.
    - What is far below or above his place says nothing about it.
    - Half of what one game shows goes to all games, half stays with that game (off): one that is harder for him gets easier without making the others dull.
    - A grown-up can put him on a step, and hold him there (put).
@@ -25,14 +25,14 @@
     reading: { rhyme: [1, 1, 2, 3], start: [1, 1, 2, 3], beats: [1, 1, 2, 3], letter: [2, 3, 4, 5], match: [4, 5, 6, 7], hide: [4, 4, 5, 6], act: [7, 7, 8, 8], lines: [8, 8, 8], do: [8, 8, 9, 9], tell: [8, 8, 8, 9], "road:words": many(6, 1, 8, 8, 7, 5, 3, 1), read: [3, 4, 5, 6, 7, 8, 9], sound: [2, 3, 4, 5, 7], ear: [1, 3, 5, 7] },
     spelling: { road: [1, 1, 2], spell: [2, 4, 5, 6], catch: [2, 3, 4, 5], switch: [2, 3, 4], "road:spell": many(2, 5, 4, 1, 1), write: [1, 2, 3, 4, 5, 6] },
   };
-  const KINDS = Object.keys(SCALE), BEGIN = { numbers: 3, reading: 4, spelling: 2 }, KEY = "learn-scale", SMALL = 0.25, EASY = 5, LOW = -5, HIGH = 3;
+  const KINDS = Object.keys(SCALE), BEGIN = { numbers: 1, reading: 1, spelling: 1 }, KEY = "learn-scale", SMALL = 0.25, EASY = 5, LOW = -5, HIGH = 3;
   // Levels of one step come one after the other within it: 2 and 2 are 2 and 2.5.
   const AT = Object.fromEntries(Object.values(STEPS).flatMap((games) => Object.entries(games).map(([g, l]) => [g, g.startsWith("road:") ? l : l.map((s, i) => s + (i - l.indexOf(s)) / l.filter((x) => x === s).length)])));
   const kindOf = (game) => KINDS.find((k) => STEPS[k][game]), top = (kind) => SCALE[kind].length, num = (x, or) => (Number.isFinite(x) ? x : or), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   function clean(x) {
     const s = x && typeof x === "object" && x.v === 1 ? x : {}, of = (name, f) => Object.fromEntries(KINDS.map((k) => [k, f(num(s[name]?.[k], null), k)]));
-    return { v: 1, at: of("at", (n, k) => clamp(n ?? BEGIN[k], 1, top(k) + 0.99)), leap: of("leap", (n) => clamp(n ?? 1, SMALL, 1)), run: of("run", (n) => n ?? 0), stay: of("stay", (n) => (n ? 1 : 0)), off: Object.fromEntries(Object.entries(s.off && typeof s.off === "object" ? s.off : {}).filter(([g, n]) => kindOf(g) && Number.isFinite(n)).map(([g, n]) => [g, clamp(n, LOW, HIGH)])) };
+    return { v: 1, proof: of("proof", (n) => clamp(n ?? 0, 0, 2)), practice: Object.fromEntries(KINDS.map(k => [k, typeof s.practice?.[k] === "string" ? s.practice[k] : ""])), at: of("at", (n, k) => clamp(n ?? BEGIN[k], 1, top(k) + 0.99)), leap: of("leap", (n) => clamp(n ?? 1, SMALL, 1)), run: of("run", (n) => n ?? 0), stay: of("stay", (n) => (n ? 1 : 0)), off: Object.fromEntries(Object.entries(s.off && typeof s.off === "object" ? s.off : {}).filter(([g, n]) => kindOf(g) && Number.isFinite(n)).map(([g, n]) => [g, clamp(n, LOW, HIGH)])) };
   }
   // Where he stands in this game, and the highest level of it that is not above that.
   const spot = (s, game) => clamp(s.at[kindOf(game)] + (s.off[game] || 0) + 1e-6, 1, top(kindOf(game)) + 0.99), place = (s, game) => Math.floor(spot(s, game));
@@ -50,9 +50,13 @@
   }
   function saw(s, game, l, how) {
     const kind = kindOf(game), steps = AT[game], mine = level(s, game), here = spot(s, game), last = l >= steps.length && steps[l - 1] < Math.floor(here); // The last level of a game that he has outgrown.
-    if (s.stay[kind] || (how !== "alone" && how !== "missed")) return s;
-    if (how === "alone") return l < mine || last ? s : pace(move(s, game, s.leap[kind], Math.max(here, steps[l - 1]) + 1), kind, true);
-    return l > mine || steps[l - 1] >= here + 1 ? s : pace(move(s, game, -Math.min(1, 3 * s.leap[kind])), kind, false);
+    if (s.stay[kind] || l < mine || last || (how === "missed" && (l > mine || steps[l - 1] >= here + 1))) return s;
+    // At the first two steps require a full round. Above that, still require two independent answers.
+    const needed = here < 3 ? 3 : 2;
+    const n = how === "alone" ? (s.practice[kind] === game ? s.proof[kind] : 0) + 1 : 0;
+    s = { ...s, practice: { ...s.practice, [kind]: game }, proof: { ...s.proof, [kind]: n % needed } };
+    if (how === "alone") return n < needed ? s : pace(move(s, game, s.leap[kind], Math.max(here, steps[l - 1]) + 1), kind, true);
+    return how !== "missed" ? s : pace(move(s, game, -s.leap[kind]), kind, false);
   }
   // A race has a finer list of its own (learn-run.js) and finds his place there; the scale goes along to the step of that race. well: all at the first try; badly: a third or less.
   function raced(s, road, step, well, badly) {
@@ -64,7 +68,7 @@
   // A grown-up says: here. In a game that is harder for him than the others he starts again with them.
   function put(s, kind, step, stay = false) {
     const off = Object.fromEntries(Object.entries(s.off).filter(([g]) => kindOf(g) !== kind));
-    return { ...s, off, at: { ...s.at, [kind]: clamp(step, 1, top(kind) + 0.99) }, leap: { ...s.leap, [kind]: 0.5 }, run: { ...s.run, [kind]: 0 }, stay: { ...s.stay, [kind]: stay ? 1 : 0 } };
+    return { ...s, proof: { ...s.proof, [kind]: 0 }, off, at: { ...s.at, [kind]: clamp(step, 1, top(kind) + 0.99) }, leap: { ...s.leap, [kind]: 0.5 }, run: { ...s.run, [kind]: 0 }, stay: { ...s.stay, [kind]: stay ? 1 : 0 } };
   }
   // How many steps of letters (learn-path.js) somebody knows who stands here: reading "cat, dog, map" takes the first two.
   const letters = (s) => clamp(Math.floor(s.at.reading) - 2, 1, 5);

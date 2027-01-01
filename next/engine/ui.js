@@ -36,6 +36,42 @@ export class Ui {
     this.root.append(row); const it = this.keep(row);
     return Object.assign(it, { buttons: [...row.children], show: (yes) => row.classList.toggle("away", !yes), mark: (id) => list.forEach((x, i) => row.children[i].setAttribute("aria-pressed", String(x.id === id))) });
   }
+  repeat(on) {
+    const b = this.button({ icon: "ear", label: "Hear the question again", place: "left bottom replay", quiet: true, on });
+    b.el.hidden = true;
+    return b;
+  }
+  activities({ subjects, goals, choose, play }) {
+    const root = document.createElement("div"), buttons = new Map();
+    root.className = "activities";
+    root.innerHTML = `<nav class="subjects" aria-label="What to learn"></nav>
+      <div class="game-choice">
+        <button type="button" aria-label="Previous game"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="play-game"><span><strong></strong><small></small></span><i><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></svg></i></button>
+        <button type="button" aria-label="Next game"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>`;
+    const [prev, start, next] = root.querySelectorAll("button"), nav = root.querySelector("nav");
+    let current, group, last;
+    const turn = (step) => { const list = subjects[group]; choose(list[(list.indexOf(current) + step + list.length) % list.length]); };
+    prev.onclick = () => turn(-1); next.onclick = () => turn(1); start.onclick = () => play(current);
+    const marks = ["Aa", "123", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>', '<svg viewBox="0 0 24 24"><path d="M5 8l2-4h10l2 4 2 3v6H3v-6ZM5 9h14M6 17v3m12-3v3M7 13h1m8 0h1"/></svg>'];
+    Object.entries(subjects).forEach(([name, list], i) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<b aria-hidden="true">${marks[i]}</b>${name}`; b.onclick = () => choose(list[0]);
+      buttons.set(name, b); nav.append(b);
+    });
+    this.root.append(root); this.keep(root);
+    return (id, name) => {
+      if (id === current) return;
+      current = id; group = Object.keys(subjects).find((key) => subjects[key].includes(id));
+      for (const [k, b] of buttons) b.setAttribute("aria-pressed", String(group === k));
+      start.querySelector("strong").textContent = name;
+      start.querySelector("small").textContent = goals[id];
+      start.setAttribute("aria-label", "Play " + name + ". " + goals[id]);
+      last?.cancel();
+      if (!this.stage.calm) last = start.firstElementChild.animate([{transform:"translateY(4px)",opacity:0.6}, {transform:"none",opacity:1}], {duration:230,easing:"ease-out"});
+    };
+  }
   /** Every way from here, for a keyboard and a screen reader; seen while one of them has the focus. list: [{ label, on, focus }] */
   ways(list) {
     const nav = document.createElement("nav"); nav.className = "ways"; nav.setAttribute("aria-label", "Places");

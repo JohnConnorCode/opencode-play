@@ -81,8 +81,8 @@ const first = async (size, env) => JSON.parse((await play("first", size, env)).m
 
 test("the first visit, a card with two misses, a star, and a whole line", async () => {
   const r = await first(PHONE);
-  assert.equal(r.one, 1, "the first card of all cannot go wrong"); assert.equal(r.told, "Read the card!");
-  assert.equal(r.shown, 0, "what only the hand showed is not his try"); assert.equal(r.third, 1);
+  assert.equal(r.one, 2, "two different actors"); assert.equal(r.told.split(",")[0], "Find the cat!");
+  assert.equal(r.shown, 1, "he made a supported choice"); assert.equal(r.third, 1);
   assert.ok(r.seconds < 8, `the hand comes after ${r.seconds} s`);
   assert.ok(r.kept, "the word is not said before he has tried");
   assert.ok(r.missed, "after a miss the three stay and the wrong one is back in its place");

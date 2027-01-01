@@ -1,4 +1,4 @@
-// The very first visit, from the lever to the third present. Every job shows its first step: one box alone with the hand on it, or the app does it itself.
+// The very first visit, from the lever to the third present. Every job shows its first step: two objects, or the app does it itself.
 // HIS=1: he does not wait for that, he takes over. Prints FIRST {…} for the test to read. PICTURES=1 draws it.
 import { solver } from "./workshop-solve.mjs";
 export default async ({ app, run, tap, picture, log, env }) => {
@@ -9,8 +9,8 @@ export default async ({ app, run, tap, picture, log, env }) => {
   for (const name of ["read", "count", "spell"]) {
     await until(() => !g.body.busy && !g.hands.off && !g.hands.job && side(g.crate) > 15); await run(0.6); app.keep.own("gus").trip = app.keep.own("gus").jobs; await tap(() => g.crate.localToWorld(new V(0, 0.5, 0))); await until(() => w.goal && w.busy && !w.busy());
     const n = out.tried.length; look(name + ": the first step");
-    if (name === "read") { if (!env.HIS) await until(() => app.guide.finger, 12); out.shown.read = w.tray.items.length === 1; await s.step(name); }
-    else if (env.HIS) { await run(0.7); await s.step(name); out.shown[name] = out.tried.length === n; } else { for (let i = 0; i < 400 && w.goal.n < 1; i++) await run(0.05); out.shown[name] = w.goal.n === 1 && out.tried.length === n; look(name + ": shown"); }
+    if (name === "read") { if (!env.HIS) await until(() => app.guide.finger, 12); out.shown.read = w.tray.items.length === 2 && w.tray.items.every(it => it.picture); await s.step(name); }
+    else if (env.HIS) { await run(0.7); await s.step(name); out.shown[name] = out.tried.length === n; } else { await until(() => !w.first(name) && w.busy && !w.busy(), 38); out.shown[name] = w.goal.n === 0 && out.tried.length === n; look(name + ": shown"); }
     await s.finish(); out.gifts.push(own.gifts.at(-1)); look(name + ": " + own.gifts.at(-1)); await run(1.5);
   }
   await run(2); look("at the end"); Object.assign(out, { stars: app.keep.stars("gus"), total: app.keep.data.stars, hat: !!g.x?.hat, coat: own.coat, seconds: Math.round(app.stage.time) }); log("FIRST", JSON.stringify(out));

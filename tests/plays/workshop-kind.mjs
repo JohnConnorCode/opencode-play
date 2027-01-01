@@ -26,7 +26,7 @@ export default async ({ app, stage, run, tap, hold, log, env }) => {
     // A touch counts from the moment the box is there, also while the trouble is still being said.
     for (const wrong of [false, true]) {
       await until("the next question", () => w.busy() || !w.goal); await until("gone", () => !w.tray?.items.length || !w.goal, 30); if (!w.goal) await start("read"); only("sun"); const n = w.goal.n;
-      await until("boxes", () => w.tray?.items.length === 3 && w.q.right !== "bag"); await run(0.1); const box = (right) => w.tray.items.find((x) => (x.name === w.q.right) === right), good = box(true);
+      await until("boxes", () => w.tray?.items.length >= 2 && w.q.right !== "bag"); await run(0.1); const box = (right) => w.tray.items.find((x) => (x.name === w.q.right) === right), good = box(true);
       if (wrong) { await tap(on(box(false).mesh, 0.4, 0.45)); await until("it comes back", () => w.tray.items.some((x) => x.tried) && !w.busy(), 20); }
       let lies = 0; const look = () => { const away = w.tray.items.filter((x) => !x.gone && Math.hypot(x.mesh.position.x - x.home.x, x.mesh.position.z - x.home.z) > 0.3); if (w.tray.items.some((x) => x.tried && !x.gone && x.thing.group.visible && away.some((y) => y !== x))) lies++; }; app.stage.steps.add(look);
       await tap(on(good.mesh, 0.4, 0.45)); for (let i = 0; i < 300 && w.goal && w.goal.n === n; i++) await run(0.05); app.stage.steps.delete(look); if (lies) bad.push("a picture stands in front of the word that travels"); if (w.goal && w.goal.n === n) bad.push(wrong ? "a touch while the wrong box is tried is lost" : "the first touch on a box is lost");

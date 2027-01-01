@@ -30,7 +30,7 @@
   dialog.innerHTML = `
     <div class="adventure-menu-heading">
       <h2 id="adventureTitle">Adventures</h2>
-      <a id="adventureHome" href="index.html" data-adventure-destination="home"><span aria-hidden="true">⌂</span> Home</a>
+      <a id="adventureHome" href="/" data-adventure-destination="home"><span aria-hidden="true">⌂</span> Home</a>
       <button id="adventureClose" type="button" aria-label="Close adventures">×</button>
     </div>
     <nav class="adventure-grid" aria-label="Choose an adventure">

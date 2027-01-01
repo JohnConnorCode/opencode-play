@@ -61,7 +61,7 @@ const first = async (env) => JSON.parse(clean(await play("first", PHONE, env)).m
 for (const [size, env] of [[PHONE, {}], ["320 568", { WRONG: "3" }], ["844 390", {}]]) test(`a child alone, who only does what voice and hand tell him, wins his star (${size.replace(" ", " × ")})`, async () => { const r = JSON.parse((await play("alone", size, { STARS: "1", MOST: "300", ...env })).match(/ALONE (\{.*\})/)[1]); assert.deepEqual(r.bad, []); });
 test("the first visit shows the whole word and the pull, then hands over; three ships make the star", async () => {
   const r = await first();
-  assert.deepEqual(r.shown, [{ right: true, helped: true }], "the example ends with the pull");
+  assert.deepEqual(r.shown, [], "the demonstration is not his answer");
   for (const line of ["Watch me!", "Now you!", "Pull the horn!", "A star!"]) assert.ok(r.said.includes(line), line);
   assert.ok(r.took.every((s) => s <= 9), "the next letters within 9 seconds of the pull, star or not: " + r.took);
   assert.equal(r.stars, 1); assert.deepEqual(r.tried.at(-1), { right: true, helped: false });

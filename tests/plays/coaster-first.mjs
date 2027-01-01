@@ -41,7 +41,7 @@ export default async (p) => {
   if (env.LEVEL) app.keep.setLevel("ear", +env.LEVEL, true);
   const look = (name) => env.PICTURES && picture(name);
   await s.until(s.asked); look("first passenger");
-  if (env.HIS) await s.choose({ pull: true }); else await s.until(() => w().goal.n === 1);
+  if (env.HIS) await s.choose({ pull: true }); else await s.until(() => app.keep.data.seen["gus:coaster"] && w().goal.n === 0);
   out.shown = !env.HIS && out.tried.length === 0;
   await s.until(s.asked); look("second passenger");
   await s.choose({ wrong: true }); await s.until(s.asked); out.kept = w().tray.items.filter((x) => !x.gone).length;

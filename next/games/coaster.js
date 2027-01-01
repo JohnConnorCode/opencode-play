@@ -346,7 +346,7 @@ export default {
             await why(p, it);
             it.gone = true; tray.items = tray.items.filter((x) => x !== it); const mate = sit(it.o, k + 1, 1); mate.busy = true;
             hop(p, 0.3); await play(0.45, (t) => (mate.mesh.position.y = SEAT.y + Math.sin(Math.PI * t) * 0.3)); mate.busy = false;
-            if (third && goal.n < 3) { const flown = on(goal.add(spotOf(mate))); if (auto) flown.catch(gone); else await flown; } else sound.play("tada", { gain: 0.4 });
+            if (third && goal.n < 3) { await on(goal.add(spotOf(mate), auto)); } else sound.play("tada", { gain: 0.4 });
             break;
           }
           if (!auto) task.miss();

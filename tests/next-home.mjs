@@ -41,7 +41,7 @@ const zoneAt = (s, x, y) => { for (let o = s.app.answer.under(x, y)?.object; o; 
 const signBox = (s, p) => { const pts = []; for (const x of [-1, 1]) for (const y of [-1, 1]) pts.push(spotOf(s, p.sign.board, (x * p.sign.wide) / 2, p.sign.middle + y * 0.49, 0.07)); return [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))]; };
 const onScreen = (s, [a, b, c, d]) => c > 0 && a < s.wide && d > 0 && b < s.high;
 const whole = (s, [a, b, c, d]) => a >= 0 && c <= s.wide && b >= 0 && d <= s.high;
-const TODAY = dayOf(new Date(SUMMER)), had = (id) => ({ "aury-last": `${id} ${TODAY}` }), pageOfId = (id) => "/" + PAGES[id];
+const TODAY = dayOf(new Date(SUMMER)), had = (id) => ({ "aury-last": `${id} ${TODAY}` }), pageOfId = (id) => "/" + PAGES[id] + (id === "races" ? "?road=numbers" : "");
 /** What a finger here touches: the drawn thing itself, or the place whose round ground it lands on (within 2.15 of the middle of its pad); or null. */
 const touched = (s, x, y) => { const z = zoneAt(s, x, y)?.zone; if (z) return z; const hit = s.app.answer.under(x, y); return (hit && s.home.places.find((p) => { if (!p.live) return false; const v = s.home.world.pads[p.i].worldToLocal(hit.point.clone()); return Math.abs(v.y) < 0.4 && Math.hypot(v.x, v.z) < 2.15; })?.up.userData.zone) || null; };
 const placeAt = (s, x, y) => touched(s, x, y)?.p || null;
@@ -171,19 +171,19 @@ test("B3: left alone it rocks, and at last it rolls to what suits him", async ()
   try {
     await s.run(1); await turnTo(s, "bridge"); const h = s.home;
     let rocked = 0; for (let i = 0; i < 45; i++) { await s.run(0.1); rocked = Math.max(rocked, Math.abs(h.round.rock)); }
-    assert.ok(rocked > 0.01, "it never rocks"); assert.equal(h.wish.id, "races"); assert.ok(await s.until(() => middle(s)?.id === "races", 14), "it never rolls to what suits him");
+    assert.ok(rocked > 0.01, "it never rocks"); assert.equal(h.wish.id, "workshop"); assert.ok(await s.until(() => middle(s)?.id === "workshop", 14), "it never rolls to what suits him");
   } finally { s.close(); }
 });
 test("B3: left alone for five seconds it rolls on to what suits him, and there voice and hand call him, more and more seldom", async () => {
   const s = await open({ wide: 820, high: 1180, only: ["workshop", "bridge"] });
-  try { await s.run(1); await turnTo(s, "bridge"); await s.run(12); assert.equal(middle(s)?.id, "races"); await s.run(8); const t = s.stage.time; await s.run(20); const n = said(s, t).filter((x) => x === "Races").length; assert.ok(n >= 1 && n <= 3 && said(s, t).length === n, said(s, t).join()); } finally { s.close(); }
+  try { await s.run(1); await turnTo(s, "bridge"); await s.run(12); assert.equal(middle(s)?.id, "workshop"); await s.run(8); const t = s.stage.time; await s.run(20); const n = said(s, t).filter((x) => x === "Robots" || x === "Come and play with Gus!").length; assert.ok(n >= 1 && n <= 3 && said(s, t).length === n, said(s, t).join()); } finally { s.close(); }
 });
 for (const [wide, high] of [[390, 664], [320, 568], [844, 340]]) test(`a child alone, who only does what voice and hand tell him, gets from the world into a game (${wide} × ${high})`, async () => {
   const s = await open({ wide, high, only: ["workshop"] });
   try {
     let f = null; assert.ok(await s.until(() => (f = s.app.guide.finger)?.down && !f.pulls, 30), "nobody shows him anything");
     assert.ok(said(s).some((x) => voiced(x)), "nobody says anything: " + said(s)); assert.ok(f.x > 0 && f.y > 0 && f.x < wide && f.y < high, "the hand points beside the screen");
-    const t = s.stage.time, wish = s.home.wish; assert.equal(placeAt(s, f.x, f.y)?.id, wish.id, `the hand's finger is not on ${wish.id}`); await s.tap(f.x, f.y); assert.ok(await opened(s, t), "the hand leads nowhere"); assert.equal(s.all("page", t)[0]?.what, pageOfId(wish.id));
+    const t = s.stage.time, wish = s.home.wish; assert.equal(placeAt(s, f.x, f.y)?.id, wish.id, `the hand's finger is not on ${wish.id}`); await s.tap(f.x, f.y); assert.ok(await opened(s, t), "the hand leads nowhere"); assert.equal(s.all("open", t)[0]?.what, wish.id);
   } finally { s.close(); }
 });
 test("the hand shows once how the world is turned, the world turns with it, and it comes again only when he sits before it and has not turned it, once in a visit", async () => {
@@ -297,13 +297,21 @@ test("no drag, however long or slow, ever opens a place", async () => {
 test("back from a page the right place is in the middle", async () => {
   for (const id of ["races", "math", "earth", "stories"]) {
     const s = await open({ only: [], keep: had(id), referrer: `https://aury.test/${PAGES[id]}`, settle: false });
-    try { await s.run(2); assert.equal(middle(s).id, id, "after the page of " + id); assert.equal(s.home.wish.id, after(id)); } finally { s.close(); }
+    try { await s.run(2); assert.equal(middle(s).id, id, "after the page of " + id); assert.equal(s.home.wish.id, id); } finally { s.close(); }
   }
 });
-test("one after the other: wheels, reading, a robot, numbers", async () => {
-  assert.deepEqual(ROUND.slice(0, 4), ["races", "read", "workshop", "math"]); assert.equal(after(""), "races"); assert.equal(after("races"), "read"); assert.equal(after(ROUND.at(-1)), "races"); assert.equal(after("body"), "races"); for (const id of ROUND) assert.ok(AROUND.includes(id), id);
+test("related skills stay together, opening a game alone never advances the lesson", async () => {
+  assert.deepEqual(ROUND.slice(0, 4), ["workshop", "marbles", "coaster", "races"]); assert.equal(after(""), "workshop"); assert.equal(after("races"), "bridge"); assert.equal(after(ROUND.at(-1)), "workshop"); assert.equal(after("body"), "workshop"); for (const id of ROUND) assert.ok(AROUND.includes(id), id);
   const s = await open({ only: ["workshop"], keep: had("read"), settle: false });
-  try { assert.equal(s.home.wish.id, "workshop"); } finally { s.close(); }
+  try { assert.equal(s.home.wish.id, "read"); } finally { s.close(); }
+});
+test("a completed workshop star leads to first sounds on returning Home", async () => {
+  const s = await open({ only: ["workshop", "marbles"], from: "workshop", keep: { ...kept({stars: 1, hung: 1}), ...had("workshop"), "aury-start": "0" } });
+  try {
+    await s.run(3);
+    assert.equal(s.home.wish.id, "marbles");
+    assert.equal(middle(s).id, "marbles");
+  } finally { s.close(); }
 });
 test("from every place one house leads home in one touch; at home, and only there, the grown-ups' button stands, top right, and must be held", async () => {
   globalThis.dispatchEvent ||= () => {}; globalThis.document ||= { documentElement: { dataset: {} } }; globalThis.requestAnimationFrame ||= (f) => setTimeout(f, 0); const { App } = await import("../next/app.js"), buttons = [], pages = [], at = (id) => async () => ({ default: { open: async () => ({ id }) } });
@@ -501,7 +509,7 @@ test("C2: Gus greets him with a wave, a new child hears Hello, and he calls, and
   try {
     const gus = s.home.gus, arm = gus.robot.group, still = shape(arm); await s.run(1.2);
     assert.ok(said(s).includes("Hello!"), "no hello: " + said(s)); assert.ok(moved(shape(arm), still) > 0.3, "he does not wave");
-    await turnTo(s, "workshop"); await s.run(9); assert.ok(said(s).includes(s.home.wish.name) && voiced(s.home.wish.name), "nobody calls him: " + said(s));
+    await turnTo(s, "workshop"); await s.run(9); assert.ok(said(s).includes(GAMES.workshop.call) && voiced(GAMES.workshop.call), "nobody calls him: " + said(s));
     const t = s.stage.time, [x, y] = spotOf(s, gus.robot.group, 0, 2, 0); assert.ok(inside(s.app.answer.under(x, y).object, arm), "Gus is not where he looks to be");
     await s.tap(x, y); assert.ok(await opened(s), "Gus opens nothing"); assert.equal(s.all("open", t)[0].what, "workshop"); assert.ok(said(s, t).includes("Come and play with Gus!"));
   } finally { s.close(); }
@@ -530,7 +538,7 @@ test("C1: a touch on Rex, Zap or Dig starts that robot, as today's landing does"
 
 // ---------- what suits him next ----------
 test("C3 A5 B19: what suits him next comes to the middle by itself, in a ring of light, the hand's finger on it, and is called", async () => {
-  const s = await open({ wide: 820, high: 1180, only: ["workshop", "bridge"], keep: had("read") });
+  const s = await open({ wide: 820, high: 1180, only: ["workshop", "bridge"], keep: had("workshop") });
   try {
     await s.run(1); const h = s.home; assert.equal(h.wish.id, "workshop"); await turnTo(s, "bridge");
     assert.ok(await s.until(() => middle(s)?.id === "workshop" && h.round.stood, 16), "it did not roll to it");
@@ -616,7 +624,7 @@ test("C9: summer is green with flowers, December is white with none, and night h
 
 // ---------- ahead, and the buttons ----------
 test("C11 A9: what the hand points to is fetched before he touches it", async () => {
-  const s = await open({ only: ["workshop", "bridge"], keep: had("read") });
+  const s = await open({ only: ["workshop", "bridge"], keep: had("workshop") });
   try {
     await s.run(8); assert.equal(s.home.wish.id, "workshop"); assert.ok(s.all("ahead").some((e) => e.what === "workshop"), "the workshop was not fetched"); assert.equal(s.all("open").length, 0);
     await turnTo(s, "bridge"); await s.run(4); assert.ok(s.all("ahead").some((e) => e.what === "bridge"), "the bridge was not fetched");

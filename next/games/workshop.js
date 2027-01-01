@@ -1,7 +1,7 @@
 /* The robot workshop. One big robot that he folds and unfolds with his own hands: Gus, or whichever of his robots he chose (robots/all.js). Nothing is locked, nothing has to be read or heard first.
    In free play their four faces stand there: one touch, and the one who is there drives out through the door and the other one rolls in (the page is opened anew behind the closed gate).
    Beside him: the big lever (all of him at once, back and forth) and the crate with the star: the next job. Each job has three steps, and each step brings a third of the star; the full star goes onto the robot and stays.
-   The very first time there is only Gus and the lever; the crate comes when he has unfolded him once. The first time, every job shows its first step itself, and he can take over at any moment.
+   From the world the first job begins immediately. In free play the crate comes when he has unfolded Gus once. The first time, every job shows its first step itself, and he can take over at any moment.
    The first stars bring presents that stay: for Gus a siren, paint, a jet pack, rocket hands, and gold for the paint pot (robots/extras.js). The next one hangs dark below the star, so he sees what he works for. The first three stars sit on the chest, every one after them sticks somewhere on the robot.
    Behind the door stands a round gate with the next place in it: one touch, and he drives out (games/drive.js). Every second box leads there too.
    Jobs: workshop-read.js (what does he need?), workshop-spell.js (what shall he do?), workshop-count.js (how many bolts?). They get one world, w, and give back nothing: a job is over when its star is full.
@@ -181,7 +181,7 @@ export default {
       /** The hat was only borrowed: back into the box it goes. */
       async back() { const g = x.off(); if (!g) return; front.attach(g); knock.lid.to = 1.5; sound.play("whoosh", { gain: 0.5 }); await w.fly(g, () => lift().clone(), { size: 0.5, seconds: 0.6 }); g.removeFromParent(); knock.lid.to = 0; sound.play("crate", { gain: 0.6 }); },
       /** A third of the star, and how many are still missing: said only until he knows it. */
-      async third(from, shown) { const n = w.goal.n; await w.goal.add(from); if (shown) w.mine = true; else if (n < 2 && (own.jobs || 0) < 3) sound.say(n ? "One more!" : "Two more!"); },
+      async third(from, shown) { const n = w.goal.n; await w.goal.add(from, shown); if (shown) w.mine = true; else if (n < 2 && (own.jobs || 0) < 3) sound.say(n ? "One more!" : "Two more!"); },
       /** After the example, said in the moment he can begin and not before. */
       yours(after) { if (!w.mine) return; w.mine = false; Promise.resolve(after).then(() => w.over || sound.say("Now you!")).catch(() => {}); },
       thud(g) { sound.play("thud", { gain: 0.7 }); stage.jolt(0.4); bits.puff(g.getWorldPosition(new Vector3()).setY(0.08), 6); },
@@ -190,10 +190,10 @@ export default {
       /** The lever is his "done": waits until he pulls it. */
       lever: { at: null, knob: () => knob().clone(), far: () => pulledTo(), come() { away.lever.to = 0; bar.x.to = 0; }, back() { bar.x.to = 0; }, go() { away.lever.to = 1; bar.x.to = 0; }, show() { bar.x.to = 1; sound.play("lever", { gain: 0.5 }); pulled?.(); }, pull: () => w.race(new Promise((yes) => (pulled = yes))), nudge() { bar.x.kick(-1.4); } },
     };
-    async function next() {
+    async function next(lesson = false) {
       if (job || gone || swapping) return;
       pulled = null; if (robot.whole > 0 && robot.whole < 1) hands.go(1);
-      const names = how.jobs || READY, begun = names.find((n) => own.part?.[n]); if (!begun && own.jobs && own.trip !== own.jobs && GAMES.drive.ready) return trip();
+      const names = lesson ? ["read"] : how.jobs || READY, begun = names.find((n) => own.part?.[n]); if (!lesson && !begun && own.jobs && own.trip !== own.jobs && GAMES.drive.ready) return trip();
       const name = begun || names.find((n) => !own.stars.includes(n)) || names[(own.jobs || 0) % names.length];
       job = name; place.quiet(true); Object.assign(w, { name, busy: null, tray: null, now: null, q: null, pail: null, tapped: null }); place.clear = hands.job = true; hands.face(YAW - 0.12); away.lever.to = away.crate.to = away.pot.to = 1; body.stop(); body.free();
       try {
@@ -275,6 +275,7 @@ export default {
     };
     stage.steps.add(step); room.set(faced()); lay(0); frame(true);
     if (how.who) arrive().catch(() => {});
+    else if (how.lesson) next(true);
     return { robot, body, hands, place, crate, lever, pot, w, x, next, out, close() { w.over = true; row.remove(); x.close(); drive?.close(); left(OVER); stage.steps.delete(step); for (const f of w.runs) stage.steps.delete(f); w.goal?.close(); bits.close(); hands.close(); drops.forEach((f) => f()); } };
   },
 };

@@ -138,7 +138,7 @@
     const row = el("div", { class: "flow", role: "img", "aria-label": `${n} of ${OF} games played` }, ...Array.from({ length: OF }, (_, i) => el("i", { class: i < n ? "on" : "" }, s.done[i] ? picture(GAMES[s.done[i].k][1]) : "")));
     if (!to) {
       if (!again) award(5);
-      host.replaceChildren(el("h2", {}, "All done for today!"), row, el("div", { class: "row" }, el("a", { class: "big way next", href: "index.html", "aria-label": "Home" }, picture("house"))));
+      host.replaceChildren(el("h2", {}, "All done for today!"), row, el("div", { class: "row" }, el("a", { class: "big way next", href: "/", "aria-label": "Home" }, picture("house"))));
       soon(() => saySeq(["all", "finished"]), 2200);
       return true;
     }

@@ -52,7 +52,7 @@ function writeText(f, body) {
 function asset(f, to = "/" + f) { copy(f, to); all[to] = digest(f); }
 for (const f of earlier) {
   if (f.endsWith(".html")) {
-    const html = read(f).toString().replace('<script src="offline.js" defer></script>', "")
+    const html = read(f).toString().replaceAll('href="index.html"', 'href="/"').replace('<script src="offline.js" defer></script>', "")
       .replace("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", "/vendor/three-r128.min.js")
       .replace("</head>", (body) => (f.includes("/") ? "" : (install + "\n")) + body);
     writeText(f === "index.html" ? "before.html" : f, html);

@@ -5,7 +5,7 @@ export const PAGES = { ...Object.fromEntries(MOONS.filter((m) => !m.old).map((m)
 /** The finished site knows them without .html; a plain folder does not. */
 export const pageOf = (page) => new URL(page + (location.protocol === "https:" ? "" : ".html"), location.origin + "/").href;
 /** Off to that page. */
-export const visit = (page) => location.assign(pageOf(page.page || page));
+export const visit = (page, search = "") => location.assign(pageOf(page.page || page) + search);
 const HAD = new Set();
 /** Its files, fetched before he touches it. */
 export function fetched(page) {

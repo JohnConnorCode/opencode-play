@@ -1,4 +1,4 @@
-// The first visit: the first ball has one pipe and the hand shows it, then there are three: a miss, a second miss, the ball he gets right, the star, the new piece, and another star.
+// The first visit: the first ball has two pipes and the hand shows it, then there are three: a miss, a second miss, the ball he gets right, the star, the new piece, and another star.
 // Also the solver the other plays use. Prints FIRST {…} for the test to read. PICTURES=1 draws it.
 export function solver({ app, run, tap, drag, wide }) {
   const w = () => app.now.w, V = (x, y, z) => w().pipes[0].group.position.clone().set(x, y, z);
@@ -28,12 +28,12 @@ export default async (p) => {
   const follow = async () => { const hand = app.guide.finger, from = { x: hand.x, y: hand.y }, pulls = hand.pulls; let to = from;
     if (pulls) while (app.guide.finger?.down) { to = { x: app.guide.finger.x, y: app.guide.finger.y }; await run(0.05); }
     return { from, to, pulls }; };
-  const say = app.sound.say, tried = app.keep.tried, letter = app.sound.letter; app.sound.say = (x, how) => (Array.isArray(x) || out.lines.push(x), say.call(app.sound, x, how)); app.sound.letter = (l) => (out.sounds.push(l), letter.call(app.sound, l)); app.keep.tried = (t) => (out.tried.push(t.right), tried.call(app.keep, t));
+  const say = app.sound.say, tried = app.keep.tried, letter = app.sound.letter; app.sound.say = (x, how) => (Array.isArray(x) || out.lines.push(x), say.call(app.sound, x, how)); app.sound.letter = (l) => (out.sounds.push(l), letter.call(app.sound, l)); app.keep.tried = (t) => (out.tried.push(t), tried.call(app.keep, t));
   if (env.LEVEL) app.keep.setLevel("sound", +env.LEVEL, true);
   const look = (name) => env.PICTURES && picture(name);
   app.go("it"); await run(0.1); await s.until(() => app.now?.w && s.asked()); out.lines.length = 0; const t0 = stage.time; look("first ball");
   out.one = w().pipes.length; await s.until(() => app.guide.finger?.down, 12); out.hand = Math.round((stage.time - t0) * 10) / 10; const shown = await follow(); await (shown.pulls ? drag(shown.from, shown.to, 0.5) : tap(shown.from)); await s.until(() => w().phase() === "gone", 12);
-  out.shown = !out.tried.length;
+  out.shown = out.tried.length === 1 && !!out.tried[0].helped;
   await s.until(s.asked, 30); await s.look(); look("second ball"); const pipes = w().pipes.length;
   // With a recording (VOICE=1) the question is the sound and the word, never "which one starts like".
   if (env.VOICE) { await s.look(); const from = out.sounds.length; app.guide.goal.again(); await run(3); out.asked = out.sounds.slice(from).includes(w().q.letter) && !out.lines.includes("which one starts like"); }

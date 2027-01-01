@@ -198,12 +198,16 @@
     const said = [...q.say, ...(q.then || [])];
     if (said.length) await tell(said); else await rest(300);
     if (!asking(i)) return;
-    // The very first wall of all: this is how it goes. Where the truck stands right already, the next wall shows the pull.
+    // Let him choose before modelling a move. A demonstrated answer is practice.
+    if (first && !again && !pull.held && !ride.went) {
+      await rest(2200);
+      if (!asking(i)) return;
+    }
     if (first && !again && (pull.held || ride.went)) ride.shown = true;
     else if (first && !again) {
       const moves = !loads(q) && !there(i);
       show(i);
-      ride.shown = !there(i);
+      ride.shown = true;
       if (moves) await tell(["move", "the", toy.wheels ? "truck" : WHO[toy.name] || "robot"]);
       if (!asking(i)) return;
     }
@@ -221,6 +225,7 @@
   // The hand shows the very pull that puts the truck in front of the right wall, again and again, below the truck so that it covers nothing: who does just that is right. Where the truck stands there already, and where numbers are built, it taps what is right.
   const there = (i) => !loads(run.qs[i]) && Math.abs(ride.far(run.qs[i].right)) < 1;
   function show(i) {
+    run.qs[i].shown = true;
     if (loads(run.qs[i]) || there(i)) return point(() => spot(i));
     const from = performance.now();
     point(() => {
@@ -245,7 +250,6 @@
         if (lit) await ring(i);
         if (mine !== round || !asking(i)) return;
         if (pull.held || touched !== before) return go(due);
-        q.shown = stand.length > 1 || loads(q);
         show(i);
       }
       question(i, again + 1);
@@ -337,6 +341,7 @@
       if (!(await speak(q.say))) return;
     } else if (q.help === "groups") {
       for (const [k, w] of row.walls.entries()) { if (w.fold) continue; const items = w.sign.children[0]?.userData.items || []; for (const [n, o] of items.entries()) if (!(await speak(R.name(n + 1), [o]))) return; await rest(350); if (!here()) return; void k; }
+      if (q.board.show === "target") await speak(q.say);
     } else if (q.help === "sounds" && q.board.show !== "word") {
       if (!(await speak([q.key], b.steps[0]?.nodes))) return;
       for (const l of Path.sounds(q.key)) if (!(await speak(["@" + l]))) return;

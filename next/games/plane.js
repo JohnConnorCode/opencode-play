@@ -640,7 +640,7 @@ export default {
             const earned = mine ? task.hit() : true; if (mine && earned) goal.won();
             if (mine && big() && !misses) keep.put("gus", "planeBig", (own.planeBig || 0) + 1);
             spring.arm.to = 0;
-            await right(earned ? (from) => goal.add(from) : null, example && !his, example && !his);
+            await right(earned ? (from) => goal.add(from, !mine) : null, example && !his, example && !his);
             break;
           }
           if (mine) task.miss(); else misses--;

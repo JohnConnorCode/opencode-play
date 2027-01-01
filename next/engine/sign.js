@@ -11,11 +11,16 @@ import { fit, ink } from "./print.js";
 
 const UP = [90, 0, 0];
 export class Sign {
-  constructor(stage, text, { high = 0.62, of = 0, lit = 0, post = 0.09, paint = C.navy, lean = -17, glow = 0 } = {}) {
+  constructor(stage, text, { high = 0.62, playable = false, of = 0, lit = 0, post = 0.09, paint = C.navy, lean = -17, glow = 0 } = {}) {
     // The letters have the same size on every sign; the board is as wide as they need. Along its lower rim the lamps: what is lit he can already.
-    const [left, right] = ink(text), rim = 0.075, low = of ? 0.215 : rim, room = high * 1.08, w = (this.wide = Math.max(1.55, (right - left) * high + high * 0.62 + rim * 2)), h = room + rim + low, y = post + h / 2, up = (low - rim) / 2, b = new Part();
+    const [left, right] = ink(text), rim = 0.075, low = of ? 0.215 : rim, room = high * 1.08, extra = playable ? high * 0.94 : 0, w = (this.wide = Math.max(1.55, (right - left) * high + high * 0.62 + rim * 2 + extra)), h = room + rim + low, y = post + h / 2, up = (low - rim) / 2, b = new Part();
     b.add(plate(rect(w, h, 0.25), 0.15, 0.055, { rim: 3 }), paint).add(plate(rect(w - rim * 2, room, 0.18), 0.05, 0.02, { back: false }), glow ? like(C.cream, { g: glow }) : C.cream, [0, up, 0.065]);
-    b.join(fit(text, w - rim * 2 - high * 0.4, room - high * 0.1, { high, paint: C.navy, thick: 0.055, round: 0.014 }), [0, up, 0.088]);
+    if (playable) {
+      const x = -w / 2 + extra * 0.72;
+      b.add(can(0.27, 0.06, 0.02, 20), C.teal, [x, up, 0.11], UP);
+      b.add(plate([[-0.075, -0.15], [0.15, 0], [-0.075, 0.15]], 0.04, 0.012, { back: false }), C.white, [x, up, 0.16]);
+    }
+    b.join(fit(text, w - extra - rim * 2 - high * 0.4, room - high * 0.1, { high, paint: C.navy, thick: 0.055, round: 0.014 }), [extra / 2, up, 0.088]);
     const step = Math.min(0.235, (w - 0.42) / Math.max(1, of)), at = -h / 2 + low / 2 + 0.004;
     for (let i = 0; i < of; i++) { const x = (i - (of - 1) / 2) * step; b.add(ring(0.077, 0.052, 0.05, 0.016, 16), C.brass, [x, at, 0.08], UP).add(ball(0.058, 12), i < lit ? C.warm : like(C.slate, "#8b96b4"), [x, at, 0.082]); }
     const p = new Part(); for (const s of [-1, 1]) p.add(can(0.075, y, 0.02, 18), C.post, [s * (w / 2 - 0.34), y / 2, -0.1]); p.join(b, [0, y, 0], [lean, 0, 0]);

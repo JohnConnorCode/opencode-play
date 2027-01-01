@@ -647,7 +647,7 @@
     const g = card(2.05, 2.0);
     // A line that he reads: one sits on the other.
     if (f.pair) { put(g, pic(f.pair[1]), 0, -0.4, 0.09, 1.2); put(g, pic(f.pair[0]), 0, 0.42, 0.2, 1.08); return g; }
-    if (f.group) { const n = group(f.group, { ...f, dice: true, per: 3 }); g.userData.items = n.userData.items; put(g, n, 0, 0, 0.06, 0.6); } else put(g, pic(f.picture || f.thing), 0, 0, 0.09, 1.75);
+    if (f.group) { const n = group(f.group, { ...f, dice: true, per: 3 }); g.userData.items = n.userData.items; put(g, n, 0, 0, 0.06, f.group > 9 ? 0.48 : 0.6); } else put(g, pic(f.picture || f.thing), 0, 0, 0.09, 1.75);
     return g;
   }
   // The board over a row. steps: what hops, one after the other, and what is said with it when he needs help.
@@ -674,6 +674,7 @@
     const speaker = (x, k = 1) => { const s = new T.Group(), y = paint("#ffcb2e", 0.4); part(s, sheet([[-0.75, -0.3], [-0.38, -0.3], [0.05, -0.72], [0.05, 0.72], [-0.38, 0.3], [-0.75, 0.3]], 0.16, 0.05), paint(CREAM, 0.45)); g.userData.waves = [0.45, 0.8].map((r) => { const a = part(s, new T.TorusGeometry(r, 0.075, 10, 24, 1.5), y, [0.12, 0, 0.05], [0, 0, -0.75]); a.userData.moves = true; return a; }); return put(g, s, x, 0, 0.12, k); };
     const things = (n, wide, high, more) => { const o = group(n, more), rows = Math.ceil(n / 5), k = Math.min(1, wide / (Math.min(n, 5) * 0.98), high / rows); return [o, k]; };
     ({
+      target() { put(g, sign(b.n, 1.8), 0, 0, 0.1); },
       group() { const [o, k] = things(b.n, 7, 2.3, { ...b, dice: b.dice }); put(g, o, 0, 0, 0.08, k); count(o.userData.items); },
       blocks() { amount(g, b.n); },
       // What he loads himself. load(n): so much lies there now. Ten ones are one rod, ten rods are one plate. Gives back the group with its pieces.

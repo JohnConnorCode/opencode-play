@@ -27,13 +27,14 @@ export function field(items, tall, [door, gz], free = () => true, random = Math.
   const deep = Math.max(a.deep, b?.deep || 0), behind = zp - 0.3, clear = zp + deep / 2 + 2 + Math.max(0.5, (2.7 - Math.min(a.low, b ? b.low : 9)) / T); // His cab under the lowest of them.
   let want = [gx, clear];
   if (!b) set(a, tall ? 0 : 3, zp);
+  else if (!c) { set(a, -gap - a.half, zp); set(b, gap + b.half, zp); }
   else if (tall) {
     const w = 2 * (a.half + b.half) + gap, zc = Math.min(tall > 0.65 ? 7.3 : 6.6, zp + (c.top - Math.min(a.low, b.low)) / T + (deep + c.deep) / 2 + 0.4); set(a, a.half - w / 2, zp - (twin ? 0.5 : 0.8)); set(b, w / 2 - b.half, zp - (twin ? 0.5 : 0.3)); // The back row well back, most above the third: it covers nothing.
     set(c, -1.7, zc);
     want = [gx + flip * Math.max(2.3, c.half), Math.max(clear, zc)]; // Beside the third: further off where it is a wide one.
   } else { const mid = a.half + b.half + gap / 2 - c.half; set(b, mid - 0.8 - b.half, zp); set(a, mid - 0.8 - 2 * b.half - gap - a.half, zp); set(c, mid + 0.8 + c.half, zp); } // The gate shows between them.
   want[1] = Math.min(want[1], 7);
-  const spots = [0, 0.6, -0.6].flatMap((dz) => [0, 0.7, -0.7, 1.6, -1.6, 3, -3].map((dx) => [want[0] + flip * dx, want[1] + dz])), beside = ([x]) => !(b && tall) || flip * (x - at.get(c)[0]) >= c.half + 1.4; // Not where he and the third, in front with him, would cover each other.
+  const spots = [0, 0.6, -0.6].flatMap((dz) => [0, 0.7, -0.7, 1.6, -1.6, 3, -3].map((dx) => [want[0] + flip * dx, want[1] + dz])), beside = ([x]) => !(c && tall) || flip * (x - at.get(c)[0]) >= c.half + 1.4; // Not where he and the third, in front with him, would cover each other.
   const good = spots.find((p) => free(...p) && beside(p)); if (!good && !other) return field(items, tall, [door, gz], free, () => (flip < 0 ? 0.9 : 0.1), true); // No room on that side: the other way about.
   const [x, z] = good || spots.find((p) => free(...p)) || want;
   const see = items.map((t) => { const [tx, tz] = at.get(t), h = Math.max(t.half, t.wide) + 0.2; return [tx - h, t.low, tz - t.deep / 2, tx + h, t.top, tz + t.deep / 2]; });
@@ -66,7 +67,7 @@ export default async function fetch(d) {
   d.covered = (list = open()) => { const me = his_(he); return Math.max(0, ...list.filter((t) => t.at.z > he.z - 0.5).map((t) => over(me, its(t))), ...list.map((t) => over(its(t), me))); }; // Either way round (for the tests too).
   // Aim for a full truck inside the picture. The 30-point grace while he moves is not room to park.
   d.keep = (g) => { if (!spot) return g; const q = g.clone(), home = V.set(spot.x, 0, spot.z).clone(); q.z = Math.max(q.z, spot.front); for (let i = 0; i < 14; i++, q.lerp(home, 0.2)) { if (d.out(q, 2.4, 2.4, Math.PI / 2) === 0) return q; } return home; };
-  d.under = (p) => !away && open().find((t) => { const c = stage.spot(centre(t)), [x, y] = seen(t); return Math.abs(p.x - c[0]) < 0.7 * x && Math.abs(p.y - c[1]) < 0.8 * y; }); // A thing in front of the gate.
+  d.under = (p) => !away && open().find((t) => { const c = stage.spot(centre(t)), [x, y] = seen(t); return Math.abs(p.x - c[0]) < 0.7 * x && Math.abs(p.y - c[1]) < 0.8 * y && app.touch.meets(t.thing.group, p.x, p.y) !== null; }); // A thing in front of the gate.
   d.busy = () => busy; d.home = () => spot && new Vector3(spot.x, 0, spot.z); // He stops with his middle short of his aim.
   d.sink = (on) => { away = on; for (const t of open()) t.size.to = on ? 0 : 1; }; // Out of the way while he goes to the gate.
   const stop = d.run((dt, time) => {
@@ -111,7 +112,7 @@ export default async function fetch(d) {
     if (m.y < 0.5 * Math.max(m.x, m.z)) { thing.model.rotation.x = Math.max(thing.model.rotation.x, 0.9); measure(); thing.model.position.y -= BOX.min.y / thing.model.parent.scale.y; m = measure(); }
     if (m.z > m.x) thing.model.scale.z *= Math.max(0.65, m.x / m.z); if (m.x > 1.15 * m.y) thing.model.scale.x *= Math.max(0.75, (1.15 * m.y) / m.x); m = measure(); // Long or wide: less room, same height.
     BOX.getCenter(V); thing.model.position.x -= V.x / thing.model.parent.scale.x; thing.model.position.z -= V.z / thing.model.parent.scale.z; // A handle must not push it to one side.
-    const big = Math.min(HIGH / m.y, (HIGH * 1.6) / m.x, spec.adj ? 9 : (HIGH * 1.4) / m.z /* A deep one (the cup on its saucer) would stand before its neighbour. Of two words they stay as they were: smaller, they were too small. */) * (spec.adj === "sad" ? 1.18 : 1) * (spec.adj === "big" ? (twin ? BIG : 1.3) : 1) * (stage.wide > stage.high ? 1 : twin ? 1.25 : spec.adj === "big" ? 1 : 1.28); thing.group.scale.setScalar(big);
+    const big = Math.min(HIGH / m.y, (HIGH * 1.6) / m.x, spec.adj ? 9 : (HIGH * 1.4) / m.z /* A deep one (the cup on its saucer) would stand before its neighbour. Of two words they stay as they were: smaller, they were too small. */) * (spec.adj === "sad" ? 1.18 : 1) * (spec.adj === "big" ? (twin ? BIG : 1.3) : 1) * (stage.wide > stage.high ? 1 : twin ? 1.29 : spec.adj === "big" ? 1 : 1.28); thing.group.scale.setScalar(big);
     const at = new Vector3(), group = new Group(), h = way.hold({ w: m.x * big, h: m.y * big, d: m.z * big, wet: spec.adj === "wet" }, i, at);
     group.add(h.group); h.seat.add(thing.group); thing.group.position.set(0, h.y, 0); group.scale.setScalar(0.001);
     return { word: spec.item, noun: spec.word, line: spec.line, thing, group, hold: h, at, hop: new Spring(0, 2.6, 0.3), lean: new Spring(0, 1.6, 0.2), size: new Spring(0, 2, 0.45), big, on: false, gone: false, half: Math.min(h.half[0], (m.x * big) / 2 + 0.45), wide: (m.x * big) / 2, deep: m.z * big, low: name === "moon" ? h.mid - (m.y * big) / 2 : LOW[name], high: m.y * big, isBig: spec.adj === "big" };
@@ -128,7 +129,7 @@ export default async function fetch(d) {
   // Found with help: it rides, hops off and is gone. Only what stays counts.
   const hopOff = async (t) => { const g = t.thing.group, p = robot.group.localToWorld(V.set(-2.3, 0, -0.6)).clone(); await d.wait(1.1); deck.splice(deck.indexOf(t), 1); place.group.attach(g); sound.play("boing", { gain: 0.4, rate: 0.9 }); await fly(g, () => p.setY(place.floor.high(p.x, p.z)), 1.1); await d.play(0.3, (k) => g.scale.setScalar(1.1 * (1 - k) + 0.001), ease.in); bits.puff(p.clone().setY(p.y + 0.3), 5); t.thing.free(); };
   // The first by itself, letter by letter.
-  const example = async () => { showing = true; try { await d.wait(1.5); if (his || busy) return; await board.sweep(); await d.wait(0.4); const t = things.find((x) => !x.gone && !x.on); if (his || busy || !t) return; t.hop.kick(3); wanted = t; d.go(t.at); } catch (e) { if (!e.left) throw e; } finally { showing = false; } };
+  const example = async () => { showing = true; try { await d.wait(1.5); if (his || busy) return; await board.sweep(); await d.wait(0.4); const t = things.find((x) => !x.gone && !x.on && x.word === d.q.right); if (his || busy || !t) return; t.hop.kick(3); task.give(); wanted = t; d.go(t.at); } catch (e) { if (!e.left) throw e; } finally { showing = false; } };
   // First the picture and his place, then the things.
   const lay = async (q) => {
     const made = await Promise.all(q.all.map((x) => build(q.things[x]))), held = q.all.map((x, i) => hold(q.things[x], made[i], i, q.all.some((y) => y !== x && q.things[y].word === q.things[x].word)));
@@ -144,12 +145,12 @@ export default async function fetch(d) {
   const clean = (d.end = () => { if (d.end !== clean) return; d.end = null; off(); stop(); goal?.done(); d.stays = d.aim = d.help = d.view = d.keep = d.hidden = d.out = d.home = d.sink = d.under = null; for (const t of [...things, ...deck]) { t.drop(); t.group.removeFromParent(); t.thing.free(); } way.close(); board.close(); d.board = null; d.things = []; });
   try {
     while (board.goal.n < 3) {
-      const q = show ? { right: "bus", all: ["bus"], things: { bus: { item: "bus", word: "bus", line: "bus" } } } : question(keep.rules("read"), { place: name, had, on: deck.map((t) => t.noun), keep });
+      const q = show ? { right: "bus", all: Math.random() < 0.5 ? ["bus", "cat"] : ["cat", "bus"], things: { cat: { item: "cat", word: "cat", line: "cat" }, bus: { item: "bus", word: "bus", line: "bus" } } } : question(keep.rules("read"), { place: name, had, on: deck.map((t) => t.noun), keep });
       had.push(q.right); had.splice(0, had.length - 5); keep.put(d.id, "fetched", [...had]); task = new Task(app, { game: "drive", skill: "read", item: q.right }); wanted = null; d.q = q; if (show) sound.say("Watch me!");
       await d.race(board.show(q.right)); await d.wait(0.35); await lay(q); his = false; if (mine) { mine = false; sound.say("Now you!"); }
       if (show) example(); ask();
       for (let right = false; !right; ) {
-        const t = await d.race(new Promise((yes) => (choose = yes))); busy = true; choose = null; drive.stop(); right = t.word === q.right; const third = right && (show && !his ? true : task.hit()); if (third && (his || !show)) board.goal.won();
+        const t = await d.race(new Promise((yes) => (choose = yes))); busy = true; choose = null; drive.stop(); right = t.word === q.right; const third = right && (!show || his) && task.hit(); if (third) board.goal.won();
         const g = t.thing.group, i = deck.length, load = LOAD * t.big * 0.45; await d.wait(0.12); t.air = true; t.met = true; drive.nose.kick(1.1); g.rotation.z = 0; await d.race(t.hold.open(g)); // What holds it gives way, the place's own way,
         sound.play("boing", { gain: 0.5 }); place.group.attach(g); await fly(g, () => onDeck(i), load, t.hold.slow, t.hold.arc); drive.nose.kick(0.9); sound.play(right ? "lock" : "wood"); sound.say(t.line);
         if (right) {

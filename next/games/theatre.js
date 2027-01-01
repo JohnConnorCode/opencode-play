@@ -155,7 +155,7 @@ export default {
     const there = () => q.kind === 3 && waits.item?.i === q.right;
     function ask() {
       const to = there();
-      lead = app.guide.find({ key: to ? "theatre place" : "theatre", say: () => { swing.kick(0.7); return sound.say("Read the card!"); }, right: to ? q.at : q.right, off: () => busy, gave: () => task.give(),
+      lead = app.guide.find({ key: to ? "theatre place" : "theatre", wait: q.example ? 4 : 7, say: () => { swing.kick(0.7); return sound.say(q.example ? "Find the cat!" : "Read the card!"); }, right: to ? q.at : q.right, off: () => busy, gave: () => task.give(),
         among: to ? places.map((p) => ({ at: () => P(p.g.position.x, 0.6, 0.7), hop: () => p.kick.kick(4) })) : tray.items.map((it) => ({ at: () => it.mesh.position.clone().setY(it.mesh.position.y + 0.8), hop: () => tray.hop(it, 2.2) })) });
       lead.to = to;
     }
@@ -166,7 +166,7 @@ export default {
       if (q.kind === 3) { group.attach(fig.g); sound.play("boing", { gain: 0.45 }); await hop(fig.g, seat(s.i), { size: 0.66 }); places[s.i].kick.kick(-3); sound.play("wood", { gain: 0.6 }); }
       if (right) {
         lead.done(); lead = null;
-        const third = q.example || task.hit(); if (third) goal.won(); // The first card of all: the hand showed it, nothing of it is written down as his try.
+        const third = task.hit(); if (third) goal.won();
         keep.put("gus", "theatre-card", null);
         await perform(it, s, third);
         solved();
@@ -408,9 +408,10 @@ export default {
     async function round(example) {
       busy = true; hurry = false; framing = "pick";
       const first = opened, saved = first && !example && keep.own("gus")["theatre-card"], again = saved && saved.level === keep.level("read") ? saved : null; opened = false;
-      q = example ? { kind: 1, item: "cat", line: "cat", rows: ["cat"], things: [{ word: "cat", name: "cat" }], right: 0, example: true } : again ? again.q : question(keep.rules("read"), { keep, skip });
+      const actors = Math.random() < 0.5 ? ["cat", "dog"] : ["dog", "cat"];
+      q = example ? { kind: 1, item: "cat", line: "cat", rows: ["cat"], things: actors.map(word => ({ word, name: word })), right: actors.indexOf("cat"), example: true } : again ? again.q : question(keep.rules("read"), { keep, skip });
       skip.push(q.item); skip.splice(0, skip.length - 6);
-      task = new Task(app, { game: "theatre", skill: "read", item: q.item }); task.misses = again?.misses || 0;
+      task = new Task(app, { game: "theatre", skill: "read", item: q.item }); task.misses = again?.misses || 0; if (example) task.give();
       // Everything is built first, so that it comes all together.
       const size = (t) => (q.kind === 2 ? (side && (t.adj === "six" || t.adj === "ten") ? 1.55 : 1.15) : side ? 1.5 : 1.45);
       const made = await Promise.all(q.things.map((t) => actor(app, t, size(t))));
@@ -421,7 +422,7 @@ export default {
       if (!side) for (const f of made) { const w = sizeOf(f.g).x; if (w > 1.86) f.g.scale.multiplyScalar(1.86 / w); } // Upright they stand side by side: none reaches into the next.
       for (const p of places) { play(0.5, (t) => p.g.scale.setScalar(Math.max(0.01, ease.back(t))), (t) => t); sound.play("pop", { gain: 0.4 }); }
       card = newCard(q.rows); seen = false;
-      made.forEach((f, i) => (cart(f, i, example ? 1 : i).tried = !!again?.tried.includes(i))); sound.play("roll", { gain: 0.35 }); save();
+      made.forEach((f, i) => (cart(f, i, example ? i * 2 : i).tried = !!again?.tried.includes(i))); sound.play("roll", { gain: 0.35 }); save();
       const done = new Promise((yes) => (solved = yes));
       await wait(0.55);
       if (!example && !first) await wait(0.65); // The last tap at the show before is no answer to this word.

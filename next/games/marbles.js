@@ -267,7 +267,11 @@ export default {
     async function nextBall() {
       const had = own.marblesHad || [];
       q = w.q = ask(keep.rules("sound"), { due: keep.due("sound"), had });
-      if (show) q.letters = [q.letter];
+      // Even the first marble has a real choice. Keep the matching letter and one contrast.
+      if (show) {
+        const other = q.letters.find(l => l !== q.letter);
+        q.letters = q.letters.filter(l => l === q.letter || l === other);
+      }
       keep.put("gus", "marblesHad", [...had, q.letter, q.word].slice(-8));
       const first = !pipes.length;
       setPipes(q.letters);
@@ -281,7 +285,7 @@ export default {
       busy = false; phase = "ask"; nudge = -1.5;
       const right = q.letters.indexOf(q.letter), off = () => busy || !!focus, hops = (p) => { p.swing.kick(2.2); sing("knock", { gain: 0.3 }); };
       // Each demonstration starts on the marble, even when several funnels are open.
-      lead = app.guide.find({ key: "marbles", say: wanted, right, off, gave: () => task.give(),
+      lead = app.guide.find({ key: "marbles", say: wanted, right, off, wait: show ? 4 : 7, gave: () => task.give(),
         among: pipes.map((p, i) => ({ at: () => cur.m.body.getWorldPosition(V()), to: () => V(...slotAt(i)), hop: () => hops(p) })) });
       for (;;) {
         const i = await on(chosen); task.pick(); const p = pipes[i], b = cur, it = b.it, right = q.letters[i] === q.letter;
@@ -289,7 +293,7 @@ export default {
         await wait(0.3);
         if (right) {
           lead.done();
-          const third = show || task.hit(); if (third) pending++;
+          const third = task.hit(); if (third) pending++;
           p.light(true); p.swing.kick(1.8); sing("ding"); bits.spark(V(p.group.position.x, 2.5 + lift, PZ + 0.8), 14);
           await free(); await letterSound(q.letter); say(q.word); act(b.thing); await wait(0.3);
           sing("slurp", { gain: 0.6 }); p.gulp.kick(-4);

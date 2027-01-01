@@ -47,6 +47,11 @@
   const groups = (r, k, n) => ({ say: SUM, board: { show: "groups", k, n, kind: one(r, KINDS), color: int(r, 0, 4), blocks: n > 5 }, ...digits(near(r, k * n, n, n), k * n), help: "count" });
   const more = (r, a, b) => { const kind = one(r, KINDS), color = int(r, 0, 4), l = r() < 0.5 ? [a, b] : [b, a], n = Math.max(a, b); return { say: ["which", "is", "more"], board: { show: "bigger" }, faces: l.map((k) => ({ group: k, kind, color })), right: l.indexOf(n), yes: name(n), n, help: "groups" }; };
   // He builds the number that stands on the wall: ones, tens, hundreds and thousands go up to the board until it is so many. Then he drives (run.js).
+  const matchGroup = (r, n, top) => {
+    const other = n === top || (n > 1 && r() < 0.5) ? n - 1 : n + 1;
+    const q = more(r, n, other);
+    return { ...q, n, right: q.faces.findIndex(f => f.group === n), board: { show: "target", n }, say: ["find", ...name(n)], yes: name(n) };
+  };
   const load = (r, n, worths = [1, 10]) => ({ say: ["make", ...name(n)], board: { show: "load", n, worths, kind: one(r, ["ball", "star"]), color: 0 }, faces: [{ text: String(n) }], right: 0, yes: name(n), n, help: "load" });
   // k digits, none too big to be loaded one by one; now and then a zero in the middle or at the end: 305, 250.
   const parts = (r, k, top) => { const d = Array.from({ length: k }, () => int(r, 1, top)); if (r() < 0.35) d[int(r, 1, k - 1)] = 0; return Number(d.join("")); };
@@ -55,10 +60,10 @@
     ["look", "One, two, three at a glance", (r) => { const n = int(r, 1, 3); return { ...count(r, n, { dice: true }), ...digits([1, 2, 3], n) }; }],
     ["count5", "Count to 5", (r) => count(r, int(r, 2, 5))],
     ["more", "Which is more", (r) => { const a = int(r, 1, 4); return more(r, a, int(r, a + 2, 7)); }],
-    ["load5", "Build the number: 2 to 5", (r) => load(r, int(r, 2, 5), [1])],
+    ["load5", "Find the matching group up to 5", (r) => matchGroup(r, int(r, 2, 5), 5)],
     ["find10", "Hear a number, find it: to 10", (r) => { const n = int(r, 1, 10); return find(r, n, near(r, n)); }],
     ["count10", "Count to 10", (r) => count(r, int(r, 5, 10))],
-    ["load10", "Build the number: 5 to 10", (r) => load(r, int(r, 5, 10), [1])],
+    ["load10", "Find the matching group up to 10", (r) => matchGroup(r, int(r, 5, 10), 10)],
     ["next10", "What comes next, to 10", (r) => row(r, int(r, 1, 7), 1, 3)],
     ["onemore", "One more", (r) => plus(r, int(r, 1, 7), 1)],
     ["back10", "Count back from 10", (r) => row(r, int(r, 5, 10), -1, 3)],
@@ -280,6 +285,11 @@
   }
   // The six walls of a run, or the three words. In the later runs two of them come back from before.
   function make(road, i, { store, can, r = Math.random } = {}) {
+    // Hear a number and find the group, then count the same quantities in a new order.
+    if (road === "numbers" && i === 0) {
+      const first = mix(r, [1, 2, 3]), again = mix(r, [1, 2, 3]);
+      return [...first.map(n => matchGroup(r, n, 3)), ...again.map(n => ({ ...count(r, n, { dice: true }), ...digits(mix(r, [1, 2, 3]), n) }))].map(q => ({ ...q, know: ["n:look"] }));
+    }
     const [, , f, n] = ROADS[road][i], stops = n?.stops || STOPS, own = { used: [], before: [], can: can || (() => false), ...needs(road, i, store, can) }, out = [], seen = new Set();
     let last = "";
     const old = road === "numbers" && i > 1 ? mix(r, [1, 2, 3, 4, 6].filter((d) => i - d >= 0)).slice(0, 2).map((d) => i - d) : [], at = old.length ? [2, 4] : [];
@@ -354,7 +364,7 @@
   // His place on each road (at), and how far his next step goes (leap). Nobody is asked how far he is: he starts at BEGIN, and his driving does the rest.
   // All right at the first try: on, and twice as far each time. Five: the next one, and half as far. Three or four: the same once more, three times at the most.
   // Two or fewer, as many as by luck: back to easier ones, further each time.
-  const BEGIN = { numbers: "teens", words: "little1", spell: "first1" }, MOST = 8;
+  const BEGIN = { numbers: "look", words: "rhyme1", spell: "first1" }, MOST = 8;
   function place(road, s) {
     if (Number.isInteger(s.at?.[road])) return s.at[road];
     return Math.max(ROADS[road].findIndex(([k]) => k === BEGIN[road]), ...ROADS[road].map((_, i) => (done(s, key(road, i)) ? i + 1 : 0))); // He drove here before there were places.
@@ -382,7 +392,8 @@
   function onto(s, road, i, right, store, can) {
     const leap = s.leap?.[road] || 2, at = place(road, s), l = ROADS[road].map((_, n) => n).filter((n) => n === i || needs(road, n, store, can)), p = l.indexOf(i);
     let by = 0, next = 1;
-    if (right >= STOPS) { by = Math.max(1, leap); next = Math.min(MOST, by * 2); }
+    if (road === "numbers" && i < 4 && right >= OPEN) by = 1;
+    else if (right >= STOPS) { by = Math.max(1, leap); next = Math.min(MOST, by * 2); }
     else if (right >= OPEN || (right > 2 && s.runs[key(road, i)]?.[0] >= 3)) { by = 1; next = Math.max(1, leap >> 1); }
     else if (right < 3) { by = leap < 0 ? leap : -Math.max(2, leap >> 1); next = Math.max(-MOST, by * 2); }
     const news = by > 1 ? l.slice(p + 1, p + by).find((n) => ROADS[road][n][3]?.meet) : undefined, to = news ?? (by < 0 ? l[Math.max(0, p + by)] : l[p + by] ?? l.at(-1) + 1); // New letters are never leapt over.

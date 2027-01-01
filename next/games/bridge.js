@@ -527,7 +527,7 @@ export default {
         if (result === "exact") { third = task.hit(); keep.put("gus", "waits", null); }
         else { misses = task.miss(); keep.put("gus", "waits", { level: keep.rules("count").level, q, misses }); save(); }
       }
-      if (result === "exact" && third) goal.won();
+      if (result === "exact" && third && !shown) goal.won();
       // He looks at the bridge before he starts.
       T.look.to = 1;
       T.tilt.kick(-0.25);
@@ -646,7 +646,7 @@ export default {
       T.high.kick(2.4);
       bits.paper(P.set(was.n / 2, 1.2, 0.2), 30);
       await wait(0.5);
-      if (third && alive) await goal.add(new Vector3(was.n / 2, 1.4, 0));
+      if (third && alive) await goal.add(new Vector3(was.n / 2, 1.4, 0), shown);
       if (!alive) return;
       const full = goal.n >= 3;
       if (full) await feast();

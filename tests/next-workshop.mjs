@@ -22,11 +22,11 @@ test("the first visit: only Gus and the lever, every job shows its first step, t
   assert.equal(r.crate, false, "the crate waits until he has unfolded him once"); assert.equal(r.crateAfter, true);
   assert.deepEqual(r.shown, { read: true, spell: true, count: true }); assert.deepEqual(r.gifts, ["siren", "paint", "jet"]);
   assert.deepEqual([r.stars, r.total, r.hat, r.coat], [3, 3, false, 1]); // The hat was only borrowed for the job.
-  assert.equal(r.tried.length, 6, "what the app does itself is not his try"); // Three jobs of three steps, one of each shown.
+  assert.equal(r.tried.length, 9, "what the app does itself is not his try"); // Both demonstrations are followed by three real attempts.
 });
 test("he can take over from every example, and then it counts as his", async () => {
   const r = await first({ HIS: "1" });
-  assert.deepEqual(r.shown, { read: true, spell: false, count: false }); assert.equal(r.tried.length, 8); // The one box alone is no question.
+  assert.deepEqual(r.shown, { read: true, spell: false, count: false }); assert.equal(r.tried.length, 9);
   assert.ok(!r.lines.includes("Now you!"));
 });
 test("nobody talks long: one short sentence at most", async () => {

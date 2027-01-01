@@ -937,7 +937,7 @@
     $("party").replaceChildren(el("h2", {}, title), ...(moves.length ? [el("div", { class: "names-tray" }, ...moves)] : []),
       el("div", { class: "row" },
         linked ? window.Learn.trip.link("read") : way(from === "story" ? "dragon" : "book", "again", again, "next", from === "story" ? "Read it again" : "Play again"),
-        way(from === "story" ? "star" : "house", from === "story" ? "star" : "house", from === "story" ? shelf : menu, "plain", from === "story" ? "More stories" : "All reading")));
+        from === "story" ? way("star", "star", shelf, "plain", "More stories") : way("house", "house", () => location.assign("/"), "plain", "Home")));
     fit();
     invited = Path.invite?.(() => mode === from && !$("party").hidden, () => [$("party").querySelector(".row .big")], () => window.Learn.saySeq(["again"]), 3000);
   }

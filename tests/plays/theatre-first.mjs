@@ -1,4 +1,4 @@
-// The very first time: one card with one thing, and the hand shows it. Then one card with two misses, the finale, and one whole line.
+// The very first time: one card with two actors, and the hand shows it. Then one card with two misses, the finale, and one whole line.
 // Prints FIRST {…} for the test to read. PICTURES=1 draws it.
 // SHOWS=1 goes on: every show once with its length and its place, one touched on the actor, one hurried by a touch elsewhere. Prints SHOWS {…}.
 // MORE=1 goes on: a touch that comes too early, away in the middle of a word and back, and the star's moment. Prints MORE {…}.
@@ -9,7 +9,7 @@ export default async ({ app, run, tap, drag, picture, log, env }) => {
   const mid = (it) => () => it.mesh.position.clone().setY(it.mesh.position.y + 0.8), ready = () => until(() => !P().busy && P().items.some((i) => !i.gone)), item = (i) => P().items.find((x) => x.i === i), said = () => own.filter((e) => e.x).map((e) => e.x), results = () => own.filter((e) => e.tried).map((e) => e.tried);
   await until(() => app.guide.finger?.down, 12); Object.assign(out, { one: P().items.length, told: said().join(), seconds: app.stage.time }); await tap(app.guide.finger);
   await until(() => P().q && !P().q.example, 25);
-  Object.assign(out, { shown: results().length, third: P().goal.n });
+  Object.assign(out, { shown: results().filter(t=>t.helped).length, third: P().goal.n });
 
   // One word: the wrong one twice over, then the right one.
   await ready(); own.length = 0; const q = P().q, wrong = [0, 1, 2].filter((i) => i !== q.right);
