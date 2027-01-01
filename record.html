@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b142c">
+<title>Record your voice</title>
+<link rel="icon" href="learn-art/star.webp">
+<link rel="preload" href="fonts/andika-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="record.css">
+<script src="adventures.js" defer></script>
+<script src="learn-path.js" defer></script>
+<script src="data/reading-words.js" defer></script>
+<script src="own-sounds.js" defer></script>
+<script src="record.js" defer></script>
+</head>
+<body data-adventure-page="record" data-now="wait">
+<main id="booth">
+  <a class="back" href="report.html">‹ For grown-ups</a>
+  <header>
+    <h1>Your voice for his first letters</h1>
+    <button id="open" type="button" aria-haspopup="dialog">See all</button>
+    <div id="pips" aria-hidden="true"></div>
+    <p id="left"></p>
+  </header>
+  <section id="sheet">
+    <img id="star" src="learn-art/star.webp" alt="" hidden>
+    <h2 id="what"></h2>
+    <p id="as"></p>
+    <p id="how"></p>
+  </section>
+  <section id="desk">
+    <button id="play" type="button" aria-label="Hear it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg><canvas id="wave"></canvas></button>
+    <p id="said" role="status"></p>
+    <div id="keys">
+      <button id="rec" type="button">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="55"/><circle class="ring" cx="60" cy="60" r="55" pathLength="1"/><circle class="face" cx="60" cy="60" r="46"/>
+          <g class="mic"><rect x="50" y="34" width="20" height="32" rx="10"/><path d="M42 56a18 18 0 0 0 36 0M60 74v11M50 85h20"/></g><rect class="end" x="46" y="46" width="28" height="28" rx="7"/></svg>
+        <span id="recSays">Record</span>
+      </button>
+      <div id="pair">
+        <button id="again" class="big" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M7 3v4.2h4.2"/></svg>Again</button>
+        <button id="next" class="big" type="button"><span id="nextSays">Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="all" aria-labelledby="allTitle">
+  <header><h2 id="allTitle">All of them</h2><button id="close" type="button" class="big">Close</button></header>
+  <p>Pick one to hear it or to say it again.</p>
+  <div id="list"></div>
+  <p class="end"><button id="save" type="button">Save a file</button> <span>It holds everything recorded in this browser.</span></p>
+</dialog>
+</body>
+</html>

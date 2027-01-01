@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060a0e">
+<meta name="description" content="Survival Field Series — 03 Water. A calm, step-by-step field manual with an annotated 3D diagram.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<meta property="og:title" content="Survival Field Series — 03 Water">
+<meta property="og:description" content="Drink safe water by tonight. Six steps, annotated 3D diagram, printable checklist.">
+<meta property="og:type" content="article">
+<title>Survival Field Series — 03 Water</title>
+<style>
+  :root{
+    --accent:#5eb3e6; --bg:#060a0e; --panel:#0c1218; --card:#0e141b;
+    --line:rgba(255,255,255,.11); --text:#e9f1f6; --body:#c6d3dc; --dim:#8b9aa6;
+    --amber-bg:rgba(255,176,58,.09); --amber-line:rgba(255,176,58,.4);
+    --red-bg:rgba(255,90,70,.09); --red-line:rgba(255,90,70,.42);
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    color:var(--text);
+    font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    background:radial-gradient(1000px 600px at 50% -80px,#0f2230 0%,var(--bg) 60%);
+    min-height:100dvh;
+  }
+  /* Only header is sticky. Only loader/err are fixed. Nothing else overlaps by construction. */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(6,10,14,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+  .brand h1{font-size:15px;letter-spacing:.14em;font-weight:800}
+  .brand h1 span{color:var(--accent)}
+  .brand p{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-top:2px}
+  nav.series{display:flex;gap:6px;flex-wrap:wrap}
+  nav.series a{
+    color:var(--dim);font-size:12px;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  nav.series a:hover{color:var(--text);border-color:var(--accent)}
+  nav.series a.active{color:#06121a;background:var(--accent);border-color:var(--accent);font-weight:800}
+  main.wrap{display:block;padding-bottom:56px}
+  .lede{padding:26px 0 18px;max-width:72ch}
+  .lede .kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:800}
+  .lede h2{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.01em}
+  .lede p{color:var(--body);font-size:16.5px;max-width:68ch}
+  .safety-top{
+    margin:16px 0 0;padding:11px 14px;border-radius:12px;font-size:13.5px;
+    background:var(--red-bg);border:1px solid var(--red-line);color:#ffd9cd;max-width:72ch;
+  }
+  .layout{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:22px;
+    margin-top:20px;align-items:start;
+  }
+  /* Diagram */
+  .diagram{position:sticky;top:76px}
+  .viewport{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:radial-gradient(600px 380px at 50% 30%,#12222e 0%,#090f16 65%,#05080c 100%);
+    height:66vh;min-height:420px;
+  }
+  .viewport canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .viewport canvas:active{cursor:grabbing}
+  .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .tag{
+    position:absolute;transform:translate(-50%,-130%);white-space:nowrap;
+    font-size:12px;font-weight:600;color:#e2f1fa;background:rgba(5,9,13,.85);
+    border:1px solid rgba(94,179,230,.55);border-radius:999px;padding:4px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .tag::after{
+    content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;
+    background:rgba(94,179,230,.65);
+  }
+  .tag.bad{border-color:rgba(255,110,90,.6);color:#ffd9cd}
+  .tag.bad::after{background:rgba(255,110,90,.6)}
+  .viewbar{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;
+  }
+  .viewbar button,.stepnav button,.gb-toggle button{
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;
+  }
+  .viewbar button:hover,.stepnav button:hover,.gb-toggle button:hover{border-color:var(--accent)}
+  .viewbar button.on{background:var(--accent);border-color:var(--accent);color:#06121a;font-weight:800}
+  .viewbar .note{font-size:12px;color:var(--dim)}
+  .gb-toggle{display:none;gap:8px;margin-top:10px}
+  .gb-toggle.show{display:flex}
+  .gb-toggle button.on{border-color:var(--accent);background:rgba(94,179,230,.14)}
+  /* Lesson */
+  .lesson{min-width:0}
+  ol.steps{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  ol.steps li button{
+    width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    color:var(--text);cursor:pointer;min-height:56px;font-size:14.5px;
+  }
+  ol.steps li button:hover{border-color:var(--accent)}
+  ol.steps li.current button{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 24px rgba(94,179,230,.12)}
+  ol.steps .n{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:13px;font-weight:800;border:1px solid var(--line);color:var(--dim);margin-top:1px;
+  }
+  ol.steps li.current .n{background:var(--accent);border-color:var(--accent);color:#06121a}
+  ol.steps b{display:block;font-size:14.5px}
+  ol.steps small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+  article.card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+  }
+  article.card .kicker{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+  article.card h3{font-size:22px;margin:6px 0 8px;line-height:1.25}
+  article.card p{color:var(--body);font-size:15.5px}
+  article.card h4{font-size:12px;letter-spacing:.16em;color:var(--dim);margin:16px 0 8px}
+  article.card ol.how{margin-left:20px;color:var(--body);font-size:15px;display:flex;flex-direction:column;gap:6px}
+  article.card ul.look{margin:8px 0 0 18px;color:var(--body);font-size:14.5px;display:flex;flex-direction:column;gap:5px}
+  .mistake{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffe3b8}
+  .danger{margin-top:10px;background:var(--red-bg);border:1px solid var(--red-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffd9cd}
+  .stepnav{display:flex;gap:8px;margin-top:16px}
+  .stepnav button{flex:1}
+  .stepnav #prevBtn{opacity:.85}
+  .checklist{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .checklist h3{font-size:17px;margin-bottom:4px}
+  .checklist p{font-size:13.5px;color:var(--dim);margin-bottom:10px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:14.5px;color:var(--body);cursor:pointer}
+  .checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+  footer.page{margin-top:22px;color:var(--dim);font-size:13px;max-width:72ch}
+  footer.page a{color:var(--accent)}
+  #loader{position:fixed;inset:0;z-index:60;background:#060a0e;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .4s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .bar{width:200px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #loader .bar i{display:block;height:100%;width:40%;background:var(--accent);animation:load 1.1s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+  #loader p{font-size:10px;letter-spacing:.4em;color:var(--dim)}
+  #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
+  @media(max-width:899px){
+    .layout{grid-template-columns:1fr}
+    .diagram{position:static}
+    .viewport{height:38vh;min-height:300px}
+    .lede{padding:20px 0 12px}
+    .wrap{padding:0 14px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--accent);color:#0b0b0b}
+  .viewbar button,.stepnav button,.gb-toggle button{transition:border-color .18s,background .18s,transform .12s}
+  .viewbar button:active,.stepnav button:active,.gb-toggle button:active{transform:scale(.97)}
+  button:disabled{opacity:.38;cursor:default}
+  ol.steps li button{transition:border-color .18s,box-shadow .18s}
+  .progress{height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;width:16.6%;background:var(--accent);border-radius:2px;transition:width .35s cubic-bezier(.2,0,0,1)}
+  .figcap{position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.32) 100%)}
+  .tag{backdrop-filter:blur(6px)}
+  .chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .chead .count{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mini{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:5px 10px;cursor:pointer;min-height:32px}
+  .mini:hover{color:var(--text);border-color:var(--accent)}
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .pager a{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:rgba(255,255,255,.02);transition:border-color .18s}
+  .pager a:hover{border-color:var(--accent)}
+  .pager small{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim)}
+  .pager b{font-size:14px}
+  .print-all{display:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  @media print{
+    header.site,.diagram,.viewbar,.gb-toggle,.stepnav,.pager,.progress,.figcap,#loader{display:none}
+    body{background:#fff;color:#111}
+    article.card,.checklist{border:1px solid #999;background:#fff}
+    .print-all{display:block}
+    .print-all ol{margin:8px 0 0 20px;font-size:12px;color:#111}
+    .print-all li{margin-bottom:6px}
+    .print-all h3{font-size:15px;margin-bottom:4px}
+  }
+</style>
+<link rel="stylesheet" href="adventures.css">
+<script src="adventures.js" defer></script>
+<link rel="stylesheet" href="way-home.css">
+</head>
+<body data-adventure-page="survival-water">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+<div id="loader" role="status" aria-label="Loading"><div class="bar"><i></i></div><p>PREPARING FIELD GUIDE</p></div>
+
+<header class="site adventure-header"><div class="wrap hbar"><h1 class="adventure-sr-only">Survival field series</h1></div></header>
+
+<main class="wrap">
+  <section class="lede">
+    <div class="kicker">03 · WATER — FIND, CLEAN, RATION</div>
+    <h2>Drink safe water by tonight.</h2>
+    <p>Read top to bottom. Clear running water, strained of sediment, then boiled or treated — stored cool and sipped with discipline. Each step's diagram shows exactly what the text describes.</p>
+    <div class="safety-top"><strong>First:</strong> never drink untreated water if you can treat it — clear mountain streams carry pathogens too. And never ration yourself dry: drink to pale-yellow urine, not to a schedule.</div>
+  </section>
+
+  <div class="layout">
+    <section class="diagram" aria-label="Annotated 3D diagram">
+      <div class="viewport" id="viewport">
+        <div class="labels" id="labels"></div>
+        <div class="figcap" id="figcap"></div>
+      </div>
+      <div class="viewbar">
+        <button id="labelsBtn" class="on" aria-pressed="true">Labels on</button>
+        <button id="rotateBtn" class="on" aria-pressed="true">Rotate on</button>
+        <button id="resetBtn">Reset view</button>
+        <span class="note">Drag to look · scroll to zoom</span>
+      </div>
+      <div class="gb-toggle" id="gbToggle" role="group" aria-label="Compare good versus bad source">
+        <button id="goodBtn" class="on">Good: clear flow</button>
+        <button id="badBtn">Bad: stagnant pool</button>
+      </div>
+    </section>
+
+    <section class="lesson" aria-label="Lesson">
+      <div class="progress" aria-hidden="true"><i id="progfill"></i></div>
+      <ol class="steps" id="stepList"></ol>
+      <article class="card" id="lesson" aria-live="polite"></article>
+      <div class="stepnav">
+        <button id="prevBtn">← Back</button>
+        <button id="nextBtn">Next step →</button>
+      </div>
+
+      <section class="checklist" aria-label="Field checklist">
+        <div class="chead"><h3>Field checklist</h3><span class="count" id="checkCount"></span></div>
+        <p>Tick each item when true on the ground, not on screen. <button class="mini" id="checkReset" type="button">Reset ticks</button></p>
+        <label><input type="checkbox" data-c="c0"> Source is flowing and clear, collected upstream of trails and animals</label>
+        <label><input type="checkbox" data-c="c1"> Sediment strained out and settled before treating</label>
+        <label><input type="checkbox" data-c="c2"> Rolling boil held 1 min (3 min above 2000 m)</label>
+        <label><input type="checkbox" data-c="c3"> Or chemical dose correct with full 30-min wait</label>
+        <label><input type="checkbox" data-c="c4"> Still or bag set as a supplement, not the plan</label>
+        <label><input type="checkbox" data-c="c5"> Stored cool and sealed, sipping to pale-yellow urine</label>
+      </section>
+
+      <footer class="page">
+        Principles, not certification. Doses and times follow standard backcountry guidance — verify against your local authority.
+      </footer>
+      <nav class="pager" aria-label="More field guides">
+        <a href="survival-shelter.html"><small>02 ·</small><b>Shelter</b><br>Stay dry, get off the ground</a>
+        <a href="survival-food.html"><small>NEXT GUIDE →</small><b>04 · Food</b><br>Eat without poisoning yourself</a>
+      </nav>
+      <div class="print-all" id="printAll" aria-hidden="true"></div>
+    </section>
+  </div>
+</main>
+
+<div id="err"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var errBox = document.getElementById('err');
+  function fail(m){ errBox.style.display='block'; errBox.textContent=m; }
+  if (typeof THREE === 'undefined'){ fail('3D library failed to load. The written guide below still works — reconnect and reload for the diagram.'); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  var reduceMotion = false;
+  try{ reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  /* ---------- lesson content ---------- */
+  var STEPS = [
+    { title:'Collect from clear, flowing water',
+      sub:'Upstream of trails, animals, and camps.',
+      what:'Flowing water over rock or sand, collected where it runs clear, starts cleaner than anything stagnant. You still treat it — but you start ahead.',
+      how:['Follow low ground, animal trails, bird and insect activity downhill.','Collect where water runs clear over rock or sand, not from the muddy edge.','Fill upstream of trails, camps, and watering animals.','Avoid stagnant pools, especially near latrines or heavy use.'],
+      look:['Clear ribbon of flow over a rocky bed','Fill point upstream of any disturbance'],
+      mistake:'The green stagnant pool because it is closest. Compare Good vs Bad in the diagram.',
+      safety:'Clear does not mean clean — mountain streams carry giardia and more. Treat everything.' },
+    { title:'Strain and settle the sediment',
+      sub:'Cloth first. Treatment works on clear water.',
+      what:'Sediment shields pathogens from heat and chemicals. A bandana plus patience turns cloudy water treatable.',
+      how:['Pour through a bandana, buff, or layered cloth into your pot.','Let it sit 20 to 30 minutes until sediment drops.','Decant the clear water off the top; leave the sludge.','Repeat if you can still barely see through it.'],
+      look:['Cloth stretched over the mouth, water poured through','Clear layer on top, sediment settled below'],
+      mistake:'Dosing muddy water and calling it treated. Chemicals cannot reach through silt.',
+      safety:'Wring the cloth away from your clean vessel — keep dirty and clean sides apart.' },
+    { title:'Boil it — the reliable kill',
+      sub:'Rolling boil 1 min, 3 min above 2000 m.',
+      what:'A full rolling boil kills bacteria, viruses, and protozoa including giardia and cryptosporidium. It is the method to trust when in doubt.',
+      how:['Bring the strained water to a hard rolling boil — big bubbles, not a simmer.','Hold 1 minute at full boil; 3 minutes above 2000 meters.','Let it cool covered so nothing falls back in.','Flat taste? Pour between vessels a few times to re-aerate.'],
+      look:['Pot over flame, surface a mass of big breaking bubbles','Lid or cloth kept over it while cooling'],
+      mistake:'A few lazy bubbles counted as boiling. Rolling means the whole surface churns.',
+      safety:'Handle with a pot grip or sticks — most backcountry burns happen right here.' },
+    { title:'Chemical backup when you cannot boil',
+      sub:'Plain bleach: 2 drops a liter clear, 4 cloudy, wait 30.',
+      what:'Unscented household bleach (about 5–6% sodium hypochlorite, no additives) disinfects clear water when fire or fuel is unavailable.',
+      how:['Clear water: 2 drops per liter; cloudy strained water: 4 drops.','Shake or stir, then wait a full 30 minutes before drinking.','Faint chlorine smell after 30 minutes means the dose held.','No bleach? Iodine tablets per packet directions — not for pregnancy or thyroid conditions.'],
+      look:['Two bottles: dosed clear, dosed cloudy','Drops counted at the mouth, timer running'],
+      mistake:'A splash guessed from the bottle, drunk ten minutes later. Dose and wait, both.',
+      safety:'Use plain unscented bleach only — no splashless, scented, or cleaner blends. Verify with local guidance.' },
+    { title:'Set a still as a supplement',
+      sub:'A cup or two a day — never the whole plan.',
+      what:'A solar still or transpiration bag pulls clean water from soil or leaves with zero effort while you do real work. Yield is small, so treat it as a bonus.',
+      how:['Still: dig a pit, set a cup inside, stretch clear plastic over the top.','Weight the center with a rock so condensation drips into the cup.','Bag: tie a clear bag over a leafy live branch in sun; weigh one corner down.','Collect morning and evening; keep searching for real sources meanwhile.'],
+      look:['Sheet sagging to a center drip point over the cup','Bag puffed around green leaves, drip corner low'],
+      mistake:'Building the still and napping next to it. It makes a cup or two a day — keep looking.',
+      safety:'Do not bag poisonous plants, and do not drink still water collected near contaminants.' },
+    { title:'Store cool, sip with discipline',
+      sub:'Sealed, shaded, to pale-yellow urine.',
+      what:'Clean water recontaminates fast in sun and open vessels. Seal it, shade it, and drink steadily — dehydration degrades decisions before it stops legs.',
+      how:['Seal every vessel; keep them shaded and off hot ground.','Sip steadily through the day; do not gulp rations then go dry.','Aim for pale-yellow urine; dark means drink now.','Headache, dark urine, dizziness: rest in shade and drink.'],
+      look:['Capped bottles upright in shade, cup beside them','Steady sipping, not feast-or-famine gulps'],
+      mistake:'Hoarding a full bottle while going dry. Water in the bottle does nothing for you.',
+      safety:'Confusion, no sweating, or fainting is beyond self-help — signal for rescue.' }
+  ];
+
+  /* ---------- step state (resume only, no scores) ---------- */
+  var step = 0, showBad = false, labelsOn = true, rotateOn = !reduceMotion;
+  try{ step = clamp(parseInt(localStorage.getItem('surv-water-step')||'0',10)||0, 0, STEPS.length-1); }catch(e){ step = 0; }
+  function persistStep(){ try{ localStorage.setItem('surv-water-step', String(step)); }catch(e){} }
+  try{
+    var saved = JSON.parse(localStorage.getItem('surv-water-check')||'[]')||[];
+    saved.forEach(function(k){ var el = document.querySelector('input[data-c="'+k+'"]'); if(el) el.checked = true; });
+  }catch(e){}
+  function updateCount(){
+    try{
+      var boxes = document.querySelectorAll('.checklist input');
+      var n = document.querySelectorAll('.checklist input:checked').length;
+      document.getElementById('checkCount').textContent = n + ' / ' + boxes.length;
+    }catch(e){}
+  }
+  document.querySelectorAll('.checklist input').forEach(function(el){
+    el.addEventListener('change', function(){
+      try{
+        var cur = [];
+        document.querySelectorAll('.checklist input:checked').forEach(function(x){ cur.push(x.getAttribute('data-c')); });
+        localStorage.setItem('surv-water-check', JSON.stringify(cur));
+      }catch(e){}
+      updateCount();
+    });
+  });
+  document.getElementById('checkReset').addEventListener('click', function(){
+    try{
+      document.querySelectorAll('.checklist input').forEach(function(x){ x.checked = false; });
+      localStorage.setItem('surv-water-check', JSON.stringify([]));
+    }catch(e){}
+    updateCount();
+  });
+  updateCount();
+
+  var stepList = document.getElementById('stepList');
+  var lesson = document.getElementById('lesson');
+  var gbToggle = document.getElementById('gbToggle');
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderList(){
+    stepList.innerHTML = '';
+    STEPS.forEach(function(s,i){
+      var li = document.createElement('li');
+      if(i===step) li.className='current';
+      var b = document.createElement('button');
+      b.setAttribute('aria-current', i===step ? 'step' : 'false');
+      b.innerHTML = '<span class="n">'+(i+1)+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span>';
+      b.addEventListener('click', function(){ setStep(i); });
+      li.appendChild(b); stepList.appendChild(li);
+    });
+  }
+  function renderLesson(){
+    var s = STEPS[step];
+    lesson.innerHTML =
+      '<div class="kicker">STEP '+(step+1)+' OF 6</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.what)+'</p>'+
+      '<h4>HOW</h4><ol class="how">'+s.how.map(function(h){return '<li>'+esc(h)+'</li>';}).join('')+'</ol>'+
+      '<h4>WHAT GOOD LOOKS LIKE</h4><ul class="look">'+s.look.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>'+
+      '<div class="mistake"><strong>Common mistake.</strong> '+esc(s.mistake)+'</div>'+
+      '<div class="danger"><strong>Safety.</strong> '+esc(s.safety)+'</div>';
+    gbToggle.classList.toggle('show', step===0);
+    document.getElementById('prevBtn').disabled = (step===0);
+    document.getElementById('nextBtn').textContent = (step===STEPS.length-1) ? 'Back to top ↑' : 'Next step →';
+    document.getElementById('progfill').style.width = ((step+1)/STEPS.length*100)+'%';
+    document.getElementById('figcap').textContent = 'Fig. '+(step+1)+' — '+s.title;
+  }
+  function setStep(i){ step = clamp(i,0,STEPS.length-1); persistStep(); renderList(); renderLesson(); updatePose(); try{ history.replaceState(null,'','#step-'+(step+1)); }catch(e){} }
+
+  document.getElementById('prevBtn').addEventListener('click', function(){ setStep(step-1); scrollLessonTop(); });
+  window.addEventListener('keydown', function(e){
+    if(e.defaultPrevented) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if(e.key==='ArrowRight'){ setStep(Math.min(step+1,STEPS.length-1)); scrollLessonTop(); }
+    else if(e.key==='ArrowLeft'){ setStep(Math.max(step-1,0)); scrollLessonTop(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(step===STEPS.length-1){ setStep(0); } else { setStep(step+1); } scrollLessonTop();
+  });
+  function scrollLessonTop(){
+    try{
+      if(window.innerWidth < 900){ document.getElementById('lesson').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'}); }
+    }catch(e){}
+  }
+  document.getElementById('goodBtn').addEventListener('click', function(){ showBad=false; syncGB(); updatePose(); });
+  document.getElementById('badBtn').addEventListener('click', function(){ showBad=true; syncGB(); updatePose(); });
+  function syncGB(){
+    document.getElementById('goodBtn').classList.toggle('on', !showBad);
+    document.getElementById('badBtn').classList.toggle('on', showBad);
+  }
+  syncGB();
+  try{ var hm = location.hash.match(/#step-(\d)/); if(hm){ setStep(clamp(parseInt(hm[1],10)-1,0,STEPS.length-1)); } }catch(e){}
+
+  var labelsBtn = document.getElementById('labelsBtn');
+  var rotateBtn = document.getElementById('rotateBtn');
+  labelsBtn.classList.toggle('on', labelsOn);
+  rotateBtn.classList.toggle('on', rotateOn);
+  labelsBtn.setAttribute('aria-pressed', labelsOn ? 'true':'false');
+  rotateBtn.setAttribute('aria-pressed', rotateOn ? 'true':'false');
+  labelsBtn.addEventListener('click', function(){ labelsOn=!labelsOn; labelsBtn.classList.toggle('on',labelsOn); labelsBtn.setAttribute('aria-pressed',labelsOn?'true':'false'); document.getElementById('labels').style.display = labelsOn?'block':'none'; });
+  rotateBtn.addEventListener('click', function(){ rotateOn = reduceMotion ? false : !rotateOn; rotateBtn.classList.toggle('on',rotateOn); rotateBtn.setAttribute('aria-pressed',rotateOn?'true':'false'); });
+
+  /* ---------- 3D diagram: posed illustration, not a sim ---------- */
+  var viewport = document.getElementById('viewport');
+  var labelLayer = document.getElementById('labels');
+  var scene, camera, renderer, canvas;
+  var yaw=0.7, pitch=0.42, radius=6.0, tYaw=yaw, tPitch=pitch, tRadius=radius;
+  var target = null, tTarget = null, camInit = false;
+  var groups = {};
+  var clock = null, dragging=false, lx=0, ly=0, first=true;
+  var activeLabels = [];
+  var bubblePts=null, bubbleSeed=null;
+
+  function radialTex(inner){
+    var c=document.createElement('canvas'); c.width=c.height=128;
+    var x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g; x.fillRect(0,0,128,128);
+    return new THREE.CanvasTexture(c);
+  }
+  function V(x,y,z){ return new THREE.Vector3(x,y,z); }
+
+  function initGL(){
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a1016);
+    scene.fog = new THREE.FogExp2(0x0a1016, 0.022);
+    camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
+    target = new THREE.Vector3(0, 0.5, 0);
+    tTarget = new THREE.Vector3(0, 0.5, 0);
+    renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    viewport.insertBefore(renderer.domElement, labelLayer);
+    canvas = renderer.domElement;
+    canvas.setAttribute('aria-label','3D diagram of the current water step');
+    sizeGL();
+
+    scene.add(new THREE.AmbientLight(0x8a97a5, 0.45));
+    scene.add(new THREE.HemisphereLight(0xcfe2f0, 0x0c1418, 0.4));
+    var sun = new THREE.DirectionalLight(0xe8f0ff, 0.9);
+    sun.position.set(7,11,6); sun.castShadow = true;
+    sun.shadow.mapSize.width = 1024; sun.shadow.mapSize.height = 1024;
+    scene.add(sun);
+
+    /* terrain */
+    var ground = new THREE.Mesh(
+      new THREE.CircleGeometry(8.5, 64),
+      new THREE.MeshStandardMaterial({color:0x141a1e, roughness:1})
+    );
+    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+    /* GOOD source: clear stream over rock */
+    var good = new THREE.Group();
+    var bed = new THREE.Mesh(
+      new THREE.CircleGeometry(3.4, 40),
+      new THREE.MeshStandardMaterial({color:0x232a30, roughness:1})
+    );
+    bed.rotation.x = -Math.PI/2; bed.position.y = 0.012; bed.receiveShadow = true; good.add(bed);
+    var stream = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.5, 1.1),
+      new THREE.MeshStandardMaterial({color:0x3f8fb8, roughness:.2, transparent:true, opacity:.9})
+    );
+    stream.rotation.x = -Math.PI/2; stream.rotation.z = 0.25; stream.position.y = 0.04; good.add(stream);
+    var rockMat = new THREE.MeshStandardMaterial({color:0x5a5a61, roughness:.95});
+    for(var ri=0; ri<10; ri++){
+      var rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14+Math.random()*0.12), rockMat);
+      var side = (ri%2 ? 1 : -1);
+      rk.position.set(-3+ri*0.65+(Math.random()-0.5)*0.3, 0.12, side*(0.75+Math.random()*0.25));
+      rk.castShadow = true; good.add(rk);
+    }
+    for(var gi=0; gi<8; gi++){
+      var tuft = new THREE.Mesh(
+        new THREE.ConeGeometry(0.07, 0.4+Math.random()*0.3, 5),
+        new THREE.MeshStandardMaterial({color:0x3f6034, roughness:1})
+      );
+      var ga2 = Math.random()*Math.PI*2;
+      tuft.position.set(Math.cos(ga2)*(2.4+Math.random()*2), 0.3, Math.sin(ga2)*(2.4+Math.random()*2));
+      good.add(tuft);
+    }
+    groups.good = good; scene.add(good);
+
+    /* BAD source: stagnant murky pool */
+    var bad = new THREE.Group();
+    var murk = new THREE.Mesh(
+      new THREE.CircleGeometry(2.2, 36),
+      new THREE.MeshStandardMaterial({color:0x4a5230, roughness:.6})
+    );
+    murk.rotation.x = -Math.PI/2; murk.position.y = 0.03; bad.add(murk);
+    var scum = new THREE.Mesh(
+      new THREE.TorusGeometry(2.0, 0.09, 8, 40),
+      new THREE.MeshStandardMaterial({color:0x6a7245, roughness:1})
+    );
+    scum.rotation.x = Math.PI/2; scum.position.y = 0.05; bad.add(scum);
+    for(var rd=0; rd<5; rd++){
+      var reed = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.02,0.03,1.1,5),
+        new THREE.MeshStandardMaterial({color:0x6a5a35, roughness:1})
+      );
+      var ra = rd/5*Math.PI*2;
+      reed.position.set(Math.cos(ra)*2.4, 0.5, Math.sin(ra)*2.4);
+      reed.rotation.z = Math.cos(ra)*0.25; reed.rotation.x = -Math.sin(ra)*0.25;
+      bad.add(reed);
+    }
+    groups.bad = bad; scene.add(bad);
+
+    /* strain + settle: cloth over pot, sediment below */
+    var filter = new THREE.Group();
+    var potMat = new THREE.MeshStandardMaterial({color:0x2e3238, roughness:.5, metalness:.6});
+    var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.6,1.0,18,1,true), potMat);
+    pot.position.y = 0.5; pot.castShadow = true; filter.add(pot);
+    var potBase = new THREE.Mesh(new THREE.CircleGeometry(0.6, 18), potMat);
+    potBase.rotation.x = -Math.PI/2; potBase.position.y = 0.01; filter.add(potBase);
+    var sludge = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.58,0.58,0.18,18),
+      new THREE.MeshStandardMaterial({color:0x4a3a26, roughness:1})
+    );
+    sludge.position.y = 0.1; filter.add(sludge);
+    var clearW = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.62,0.58,0.5,18),
+      new THREE.MeshStandardMaterial({color:0x4f8fb5, roughness:.2, transparent:true, opacity:.8})
+    );
+    clearW.position.y = 0.44; filter.add(clearW);
+    var cloth = new THREE.Mesh(
+      new THREE.CircleGeometry(0.78, 18),
+      new THREE.MeshStandardMaterial({color:0xb8b0a0, roughness:1, side:THREE.DoubleSide})
+    );
+    cloth.rotation.x = -Math.PI/2; cloth.position.y = 1.02; cloth.castShadow = true; filter.add(cloth);
+    groups.filter = filter; scene.add(filter);
+
+    /* boil: stones + logs + pot + flame + bubbles */
+    var boil = new THREE.Group();
+    for(var si=0; si<3; si++){
+      var bst = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2), rockMat);
+      var sa = si/3*Math.PI*2;
+      bst.position.set(Math.cos(sa)*0.75, 0.15, Math.sin(sa)*0.75); bst.castShadow = true; boil.add(bst);
+    }
+    var logMat = new THREE.MeshStandardMaterial({color:0x54341c, roughness:.92});
+    for(var li=0; li<3; li++){
+      var lg2 = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,1.0,7), logMat);
+      var la = li/3*Math.PI*2;
+      lg2.rotation.z = Math.PI/2; lg2.rotation.y = la;
+      lg2.position.set(0, 0.08+li*0.05, 0); boil.add(lg2);
+    }
+    var bpot = new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.48,0.6,16), potMat);
+    bpot.position.y = 0.75; bpot.castShadow = true; boil.add(bpot);
+    var glowTex = radialTex('rgba(255,150,60,0.9)');
+    var fl = new THREE.PointLight(0xff8a2a, 1.2, 8);
+    fl.position.set(0, 0.4, 0); boil.add(fl);
+    var BN=26, bgeo=new THREE.BufferGeometry(), bpos=new Float32Array(BN*3);
+    bubbleSeed = [];
+    for(var bi=0; bi<BN; bi++){ bpos[bi*3]=(Math.random()-0.5)*0.6; bpos[bi*3+1]=0.9+Math.random()*0.5; bpos[bi*3+2]=(Math.random()-0.5)*0.6; bubbleSeed.push(0.5+Math.random()); }
+    bgeo.setAttribute('position', new THREE.BufferAttribute(bpos,3));
+    bubblePts = new THREE.Points(bgeo, new THREE.PointsMaterial({color:0xcfe8ff, size:0.09, map:radialTex('rgba(255,255,255,0.9)'), transparent:true, opacity:.9, depthWrite:false}));
+    bubblePts.frustumCulled = false; boil.add(bubblePts);
+    var fglow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, opacity:.45, blending:THREE.AdditiveBlending, depthWrite:false}));
+    fglow.scale.set(1.8,1.3,1); fglow.position.y = 0.3; boil.add(fglow);
+    boil.scale.setScalar(1.6);
+    groups.boil = boil; scene.add(boil);
+
+    /* chemical: clear + cloudy bottles with counted drops */
+    var chem = new THREE.Group();
+    function bottle(x, waterColor){
+      var g = new THREE.Group();
+      var body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.42,0.42,1.3,16),
+        new THREE.MeshStandardMaterial({color:waterColor, roughness:.25, transparent:true, opacity:.85})
+      );
+      body.position.y = 0.65; body.castShadow = true; g.add(body);
+      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.22,10), potMat);
+      cap.position.y = 1.4; g.add(cap);
+      g.position.x = x; return g;
+    }
+    chem.add(bottle(-1.1, 0x6fb9dd));
+    chem.add(bottle(1.1, 0x8a855e));
+    var dropMat = new THREE.MeshBasicMaterial({color:0xdff2ff});
+    [[-1.1,2],[1.1,4]].forEach(function(cfg){
+      for(var di=0; di<cfg[1]; di++){
+        var drop = new THREE.Mesh(new THREE.SphereGeometry(0.06,8,8), dropMat);
+        drop.position.set(cfg[0]+(di-cfg[1]/2)*0.14, 1.85, 0);
+        chem.add(drop);
+      }
+    });
+    groups.chem = chem; scene.add(chem);
+
+    /* solar still: pit + cup + sagging sheet + rock */
+    var still = new THREE.Group();
+    var pit = new THREE.Mesh(
+      new THREE.CircleGeometry(1.5, 32),
+      new THREE.MeshStandardMaterial({color:0x241a10, roughness:1})
+    );
+    pit.rotation.x = -Math.PI/2; pit.position.y = 0.015; still.add(pit);
+    var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.16,0.3,12), potMat);
+    cup.position.y = 0.15; cup.castShadow = true; still.add(cup);
+    var sheet = new THREE.Mesh(
+      new THREE.ConeGeometry(1.7, 0.55, 24, 1, true),
+      new THREE.MeshStandardMaterial({color:0xdfe8ee, roughness:.15, transparent:true, opacity:.32, side:THREE.DoubleSide})
+    );
+    sheet.rotation.x = Math.PI; sheet.position.y = 0.85; still.add(sheet);
+    var srock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14), rockMat);
+    srock.position.y = 0.52; still.add(srock);
+    groups.still = still; scene.add(still);
+
+    /* store: capped bottles + cup in shade */
+    var store = new THREE.Group();
+    [[-0.7,0x6fb9dd],[-0.1,0x6fb9dd],[0.55,0x6fb9dd]].forEach(function(cfg){
+      var b2 = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.3,0.3,1.0,14),
+        new THREE.MeshStandardMaterial({color:cfg[1], roughness:.25, transparent:true, opacity:.9})
+      );
+      b2.position.set(cfg[0], 0.5, 0); b2.castShadow = true; store.add(b2);
+      var c2 = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.16,10), potMat);
+      c2.position.set(cfg[0], 1.08, 0); store.add(c2);
+    });
+    var cup2 = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.14,0.26,12), potMat);
+    cup2.position.set(1.5, 0.13, 0.3); cup2.castShadow = true; store.add(cup2);
+    var shade = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.6, 2.2),
+      new THREE.MeshStandardMaterial({color:0x2c3327, roughness:1, side:THREE.DoubleSide})
+    );
+    shade.rotation.x = -Math.PI/2 + 0.35; shade.position.set(0.2, 1.7, -0.4); shade.castShadow = true; store.add(shade);
+    var shPoleMat = logMat;
+    store.add((function(){ var m=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,1.9,6), shPoleMat); m.position.set(-1.2,0.9,-1.1); m.rotation.x=0.2; m.castShadow=true; return m; })());
+    store.add((function(){ var m=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,1.9,6), shPoleMat); m.position.set(1.6,0.9,-1.1); m.rotation.x=0.2; m.castShadow=true; return m; })());
+    groups.store = store; scene.add(store);
+
+    var ptrs = {}, pinchD0 = 0, pinchR0 = 0;
+    canvas.addEventListener('pointerdown', function(e){
+      ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(ptrs);
+      if(ids.length >= 2){
+        var pa = ptrs[ids[0]], pb = ptrs[ids[1]];
+        pinchD0 = Math.max(24, Math.hypot(pa.x-pb.x, pa.y-pb.y));
+        pinchR0 = tRadius;
+        dragging = false;
+      } else {
+        dragging=true; lx=e.clientX; ly=e.clientY;
+      }
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    function ptrEnd(e){
+      delete ptrs[e.pointerId];
+      if(Object.keys(ptrs).length < 2) pinchD0 = 0;
+      if(Object.keys(ptrs).length === 0) dragging = false;
+    }
+    canvas.addEventListener('pointerup', ptrEnd);
+    canvas.addEventListener('pointercancel', ptrEnd);
+    window.addEventListener('pointermove', function(e){
+      if(ptrs[e.pointerId]) ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var kk = Object.keys(ptrs);
+      if(kk.length >= 2 && pinchD0 > 0){
+        var qa = ptrs[kk[0]], qb = ptrs[kk[1]];
+        var dd = Math.max(24, Math.hypot(qa.x-qb.x, qa.y-qb.y));
+        tRadius = clamp(pinchR0 * pinchD0 / dd, 3.2, 26);
+        lx=e.clientX; ly=e.clientY;
+        return;
+      }
+      if(!dragging) return;
+      var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+      tYaw -= dx*0.0055; tPitch = clamp(tPitch + dy*0.004, 0.14, 1.3);
+    });
+    window.addEventListener('pointerup', function(){ dragging=false; });
+    canvas.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var wd = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1));
+      wd = clamp(wd, -160, 160);
+      tRadius = clamp(tRadius * Math.exp(wd * 0.0016), 3.2, 26);
+    }, {passive:false});
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      tYaw=0.7; tPitch=0.42; applyPoseCam(false);
+    });
+
+    clock = new THREE.Clock();
+    if(!reduceMotion){ radius = tRadius + 3.5; }
+    updatePose();
+    animate();
+  }
+
+  var POSES = [
+    {good:1, bad:0, filter:0, boil:0, chem:0, still:0, store:0,
+     cam:{t:[0,0.3,0.2], r:6.6},
+     labels:[{p:[0,0.35,0], t:'Clear flow over rock'},{p:[-2.2,0.4,0.8], t:'Fill upstream'},{p:[2.2,0.6,1.2], t:'Banks, not mud edge'}],
+     badLabels:[{p:[0,0.35,0], t:'Stagnant — skip it', bad:1},{p:[2.4,0.7,0], t:'Algae + scum ring', bad:1},{p:[-2.2,0.6,0.6], t:'Treat only if no choice', bad:1}]},
+    {good:0, bad:0, filter:1, boil:0, chem:0, still:0, store:0,
+     cam:{t:[0,0.6,0], r:4.8},
+     labels:[{p:[0,1.15,0], t:'Cloth over the mouth'},{p:[0,0.5,0.3], t:'Clear water decanted'},{p:[0,0.15,0.3], t:'Sludge stays behind'}]},
+    {good:0, bad:0, filter:0, boil:1, chem:0, still:0, store:0,
+     cam:{t:[0,0.9,0], r:5.4},
+     labels:[{p:[0,1.7,0], t:'Rolling boil — whole surface'},{p:[0,2.4,0], t:'1 min · 3 min above 2000 m'},{p:[1.5,0.5,0.8], t:'Cool it covered'}]},
+    {good:0, bad:0, filter:0, boil:0, chem:1, still:0, store:0,
+     cam:{t:[0,1.0,0], r:5.6},
+     labels:[{p:[-1.1,2.0,0], t:'Clear: 2 drops / liter'},{p:[1.1,2.0,0], t:'Cloudy: 4 drops / liter'},{p:[0,1.0,0.6], t:'Wait the full 30 min'}]},
+    {good:0, bad:0, filter:0, boil:0, chem:0, still:1, store:0,
+     cam:{t:[0,0.5,0], r:5.2},
+     labels:[{p:[0,0.9,0], t:'Sheet sags to drip point'},{p:[0,0.25,0.3], t:'Cup catches drips'},{p:[-1.4,0.4,0.8], t:'A cup or two a day'}]},
+    {good:0, bad:0, filter:0, boil:0, chem:0, still:0, store:1,
+     cam:{t:[0,0.8,0], r:6.0},
+     labels:[{p:[-0.3,1.2,0], t:'Capped + shaded'},{p:[1.5,0.35,0.3], t:'Sip steadily'},{p:[0.2,1.8,-0.4], t:'Sun off the bottles'}]}
+  ];
+
+  function setVis(obj, v){ if(obj) obj.visible = !!v; }
+  function applyPoseCam(snap){
+    var pz = POSES[step], c = pz.cam;
+    if(!c || !tTarget) return;
+    var narrow = viewport.clientWidth < viewport.clientHeight;
+    var rr = c.r * (narrow ? 1.32 : 1);
+    tTarget.set(c.t[0], c.t[1], c.t[2]);
+    tRadius = rr;
+    if(snap){ target.copy(tTarget); radius = rr + 2.5; }
+  }
+  function updatePose(){
+    if(!scene) return;
+    var pz = POSES[step];
+    applyPoseCam(!camInit); camInit = true;
+    var useBad = (step===0 && showBad);
+    setVis(groups.good, pz.good && !useBad);
+    setVis(groups.bad, useBad);
+    setVis(groups.filter, pz.filter); setVis(groups.boil, pz.boil);
+    setVis(groups.chem, pz.chem); setVis(groups.still, pz.still); setVis(groups.store, pz.store);
+    rebuildLabels();
+  }
+
+  function rebuildLabels(){
+    labelLayer.innerHTML = '';
+    activeLabels = [];
+    if(!labelsOn || !scene) return;
+    var pz = POSES[step];
+    var list = (step===0 && showBad && pz.badLabels) ? pz.badLabels : pz.labels;
+    list.slice(0,3).forEach(function(L){
+      var el = document.createElement('div');
+      el.className = 'tag' + (L.bad ? ' bad' : ''); el.textContent = L.t;
+      labelLayer.appendChild(el);
+      activeLabels.push({el:el, v:new THREE.Vector3(L.p[0], L.p[1], L.p[2])});
+    });
+  }
+
+  var projV = null;
+  function projectLabels(){
+    if(!activeLabels.length || !renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var placed = [];
+    activeLabels.forEach(function(L){
+      if(!projV) projV = new THREE.Vector3();
+      projV.copy(L.v).project(camera);
+      L._x = (projV.x*0.5+0.5)*w; L._y = (-projV.y*0.5+0.5)*h;
+      L._behind = projV.z > 1;
+      placed.push(L);
+    });
+    /* de-collide: sort top-to-bottom, enforce min vertical gap so pills never stack */
+    placed.sort(function(a,b){ return a._y - b._y; });
+    var GAP = 30;
+    for(var i=1;i<placed.length;i++){
+      if(placed[i]._y < placed[i-1]._y + GAP) placed[i]._y = placed[i-1]._y + GAP;
+    }
+    placed.forEach(function(L){
+      L.el.style.display = L._behind ? 'none' : 'block';
+      L.el.style.left = L._x+'px'; L.el.style.top = L._y+'px';
+    });
+  }
+
+  function sizeGL(){
+    if(!renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  if('ResizeObserver' in window){ try{ new ResizeObserver(sizeGL).observe(viewport); }catch(e){ window.addEventListener('resize', sizeGL); } }
+  else { window.addEventListener('resize', sizeGL); }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    if(document.hidden){ try{ clock.getDelta(); }catch(e){} return; }
+    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    if(rotateOn && !reduceMotion && !dragging){ tYaw += dt*0.1; }
+    yaw += (tYaw-yaw)*0.12; pitch += (tPitch-pitch)*0.12; radius += (tRadius-radius)*0.18;
+    if(tTarget) target.lerp(tTarget, 0.12);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    camera.position.set(target.x + radius*cp*Math.sin(yaw), target.y + radius*sp, target.z + radius*cp*Math.cos(yaw));
+    camera.lookAt(target);
+    /* gentle bubble rise in the boil pot */
+    if(bubblePts && bubblePts.visible !== false && groups.boil.visible){
+      var arr = bubblePts.geometry.attributes.position.array;
+      for(var i=0;i<bubbleSeed.length;i++){
+        arr[i*3+1] += dt*(0.5+bubbleSeed[i]*0.5);
+        arr[i*3] += Math.sin(t*5+i)*dt*0.05;
+        if(arr[i*3+1] > 1.7){ arr[i*3]=(Math.random()-0.5)*0.6; arr[i*3+1]=0.95; arr[i*3+2]=(Math.random()-0.5)*0.6; }
+      }
+      bubblePts.geometry.attributes.position.needsUpdate = true;
+    }
+    renderer.render(scene, camera);
+    projectLabels();
+    if(first){ first=false; document.getElementById('loader').classList.add('done'); }
+  }
+
+  renderList(); renderLesson();
+  try{
+    document.getElementById('printAll').innerHTML = '<h3>All six steps — print reference</h3><ol>' + STEPS.map(function(s){
+      return '<li><b>'+esc(s.title)+'.</b> '+esc(s.sub)+' ' + s.how.map(function(h){ return esc(h); }).join(' ');
+    }).join('') + '</ol>';
+  }catch(e){}
+  if(typeof THREE !== 'undefined'){ try{ initGL(); }catch(e){ fail('3D diagram failed to start: '+e.message+'. The written guide above is complete without it.'); } }
+  else { try{ document.getElementById('loader').classList.add('done'); }catch(e){} }
+})();
+</script>
+</body>
+</html>

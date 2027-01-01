@@ -1,0 +1,433 @@
+/* One quiet entry point; everything else appears only when requested. */
+header.adventure-header {
+  z-index: 10010;
+}
+.adventure-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  letter-spacing: 0;
+  line-height: 1.2;
+  cursor: pointer;
+  pointer-events: auto;
+  flex-shrink: 1;
+  transition:
+    opacity 160ms ease,
+    scale 160ms ease;
+}
+.adventure-trigger:hover {
+  background: transparent;
+  opacity: 0.88;
+}
+.adventure-trigger:active {
+  scale: 0.96;
+}
+.adventure-trigger-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 13px;
+  background: #a48edc24;
+  font-size: 26px;
+}
+.adventure-copy {
+  min-width: 0;
+}
+.adventure-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adventure-caption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  opacity: 0.8;
+}
+.adventure-caption svg {
+  width: 12px;
+  height: 12px;
+}
+.adventure-trigger:focus-visible {
+  outline: 3px solid #a488e8;
+  outline-offset: 4px;
+}
+.adventure-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.adventure-menu-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+#adventureDialog {
+  position: fixed;
+  inset: 0;
+  width: min(540px, calc(100vw - 24px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(
+    100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+  margin: auto;
+  padding: 20px;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: #27233d;
+  font-family:
+    ui-rounded,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 80px #08082050;
+  pointer-events: auto;
+}
+#adventureDialog:not([open]) {
+  display: none;
+}
+#adventureDialog::backdrop {
+  background: #11102a70;
+  backdrop-filter: blur(8px);
+}
+#adventureDialog .adventure-menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  box-shadow:
+    0 -20px 0 #fff,
+    0 10px 0 #fff;
+  margin-bottom: 16px;
+}
+#adventureTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #27233d;
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+#adventureHome,
+#adventureClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 48px;
+  min-width: 48px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #f3f1f8;
+  color: #50465f;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: none;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+#adventureHome span {
+  font-size: 21px;
+  line-height: 1;
+}
+#adventureClose {
+  font-size: 28px;
+  font-weight: 500;
+}
+#adventureDialog nav {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+#adventureDialog .adventure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+#adventureDialog .adventure-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 118px;
+  padding: 14px 8px;
+  border: 0;
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, #ffffffb3, #ffffff00), var(--adventure-color);
+  color: #383048;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0;
+  font-size: 16px;
+  line-height: 1.2;
+  box-shadow:
+    inset 0 0 0 1px #00000006,
+    0 3px 0 #27233d0c;
+  transition:
+    scale 160ms ease,
+    box-shadow 160ms ease;
+}
+#adventureDialog .adventure-card strong {
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+}
+#adventureDialog .adventure-picture {
+  font-size: 38px;
+  line-height: 1;
+}
+#adventureDialog .adventure-here {
+  display: none;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: #665087;
+  font-size: 14px;
+  font-weight: 800;
+  align-items: center;
+  justify-content: center;
+}
+#adventureDialog [aria-current="page"] .adventure-here {
+  display: flex;
+}
+#adventureDialog .adventure-card[aria-current="page"] {
+  box-shadow:
+    inset 0 0 0 2px #aa91d3,
+    0 3px 0 #aa91d322;
+}
+#adventureDialog .adventure-more {
+  margin-top: 18px;
+  border-top: 1px solid #0000000d;
+  padding-top: 8px;
+}
+#adventureDialog .adventure-more summary {
+  display: list-item;
+  min-height: 48px;
+  padding: 12px 4px;
+  color: #665d75;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#adventureDialog .adventure-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#adventureDialog .adventure-extra a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 48px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #f6f4fa;
+  color: #50465f;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.3;
+  white-space: normal;
+  text-decoration: none;
+}
+#adventureDialog h3 {
+  margin: 16px 0 8px;
+  color: #665d75;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+#adventureDialog .adventure-extra a[aria-current="page"] {
+  background: #ede6ff;
+  box-shadow: inset 0 0 0 2px #aa91d3;
+}
+#adventureDialog a:focus-visible,
+#adventureDialog button:focus-visible,
+#adventureDialog summary:focus-visible {
+  outline: 3px solid #8c6fc0;
+  outline-offset: 2px;
+}
+#adventureDialog a:active,
+#adventureDialog button:active {
+  scale: 0.96;
+}
+.space.ui-hidden .adventure-header {
+  display: flex;
+}
+.space.ui-hidden .adventure-header > :not(.adventure-trigger) {
+  display: none;
+}
+[data-adventure-page="report"] #sheet {
+  inset: 96px 16px 16px;
+}
+@media (hover: hover) {
+  #adventureDialog .adventure-card:hover {
+    box-shadow:
+      inset 0 0 0 2px #a990cd70,
+      0 3px 0 #27233d0c;
+  }
+  #adventureHome:hover,
+  #adventureClose:hover,
+  #adventureDialog .adventure-extra a:hover {
+    background: #ece6f5;
+  }
+}
+@media (max-width: 760px) {
+  .adventure-trigger {
+    min-height: 44px;
+    gap: 8px;
+  }
+  .adventure-trigger-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    font-size: 23px;
+    border-radius: 11px;
+  }
+  .adventure-title {
+    font-size: 16px;
+  }
+  .adventure-caption {
+    margin-top: 2px;
+  }
+  /* The page headers are built for 44 px; the finger gets 48. */
+  .adventure-trigger::after {
+    content: "";
+    position: absolute;
+    inset: -2px 0;
+  }
+  #adventureDialog {
+    padding: 16px;
+    border-radius: 24px;
+  }
+  #adventureDialog .adventure-menu-heading {
+    box-shadow:
+      0 -16px 0 #fff,
+      0 8px 0 #fff;
+    margin-bottom: 12px;
+  }
+  #adventureTitle {
+    font-size: 21px;
+  }
+  #adventureDialog .adventure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #adventureDialog .adventure-card {
+    min-height: 88px;
+    gap: 6px;
+    padding: 10px 6px;
+    border-radius: 16px;
+  }
+  #adventureDialog .adventure-picture {
+    font-size: 32px;
+  }
+  #adventureDialog .adventure-more {
+    margin-top: 14px;
+  }
+  [data-adventure-page="report"] #sheet {
+    inset: 76px 12px 12px;
+  }
+}
+@media (max-width: 360px) {
+  #adventureTitle {
+    font-size: 19px;
+  }
+  /* Nine of them on the smallest phone, without scrolling. */
+  #adventureDialog .adventure-card {
+    min-height: 80px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #adventureDialog .adventure-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #adventureDialog .adventure-card {
+    min-height: 76px;
+    gap: 4px;
+    padding: 10px 6px;
+  }
+  #adventureDialog .adventure-picture {
+    font-size: 28px;
+  }
+  #adventureDialog .adventure-menu-heading {
+    margin-bottom: 8px;
+  }
+  #adventureDialog .adventure-more {
+    margin-top: 10px;
+    padding-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adventure-trigger,
+  #adventureDialog .adventure-card {
+    transition: none;
+  }
+  .adventure-trigger:active,
+  #adventureDialog a:active,
+  #adventureDialog button:active {
+    scale: 1;
+  }
+}
+@media print {
+  .adventure-trigger,
+  #adventureDialog {
+    display: none !important;
+  }
+}

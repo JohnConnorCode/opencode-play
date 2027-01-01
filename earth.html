@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#04040c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>Earth · Space adventures</title>
+    <link rel="stylesheet" href="space.css" />
+    <link rel="stylesheet" href="adventures.css" />
+    <script src="adventures.js" defer></script>
+  <link rel="stylesheet" href="way-home.css">
+</head>
+  <body class="space earth-page" data-adventure-page="earth">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <div id="loader">
+      <div class="bar"><i id="loadfill"></i></div>
+      <p>LOADING EARTH</p>
+      <small id="loadmsg">Preparing the globe…</small>
+    </div>
+    <div id="scene-container"></div>
+    <div id="vignette"></div>
+
+    <header class="adventure-header">
+      <h1 class="adventure-sr-only">Earth explorer</h1>
+      <div id="chips">
+        <div class="chip"><small>FPS</small><span id="fps">—</span></div>
+        <div class="chip"><small>ALT</small><span id="chipAlt">—</span></div>
+        <div class="chip">
+          <small>⭐ STARS</small><span id="chipStars">0</span>
+        </div>
+      </div>
+    </header>
+
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="dialog-head">
+        <h2 id="panelTitle">Globe layers</h2>
+        <button data-close-dialog aria-label="Close settings">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="btns cols3" style="margin-top: 8px">
+          <button id="b-clouds" class="on">☁️ Clouds</button>
+          <button id="b-atmo" class="on">Atmosphere</button>
+          <button id="b-night" class="on">🌃 Night</button>
+        </div>
+        <div class="btns" style="margin-top: 7px">
+          <button id="b-rotate" class="on">↻ Spin</button>
+          <button id="b-moon" class="on">🌙 Moon</button>
+        </div>
+        <div class="btns" style="margin-top: 7px">
+          <button id="b-labels" class="on">Labels</button>
+          <button id="b-voice" class="on">🔊 Voice</button>
+        </div>
+        <div class="btns" style="margin-top: 7px">
+          <button id="b-grid">Latitude lines</button>
+          <button id="b-wonders" class="on">Wonders</button>
+        </div>
+        <div class="btns cols3" style="margin-top: 7px">
+          <button id="b-borders" class="on">Borders</button>
+          <button id="b-cities" class="on">Cities</button>
+          <button id="b-detail" class="on">🛰️ Detail</button>
+        </div>
+        <div class="btns" style="margin-top: 7px">
+          <button id="b-dstyle" style="grid-column: 1/-1">🗺️ Map view</button>
+        </div>
+
+        <div class="sec">
+          <h2>MOTION / LIGHT</h2>
+          <div class="row">
+            <label>Spin <output id="o-spin">0.35×</output></label
+            ><input
+              id="r-spin"
+              type="range"
+              min="0"
+              max="2"
+              step="0.05"
+              value="0.35"
+            />
+          </div>
+          <div class="row">
+            <label>Cloud drift <output id="o-cloud">1.00×</output></label
+            ><input
+              id="r-cloud"
+              type="range"
+              min="0"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </div>
+          <div class="row">
+            <label>Cloud cover <output id="o-cop">0.45</output></label
+            ><input
+              id="r-cop"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.45"
+            />
+          </div>
+          <div class="row">
+            <label>Relief <output id="o-relief">1.60</output></label
+            ><input
+              id="r-relief"
+              type="range"
+              min="0"
+              max="4"
+              step="0.1"
+              value="1.6"
+            />
+          </div>
+          <div class="row">
+            <label>Sun angle <output id="o-sun">35°</output></label
+            ><input
+              id="r-sun"
+              type="range"
+              min="0"
+              max="360"
+              step="1"
+              value="35"
+            />
+          </div>
+          <div class="btns" style="margin-top: 7px">
+            <button id="b-livesun" style="grid-column: 1/-1">
+              ☀️ Sunlight now
+            </button>
+          </div>
+          <div class="row">
+            <label>Exposure <output id="o-exp">1.10</output></label
+            ><input
+              id="r-exp"
+              type="range"
+              min="0.4"
+              max="2"
+              step="0.02"
+              value="1.1"
+            />
+          </div>
+          <div class="row">
+            <label>Glow <output id="o-glow">1.00</output></label
+            ><input
+              id="r-glow"
+              type="range"
+              min="0"
+              max="2"
+              step="0.05"
+              value="1"
+            />
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2>FLY TO</h2>
+          <div id="views"></div>
+        </div>
+
+        <div class="sec">
+          <h2>EXPLORER</h2>
+          <div class="btns" style="margin-top: 8px">
+            <button id="b-kid" class="on">Kid mode</button>
+            <button id="b-tour">🚀 Tour</button>
+          </div>
+          <div
+            style="
+              font-size: 11px;
+              color: var(--dim);
+              line-height: 1.7;
+              margin-top: 8px;
+            "
+          >
+            Visit a new continent to earn a star. Your discoveries stay on this
+            device.
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <nav class="space-dock" aria-label="Exploration controls">
+      <button
+        id="dock-explore"
+        aria-haspopup="dialog"
+        aria-controls="exploreDialog"
+      >
+        <span aria-hidden="true">🧭</span>Places</button
+      ><button id="dock-tour" aria-pressed="false">
+        <span aria-hidden="true">🚀</span>Tour</button
+      ><button id="dock-play">
+        <span aria-hidden="true">◐</span>Day / night</button
+      ><button id="panelToggle" aria-haspopup="dialog" aria-controls="panel">
+        <span aria-hidden="true">☷</span>Layers
+      </button>
+    </nav>
+    <dialog id="exploreDialog" aria-labelledby="exploreTitle">
+      <div class="dialog-head">
+        <h2 id="exploreTitle">Where will you go?</h2>
+        <button data-close-dialog aria-label="Close explorer">×</button>
+      </div>
+      <div class="dialog-body"><div id="exploreContent"></div></div>
+    </dialog>
+    <div class="scene-tools" aria-label="Camera controls">
+      <button id="zoom-in" aria-label="Zoom in">+</button
+      ><button id="zoom-out" aria-label="Zoom out">−</button
+      ><button id="scene-home" aria-label="Show whole Earth">⌂</button
+      ><button id="scene-pause" aria-label="Pause motion" aria-pressed="false">
+        Ⅱ
+      </button>
+    </div>
+    <div id="scene-caption">
+      <strong>7 continents to discover.</strong
+      ><span>Drag to spin · pinch to zoom</span>
+    </div>
+    <div id="activity-status" hidden>
+      <span></span
+      ><button id="activity-pause" aria-label="Pause activity">Ⅱ</button
+      ><button id="activity-stop">Stop</button>
+    </div>
+
+    <section id="infocard" aria-label="Place guide"></section>
+    <div id="readout">
+      <div id="altitude"></div>
+      <div id="latlon"></div>
+    </div>
+    <div id="hint">
+      Surface imagery with illustrated clouds and Moon placement.
+    </div>
+    <div id="tooltip"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="err" role="alert"></div>
+
+    <script src="space-data.js"></script>
+    <script src="space-audio.js"></script>
+    <script src="vendor/three-r128.min.js"></script>
+    <script src="vendor/OrbitControls-r128.js"></script>
+    <script src="hand.js"></script>
+    <script src="learn-path.js"></script>
+    <script src="earth.js"></script>
+    <script src="space-ui.js"></script>
+    <script src="data/sample-pack.js"></script>
+  </body>
+</html>

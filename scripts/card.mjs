@@ -1,0 +1,15 @@
+/* A graphics card that draws nothing and remembers what it was asked for. For counting programs without a browser (tests/next-paints.mjs).
+   canvas.getContext() → the card's context;   card.programs: all that were asked for;   card.used: those a picture has waited for */
+const NAME = { VERSION: 0x1f02, SHADING_LANGUAGE_VERSION: 0x8b8c, MAX_TEXTURE_IMAGE_UNITS: 0x8872, MAX_VERTEX_TEXTURE_IMAGE_UNITS: 0x8b4c, MAX_TEXTURE_SIZE: 0x0d33, MAX_CUBE_MAP_TEXTURE_SIZE: 0x851c, MAX_VERTEX_ATTRIBS: 0x8869, MAX_VERTEX_UNIFORM_VECTORS: 0x8dfb, MAX_VARYING_VECTORS: 0x8dfc, MAX_FRAGMENT_UNIFORM_VECTORS: 0x8dfd, MAX_SAMPLES: 0x8d57, MAX_UNIFORM_BUFFER_BINDINGS: 0x8a2f, SCISSOR_BOX: 0x0c10, VIEWPORT: 0x0ba2, VERTEX_SHADER: 0x8b31, FRAGMENT_SHADER: 0x8b30, ACTIVE_UNIFORMS: 0x8b86, ACTIVE_ATTRIBUTES: 0x8b89, FRAMEBUFFER_COMPLETE: 0x8cd5 };
+const VALUE = { VERSION: "WebGL 2.0", SHADING_LANGUAGE_VERSION: "WebGL GLSL ES 3.00", SCISSOR_BOX: [0, 0, 1, 1], VIEWPORT: [0, 0, 1, 1], MAX_SAMPLES: 4, MAX_TEXTURE_IMAGE_UNITS: 16, MAX_VERTEX_TEXTURE_IMAGE_UNITS: 16, MAX_TEXTURE_SIZE: 8192, MAX_CUBE_MAP_TEXTURE_SIZE: 8192, MAX_VERTEX_ATTRIBS: 16, MAX_VERTEX_UNIFORM_VECTORS: 1024, MAX_VARYING_VECTORS: 30, MAX_FRAGMENT_UNIFORM_VECTORS: 1024, MAX_UNIFORM_BUFFER_BINDINGS: 24 };
+const by = new Map(Object.entries(VALUE).map(([k, v]) => [NAME[k], v])), other = {}, OURS = ["position", "normal", "color", "look", "instanceMatrix", "instanceColor"]; let next = 0x90000;
+export const card = { programs: [], used: new Set() };
+const attributes = (p) => OURS.filter((a) => new RegExp(`^\\s*(attribute|in)\\s+\\w+\\s+${a};`, "m").test(p.shaders[0].text));
+const can = {
+  getContextAttributes: () => ({ alpha: false, antialias: true, depth: true }), getParameter: (k) => by.get(k) ?? 0, getSupportedExtensions: () => [], isContextLost: () => false, getError: () => 0, checkFramebufferStatus: () => NAME.FRAMEBUFFER_COMPLETE,
+  getExtension: (x) => (/parallel|color_buffer|linear/.test(x) ? new Proxy({}, { get: (_, k) => (typeof k === "string" ? 1 : undefined) }) : null), getShaderPrecisionFormat: () => ({ precision: 23, rangeMin: 127, rangeMax: 127 }),
+  createShader: (type) => ({ type }), shaderSource: (s, text) => (s.text = text), getShaderParameter: () => true, getShaderInfoLog: () => "", createProgram: () => ({ shaders: [] }), attachShader: (p, s) => p.shaders.push(s), linkProgram: (p) => card.programs.push(p), getProgramInfoLog: () => "", useProgram: (p) => p && card.used.add(p),
+  getProgramParameter: (p, k) => (k === NAME.ACTIVE_UNIFORMS ? 0 : k === NAME.ACTIVE_ATTRIBUTES ? attributes(p).length : true), getActiveAttrib: (p, i) => ({ name: attributes(p)[i], type: 0x8b51, size: 1 }), getAttribLocation: (p, name) => attributes(p).indexOf(name),
+};
+const context = new Proxy(can, { get: (t, k) => t[k] ?? NAME[k] ?? (typeof k !== "string" ? undefined : /^[A-Z0-9_]+$/.test(k) ? (other[k] ??= next++) : /^create/.test(k) ? () => ({}) : () => null) });
+export const canvas = { style: {}, width: 1, height: 1, addEventListener() {}, getContext: () => context, setPointerCapture() {} };

@@ -1,0 +1,69 @@
+@font-face { font-family: Andika; src: url("fonts/andika-bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+:root { --ink: #33221c; --paper: #fffaf0; --gold: #ffc93c; --blue: #2a6fbd; --red: #d9432f; --teal: #2f7f79; --ease: cubic-bezier(.2, .9, .3, 1.15); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #f6e4c8; color: var(--ink); font: 700 20px/1.2 Andika, sans-serif; user-select: none; -webkit-user-select: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+header { position: fixed; inset: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) auto max(14px, env(safe-area-inset-left)); display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; pointer-events: none; }
+header > * { pointer-events: auto; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.round { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 4px 0 #dcc49c; }
+.round svg { width: 30px; height: 30px; }
+:focus-visible { outline: 5px solid var(--blue); outline-offset: 4px; }
+#paws { display: flex; justify-content: center; gap: min(14px, 1.8vw); pointer-events: none; }
+#paws svg { width: min(38px, 8.6vw); height: auto; stroke: none; fill: #dcc49c; transition: fill .4s; }
+#paws .done { fill: #a8601f; }
+#paws .alone { fill: var(--gold); stroke: #a8601f; stroke-width: 1.2; }
+#paws .new { animation: pop .6s var(--ease); }
+@keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } }
+#cards { position: fixed; inset: auto 0 max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: min(4vw, 28px); padding: 0 16px; }
+.card { position: relative; width: min(28vw, 25vh, 230px); aspect-ratio: 1; padding: 0; border-radius: 26%; overflow: hidden; background: var(--paper); border: 6px solid var(--paper); box-shadow: 0 7px 0 #dcc49c, 0 16px 30px #7a4b1a26; animation: rise .5s var(--ease) backwards; transition: transform .16s, opacity .35s; }
+.card:nth-child(2) { animation-delay: .08s; }
+.card:nth-child(3) { animation-delay: .16s; }
+.card:active { transform: translateY(5px) scale(.97); }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.card img + img { position: absolute; inset: 0; animation: nod 1.2s steps(1) infinite; }
+@keyframes nod { 50% { opacity: 0; } }
+.card.away { opacity: 0; transform: scale(.8); pointer-events: none; }
+.card.only { border-color: var(--gold); }
+@keyframes rise { from { transform: translateY(120%); } }
+.word { min-width: min(19.5vw, 190px); height: min(22vh, 24vw, 124px); padding: 0 min(1.4vw, 14px) 8px; border-radius: 30px; background: var(--paper); box-shadow: 0 7px 0 #dcc49c; font-size: min(9.6vw, 74px); line-height: 1; animation: rise .5s var(--ease) backwards; transition: transform .16s; }
+#cards.many { gap: min(2.4vw, 22px); }
+.many .word { height: min(20vh, 21vw, 124px); min-width: min(16.5vw, 176px); padding: 0 min(.5vw, 14px) 8px; font-size: min(7.8vw, 68px); }
+.word b { color: var(--red); }
+.word b.v { color: var(--blue); }
+.word:active { transform: translateY(5px); }
+.word.on { outline: 6px solid var(--gold); }
+#next { position: fixed; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: var(--paper); box-shadow: 0 8px 0 #1f5b56, 0 20px 36px #1f5b5640; }
+/* Two clear windows over the two on the stage: he touches the one he wants. */
+#who button { position: fixed; padding: 0; border-radius: 40px; background: none; touch-action: manipulation; }
+#next { left: 50%; bottom: max(6vh, 24px); width: 104px; height: 104px; margin-left: -52px; animation: rise .5s var(--ease); }
+#next svg { width: 58px; }
+#next.on { left: auto; right: max(14px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); bottom: auto; width: 84px; height: 84px; margin: 0; }
+#next.on svg { width: 46px; }
+#hand { position: fixed; left: 0; top: 0; width: 60px; opacity: 0; pointer-events: none; transition: opacity .3s; filter: drop-shadow(0 6px 5px #33221c55); }
+#hand svg { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+#sorry { position: fixed; inset: 40% 20px auto; text-align: center; }
+/* Spelling: the letters he can take. */
+#cards.tiles { gap: min(2.4vw, 20px); }
+.tile { min-width: 0; width: min(16.5vw, 118px); height: min(20vw, 17vh, 130px); padding: 0 0 8px; font-size: min(12.5vw, 11.5vh, 84px); border-radius: 26px; transition: opacity .2s, transform .2s; }
+.tile.gone { opacity: 0; transform: translateY(-60px); pointer-events: none; }
+.tile.only { outline: 6px solid var(--gold); }
+.tile.no { animation: no .4s; }
+@keyframes no { 25% { transform: translateX(-9px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-5px); } }
+@media (max-height: 520px) and (orientation: landscape) {
+  #cards { inset: 78px max(18px, env(safe-area-inset-right)) 12px auto; flex-direction: column; gap: 10px; padding: 0; justify-content: center; }
+  .card { width: min(27vh, 20vw); }
+  .word { height: 21vh; min-width: 22vw; font-size: 15vh; border-radius: 20px; }
+  .end .word { height: 13.5vh; font-size: 10.5vh; border-radius: 15px; padding-bottom: 4px; }
+  #cards.end { inset: 108px max(18px, env(safe-area-inset-right)) 8px auto; gap: 8px; }
+  .many .word { height: 12vh; }
+  #cards.many { gap: 6px; }
+  #cards.tiles { flex-flow: row wrap; align-content: center; width: 23vw; gap: 10px; }
+  .tile { min-width: 0; width: 10vw; height: 24vh; font-size: 17vh; }
+  #next:not(.on) { left: auto; right: 5vw; bottom: 32vh; margin: 0; }
+}
+@media (max-width: 400px) { #next.on { width: 66px; height: 66px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; } }

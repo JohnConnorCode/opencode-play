@@ -1,0 +1,27 @@
+/* The start screen around Aury's planet. Same letters and buttons as the learning games. */
+@font-face { font-family: Grandstander; src: url(fonts/grandstander.woff2) format("woff2"); font-weight: 500 900; font-display: swap; }
+.home-intro h1, .today strong, .adventure h2, .sign { font-family: Grandstander, "Arial Rounded MT Bold", sans-serif; }
+#planet { display: none; }
+.has-planet:not(.space-playing) #scene-container { opacity: .35; }
+.has-planet .hero { position: relative; margin-bottom: 26px; }
+.has-planet #planet { display: block; position: relative; left: 50%; width: 100vw; max-width: 1500px; height: clamp(300px, calc(100vh - 290px), 620px); transform: translateX(-50%); -webkit-mask: linear-gradient(#000 82%, #0000); mask: linear-gradient(#000 82%, #0000); }
+.has-planet #planet canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.has-planet #planet canvas:active { cursor: grabbing; }
+.has-planet .home-intro { margin-bottom: -34px; position: relative; z-index: 1; pointer-events: none; }
+.has-planet .home-intro button { pointer-events: auto; }
+.home-intro h1 { font-size: clamp(32px, 5vw, 62px); font-weight: 900; letter-spacing: -.02em; }
+.has-planet .today { position: relative; z-index: 1; margin: -34px 0 0; }
+.has-planet .friends { margin-top: 20px; }
+.today strong { font-size: 27px; font-weight: 900; }
+/* "Playground" has to fit the narrowest card, or its end is cut off. */
+.adventure h2 { font-size: clamp(20px, 3.4vw, 27px); font-weight: 800; }
+.sign { position: absolute; left: 0; top: 0; padding: 9px 22px 7px; border-radius: 99px; background: #ffc93c; color: #17324d; font-size: 29px; font-weight: 900; line-height: 1.1; white-space: nowrap; text-decoration: none; box-shadow: 0 5px 0 #d99a10, 0 14px 24px rgba(0, 0, 0, .35); will-change: transform; }
+.sign::after { content: ""; position: absolute; inset: -8px 0; } /* Small on a phone, still easy to hit. */
+@media (max-width: 720px) {
+  .has-planet .home-intro { margin-bottom: -10px; }
+  .has-planet #planet { height: clamp(280px, 46vh, 420px); }
+  .sign { font-size: 20px; padding: 7px 14px 5px; }
+}
+@media (max-height: 520px) and (min-width: 721px) {
+  .has-planet #planet { height: 270px; }
+}

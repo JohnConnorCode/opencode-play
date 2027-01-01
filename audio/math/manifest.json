@@ -1,0 +1,1094 @@
+{
+  "model": "Kokoro-82M v1.0",
+  "engine": "kokoro-onnx 0.6.1",
+  "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "packs": [
+    {
+      "id": "meadow-warm",
+      "label": "Meadow \u00b7 Warm",
+      "voice": "af_heart"
+    }
+  ],
+  "clips": {
+    "build this number a long block is ten a small block is one": {
+      "meadow-warm": {
+        "text": "Build this number. A long block is ten. A small block is one.",
+        "phonemes": "b\u02c8\u026ald \u00f0\u026as n\u02c8\u028cmb\u025a. \u0250 l\u02c8\u0254\u014b bl\u02c8\u0251\u02d0k \u026az t\u02c8\u025bn. \u0250 sm\u02c8\u0254\u02d0l bl\u02c8\u0251\u02d0k \u026az w\u02cc\u028cn.",
+        "seconds": 4.158,
+        "bytes": 33792,
+        "sha256": "61d8a5362518c15a5995f71c3f432e354f7d8821475632e27cf4d0378850c30e"
+      }
+    },
+    "how many count the tens then the ones": {
+      "meadow-warm": {
+        "text": "How many? Count the tens, then the ones.",
+        "phonemes": "h\u02cca\u028a m\u02c8\u025bni? k\u02c8a\u028ant \u00f0\u0259 t\u02c8\u025bnz, \u00f0\u02c8\u025bn \u00f0\u0259 w\u02cc\u028cnz.",
+        "seconds": 2.411,
+        "bytes": 19776,
+        "sha256": "65fb4c9077ac92e7634f4247ca55a39b8722cee3aae73890552512513ecefad8"
+      }
+    },
+    "touch each apple once to count": {
+      "meadow-warm": {
+        "text": "Touch each apple once to count.",
+        "phonemes": "t\u02c8\u028ct\u0283 \u02c8i\u02d0t\u0283 \u02c8\u00e6p\u0259l w\u02c8\u028cns t\u0259 k\u02c8a\u028ant.",
+        "seconds": 1.976,
+        "bytes": 16320,
+        "sha256": "fc00be7eb9832e0ef20eed357a575ad0487c9643d2e64a91f48ffa177224fadf"
+      }
+    },
+    "which group has more": {
+      "meadow-warm": {
+        "text": "Which group has more?",
+        "phonemes": "w\u02cc\u026at\u0283 \u0261\u0279\u02c8u\u02d0p h\u0250z m\u02c8\u0254\u02d0\u0279?",
+        "seconds": 1.538,
+        "bytes": 12864,
+        "sha256": "3b03077dd51c308d6b15deb7dac89fba2e065e36e136810670d697c92e0b1f48"
+      }
+    },
+    "find this number": {
+      "meadow-warm": {
+        "text": "Find this number.",
+        "phonemes": "f\u02c8a\u026and \u00f0\u026as n\u02c8\u028cmb\u025a.",
+        "seconds": 1.349,
+        "bytes": 11328,
+        "sha256": "610aafd3d9bec3938ae215ca36ad78e3f5608addf8778bcf606cfb2e4c7a8dae"
+      }
+    },
+    "put the two groups together how many altogether": {
+      "meadow-warm": {
+        "text": "Put the two groups together. How many altogether?",
+        "phonemes": "p\u02cc\u028at \u00f0\u0259 t\u02c8u\u02d0 \u0261\u0279\u02c8u\u02d0ps t\u0259\u0261\u02c8\u025b\u00f0\u025a. h\u02cca\u028a m\u02c8\u025bni \u02cc\u0254\u02d0lt\u0259\u0261\u02c8\u025b\u00f0\u025a?",
+        "seconds": 2.925,
+        "bytes": 23808,
+        "sha256": "90765275151492760c8c950587d6a9137bb4d4337b6fd2da2eeb812506f00dc5"
+      }
+    },
+    "how many are left": {
+      "meadow-warm": {
+        "text": "How many are left?",
+        "phonemes": "h\u02cca\u028a m\u02c8\u025bni \u0251\u02d0\u0279 l\u02c8\u025bft?",
+        "seconds": 1.39,
+        "bytes": 11520,
+        "sha256": "7ca2e9cc949bd17e8efa2098827b9fcef71e8b7292407db1302092286c336a7e"
+      }
+    },
+    "which number is missing": {
+      "meadow-warm": {
+        "text": "Which number is missing?",
+        "phonemes": "w\u02cc\u026at\u0283 n\u02c8\u028cmb\u025a\u0279 \u026az m\u02c8\u026as\u026a\u014b?",
+        "seconds": 1.613,
+        "bytes": 13440,
+        "sha256": "fa2d044983a7687fdad184bcf1f1976677e453b39f73ae74540b6873756bd8ec"
+      }
+    },
+    "jump by": {
+      "meadow-warm": {
+        "text": "Jump by",
+        "phonemes": "d\u0292\u02c8\u028cmp b\u02c8a\u026a",
+        "seconds": 1.221,
+        "bytes": 10176,
+        "sha256": "60e27d93139769969f2e45a098a392578b301d217941400686831661f055af06"
+      }
+    },
+    "start with": {
+      "meadow-warm": {
+        "text": "Start with",
+        "phonemes": "st\u02c8\u0251\u02d0\u0279t w\u026a\u00f0",
+        "seconds": 1.135,
+        "bytes": 9600,
+        "sha256": "3275b17a2869dcaf52aeeada1f6340dfb4201b3763fd4e5213ab84325c12125d"
+      }
+    },
+    "take away": {
+      "meadow-warm": {
+        "text": "Take away",
+        "phonemes": "t\u02c8e\u026ak \u0250w\u02c8e\u026a",
+        "seconds": 1.093,
+        "bytes": 9216,
+        "sha256": "cb34a27ecc1ec7ab3c2e9bd025588dac60fd9dd938962732c7bc062d6cc943f7"
+      }
+    },
+    "plus": {
+      "meadow-warm": {
+        "text": "plus",
+        "phonemes": "pl\u02c8\u028cs",
+        "seconds": 0.965,
+        "bytes": 8256,
+        "sha256": "7ed891f049b612acbbb24064ddebf3b9b564153ce5b068768638d72700ea1b76"
+      }
+    },
+    "equals": {
+      "meadow-warm": {
+        "text": "equals",
+        "phonemes": "\u02c8i\u02d0kw\u0259lz",
+        "seconds": 1.093,
+        "bytes": 9216,
+        "sha256": "ddeacf56f831b71f5720ad4d8bf90a4db63bb2fbe275e72bd931ecf2bb74168f"
+      }
+    },
+    "you did it": {
+      "meadow-warm": {
+        "text": "You did it!",
+        "phonemes": "ju\u02d0 d\u02c8\u026ad \u026at!",
+        "seconds": 1.135,
+        "bytes": 9600,
+        "sha256": "d1c740f9bc2848bdcb35dec4c77479feee683265ccf95124535ecfe7439a2174"
+      }
+    },
+    "try again you can change your blocks": {
+      "meadow-warm": {
+        "text": "Try again. You can change your blocks.",
+        "phonemes": "t\u0279\u02c8a\u026a \u0250\u0261\u02c8\u025bn. ju\u02d0 k\u00e6n t\u0283\u02c8e\u026and\u0292 j\u028a\u0279 bl\u02c8\u0251\u02d0ks.",
+        "seconds": 2.463,
+        "bytes": 20160,
+        "sha256": "427bc5d3731eceab46842f427def722d758c12164899556cb6bd2030e157249b"
+      }
+    },
+    "ten ones make one ten": {
+      "meadow-warm": {
+        "text": "Ten ones make one ten.",
+        "phonemes": "t\u02c8\u025bn w\u02c8\u028cnz m\u02cce\u026ak w\u02c8\u028cn t\u02c8\u025bn.",
+        "seconds": 1.763,
+        "bytes": 14592,
+        "sha256": "a03291c758941c9c22a5ef85c32cb4f23447fff2a24856320068b6cb3c1ccb1c"
+      }
+    },
+    "one ten makes ten ones": {
+      "meadow-warm": {
+        "text": "One ten makes ten ones.",
+        "phonemes": "w\u02c8\u028cn t\u02c8\u025bn m\u02cce\u026aks t\u02c8\u025bn w\u02cc\u028cnz.",
+        "seconds": 1.825,
+        "bytes": 15168,
+        "sha256": "63fd1524582b99f856b1d6c4839b1f2c5627ad5d8d0a7c020b348b16a96dce97"
+      }
+    },
+    "you built": {
+      "meadow-warm": {
+        "text": "You built",
+        "phonemes": "ju\u02d0 b\u02c8\u026alt",
+        "seconds": 1.114,
+        "bytes": 9408,
+        "sha256": "04980a963d570fa1eb53201c1be5ea9cfa97e9971c943e366d5902d47f1e4027"
+      }
+    },
+    "make": {
+      "meadow-warm": {
+        "text": "Make",
+        "phonemes": "m\u02c8e\u026ak",
+        "seconds": 0.922,
+        "bytes": 7872,
+        "sha256": "bb716b033be1dc005f315fed7e5849fc3a3049a9f1c4e1115aeb87d4fd5aa770"
+      }
+    },
+    "0": {
+      "meadow-warm": {
+        "text": "0.",
+        "phonemes": "z\u02c8i\u0259\u0279o\u028a.",
+        "seconds": 0.843,
+        "bytes": 7296,
+        "sha256": "7ad97e5df9ac9b5dc6272fc1b92ac5ef5336d609ed024fcfd52f9e60b503a174"
+      }
+    },
+    "1": {
+      "meadow-warm": {
+        "text": "1.",
+        "phonemes": "w\u02c8\u028cn.",
+        "seconds": 0.724,
+        "bytes": 6336,
+        "sha256": "440de6b08c76c09e5c5308842498d6189e57a743383daa0cdeb69e751a97d3b1"
+      }
+    },
+    "2": {
+      "meadow-warm": {
+        "text": "2.",
+        "phonemes": "t\u02c8u\u02d0.",
+        "seconds": 0.785,
+        "bytes": 6720,
+        "sha256": "0d2c3ef360e447877ba70fc96866a037c9a4b3006929212f82ab9153abbefa14"
+      }
+    },
+    "3": {
+      "meadow-warm": {
+        "text": "3.",
+        "phonemes": "\u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 0.802,
+        "bytes": 6912,
+        "sha256": "4db002bdb8b87174d206850ec76e4544b44e93352f39ac8c8e9c8375d8d62beb"
+      }
+    },
+    "4": {
+      "meadow-warm": {
+        "text": "4.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 0.777,
+        "bytes": 6720,
+        "sha256": "c1815d0059ae0230fe9ef79dc340d7e4537c949edb5097527bd086d007d42a53"
+      }
+    },
+    "5": {
+      "meadow-warm": {
+        "text": "5.",
+        "phonemes": "f\u02c8a\u026av.",
+        "seconds": 0.817,
+        "bytes": 7104,
+        "sha256": "fe284c547c38d8246a533d8ce84c54a425d5c4da986cdf718bb06eda32a5053d"
+      }
+    },
+    "6": {
+      "meadow-warm": {
+        "text": "6.",
+        "phonemes": "s\u02c8\u026aks.",
+        "seconds": 0.777,
+        "bytes": 6720,
+        "sha256": "748375d31f5a94178a34eed7d94dbe1eb2f0fe906cbc2b35756c8552a4cc7d8c"
+      }
+    },
+    "7": {
+      "meadow-warm": {
+        "text": "7.",
+        "phonemes": "s\u02c8\u025bv\u0259n.",
+        "seconds": 0.766,
+        "bytes": 6528,
+        "sha256": "e64d07f7abb5f21fd88ad58539a798423c113c6f549e5d0b668f3e488295a3c0"
+      }
+    },
+    "8": {
+      "meadow-warm": {
+        "text": "8.",
+        "phonemes": "\u02c8e\u026at.",
+        "seconds": 0.769,
+        "bytes": 6720,
+        "sha256": "01719bc3fce0a9e9953c787b0181c3914f2d5ff82f1707be7e73556aad0c1156"
+      }
+    },
+    "9": {
+      "meadow-warm": {
+        "text": "9.",
+        "phonemes": "n\u02c8a\u026an.",
+        "seconds": 0.796,
+        "bytes": 6912,
+        "sha256": "4acd9e6b94773cb8a15e8dfc70524b70a4946655e18f3da7cf43bb6325195289"
+      }
+    },
+    "10": {
+      "meadow-warm": {
+        "text": "10.",
+        "phonemes": "t\u02c8\u025bn.",
+        "seconds": 0.77,
+        "bytes": 6720,
+        "sha256": "28e00631b4f9882fd2fb784bc48bdb0d655649517e3986f1c404699d2001e1b6"
+      }
+    },
+    "11": {
+      "meadow-warm": {
+        "text": "11.",
+        "phonemes": "\u026al\u02c8\u025bv\u0259n.",
+        "seconds": 0.877,
+        "bytes": 7488,
+        "sha256": "c40e1e133fa51044a984d0454ad915ef2c88d17371f79679dd6d796779a432ae"
+      }
+    },
+    "12": {
+      "meadow-warm": {
+        "text": "12.",
+        "phonemes": "tw\u02c8\u025blv.",
+        "seconds": 0.868,
+        "bytes": 7488,
+        "sha256": "f4c31545df22400e8d6879a865209589db362e5bb046a36bf9c536f2ec98fda5"
+      }
+    },
+    "13": {
+      "meadow-warm": {
+        "text": "13.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0ti\u02d0n.",
+        "seconds": 0.947,
+        "bytes": 8064,
+        "sha256": "09847f2625063bb0d86743028d17e7d11d1458998eece47fe7c32c280201194c"
+      }
+    },
+    "14": {
+      "meadow-warm": {
+        "text": "14.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279ti\u02d0n.",
+        "seconds": 0.994,
+        "bytes": 8448,
+        "sha256": "392f5c3cc751ffd2df00a5738f13b2471c13c179517ab33eb375defb5cc0ae70"
+      }
+    },
+    "15": {
+      "meadow-warm": {
+        "text": "15.",
+        "phonemes": "f\u02c8\u026afti\u02d0n.",
+        "seconds": 0.955,
+        "bytes": 8064,
+        "sha256": "ea7a082c5d4d98d191218d420f40395c0ce17cc5e0a8e01393222aada2f1be6e"
+      }
+    },
+    "16": {
+      "meadow-warm": {
+        "text": "16.",
+        "phonemes": "s\u02c8\u026aksti\u02d0n.",
+        "seconds": 0.987,
+        "bytes": 8448,
+        "sha256": "52ae2205bbfdd6dc593a3c741e17f4822059ce5f9d6e05a713d4944f355205fa"
+      }
+    },
+    "17": {
+      "meadow-warm": {
+        "text": "17.",
+        "phonemes": "s\u02c8\u025bv\u0259nt\u02cci\u02d0n.",
+        "seconds": 1.029,
+        "bytes": 8640,
+        "sha256": "425b3bbd82a61b0a472e85c0f0e8eee652a0dfd0550e2a92c6918f8f7e42f32c"
+      }
+    },
+    "18": {
+      "meadow-warm": {
+        "text": "18.",
+        "phonemes": "\u02c8e\u026ati\u02d0n.",
+        "seconds": 0.937,
+        "bytes": 8064,
+        "sha256": "bca987a87c1cf41ca2e9c54a9a4dad9db6d4eead5bad14a16163dd5df8367473"
+      }
+    },
+    "19": {
+      "meadow-warm": {
+        "text": "19.",
+        "phonemes": "n\u02c8a\u026anti\u02d0n.",
+        "seconds": 1.004,
+        "bytes": 8448,
+        "sha256": "e7ca8609ff0fd44c36096b88c09e575989b498d4b00b62f22e98abc676a5b08d"
+      }
+    },
+    "20": {
+      "meadow-warm": {
+        "text": "20.",
+        "phonemes": "tw\u02c8\u025bnti.",
+        "seconds": 0.85,
+        "bytes": 7296,
+        "sha256": "3979a243c520776e5ae7ba3283612dc977ebd59208e66ce1050880b5b5ee0fc6"
+      }
+    },
+    "21": {
+      "meadow-warm": {
+        "text": "21.",
+        "phonemes": "tw\u02c8\u025bnti w\u02c8\u028cn.",
+        "seconds": 1.016,
+        "bytes": 8640,
+        "sha256": "d06d9d3372718a03df68b288d3c8ca16491c8d466dd397addb1f736442debc87"
+      }
+    },
+    "22": {
+      "meadow-warm": {
+        "text": "22.",
+        "phonemes": "tw\u02c8\u025bnti t\u02c8u\u02d0.",
+        "seconds": 1.019,
+        "bytes": 8640,
+        "sha256": "910081998152c78182d7167cd3b9fa8bc3a28be82c985fbb0b8ea6c7786fffaa"
+      }
+    },
+    "23": {
+      "meadow-warm": {
+        "text": "23.",
+        "phonemes": "tw\u02c8\u025bnti \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.079,
+        "bytes": 9024,
+        "sha256": "1941ea702b20bb6db18ca58fc5b83e853da92f47d27603d8927f72efb4ca16cd"
+      }
+    },
+    "24": {
+      "meadow-warm": {
+        "text": "24.",
+        "phonemes": "tw\u02c8\u025bnti f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 1.093,
+        "bytes": 9216,
+        "sha256": "b5edbdc9e6a8bfe5f06184f969f6cf383d87b24ef74df8454c969208fcd5bf7d"
+      }
+    },
+    "25": {
+      "meadow-warm": {
+        "text": "25.",
+        "phonemes": "tw\u02c8\u025bnti f\u02c8a\u026av.",
+        "seconds": 1.092,
+        "bytes": 9216,
+        "sha256": "77e5fb9057ff857c1bbf78105a392efdb5205fe4ee9c0ebeba85db92b0e59032"
+      }
+    },
+    "26": {
+      "meadow-warm": {
+        "text": "26.",
+        "phonemes": "tw\u02c8\u025bnti s\u02c8\u026aks.",
+        "seconds": 1.043,
+        "bytes": 8832,
+        "sha256": "5ed2b1b7688bdb183110fdb990ec0bcf57ddc71dbc8c13c55a9543b4f210933b"
+      }
+    },
+    "27": {
+      "meadow-warm": {
+        "text": "27.",
+        "phonemes": "tw\u02c8\u025bnti s\u02c8\u025bv\u0259n.",
+        "seconds": 1.069,
+        "bytes": 9024,
+        "sha256": "730318d0788a099d0adca2a149d778f23ef364bb0772b1fa60fc5feb89686faf"
+      }
+    },
+    "28": {
+      "meadow-warm": {
+        "text": "28.",
+        "phonemes": "tw\u02c8\u025bnti \u02c8e\u026at.",
+        "seconds": 1.005,
+        "bytes": 8448,
+        "sha256": "7b77b2df9040ccc721b3c0d9cf156952955e84bed79f618f5b49608ea2373a7d"
+      }
+    },
+    "29": {
+      "meadow-warm": {
+        "text": "29.",
+        "phonemes": "tw\u02c8\u025bnti n\u02c8a\u026an.",
+        "seconds": 1.051,
+        "bytes": 8832,
+        "sha256": "c92708c8948365fa8c3d2268b1a8660614768f5eb52409fb062fe97deb9d6ab8"
+      }
+    },
+    "30": {
+      "meadow-warm": {
+        "text": "30.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei.",
+        "seconds": 0.829,
+        "bytes": 7104,
+        "sha256": "1157787687c5a2257741e1d7c969fdf0a402b107f3bfe5e7e957b9745b2c6fc6"
+      }
+    },
+    "31": {
+      "meadow-warm": {
+        "text": "31.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei w\u02c8\u028cn.",
+        "seconds": 0.98,
+        "bytes": 8256,
+        "sha256": "e0541ae7ef512e0d56fdd18b1cc23b8ca71919b4dc8230acc01d0a1941af9877"
+      }
+    },
+    "32": {
+      "meadow-warm": {
+        "text": "32.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei t\u02c8u\u02d0.",
+        "seconds": 0.977,
+        "bytes": 8256,
+        "sha256": "6e34000b9db2ae72bc6908f4abf1bfce9816e0334294ca25af3be2e942c5a788"
+      }
+    },
+    "33": {
+      "meadow-warm": {
+        "text": "33.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.022,
+        "bytes": 8640,
+        "sha256": "c7385ba5b4df2b027f6f5d1c035a42932131e127427e63fae991b1878d169ddc"
+      }
+    },
+    "34": {
+      "meadow-warm": {
+        "text": "34.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 1.04,
+        "bytes": 8832,
+        "sha256": "219452e7bf0d079950c98a30bca40638c2d2e31311a3b6cd0f803f74f7a161e0"
+      }
+    },
+    "35": {
+      "meadow-warm": {
+        "text": "35.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei f\u02c8a\u026av.",
+        "seconds": 1.033,
+        "bytes": 8832,
+        "sha256": "4e67262f3d6e47c641af13fad9b68acdd4d8600b678e085ca5e31058f9d950b7"
+      }
+    },
+    "36": {
+      "meadow-warm": {
+        "text": "36.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei s\u02c8\u026aks.",
+        "seconds": 1.001,
+        "bytes": 8448,
+        "sha256": "4500fa447028f448805000e13948c05338353d81bbe3d48b8f23b9f8209ee3d8"
+      }
+    },
+    "37": {
+      "meadow-warm": {
+        "text": "37.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei s\u02c8\u025bv\u0259n.",
+        "seconds": 1.026,
+        "bytes": 8640,
+        "sha256": "38721c8c1e54caf4c8b447a0364be48e94953b3aa72113c5e2daaaa7c071368f"
+      }
+    },
+    "38": {
+      "meadow-warm": {
+        "text": "38.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei \u02c8e\u026at.",
+        "seconds": 0.963,
+        "bytes": 8256,
+        "sha256": "69a0ae1b3cf47dbebbad93cdf4fa5e6c9e66c2301d007e584ede3bcbe26c248e"
+      }
+    },
+    "39": {
+      "meadow-warm": {
+        "text": "39.",
+        "phonemes": "\u03b8\u02c8\u025c\u02d0\u027ei n\u02c8a\u026an.",
+        "seconds": 1.011,
+        "bytes": 8640,
+        "sha256": "f6f21ed291566571e2810d21e527be18d8ddfa9650f9581955b0d13d0e03a343"
+      }
+    },
+    "40": {
+      "meadow-warm": {
+        "text": "40.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei.",
+        "seconds": 0.868,
+        "bytes": 7488,
+        "sha256": "a81de34a64c598d681dd5bb4390e610d57ea9e1d99794f1ef1698332f47bee5b"
+      }
+    },
+    "41": {
+      "meadow-warm": {
+        "text": "41.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei w\u02c8\u028cn.",
+        "seconds": 0.975,
+        "bytes": 8256,
+        "sha256": "6553e578ed2569a07741c601ec0c410067e85a397d4874b9cb7ddb37b7fad031"
+      }
+    },
+    "42": {
+      "meadow-warm": {
+        "text": "42.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei t\u02c8u\u02d0.",
+        "seconds": 0.991,
+        "bytes": 8448,
+        "sha256": "b618e87ccf414145cd122aa7941a34b55aedc4aaf349c08e2c5839a1b0423537"
+      }
+    },
+    "43": {
+      "meadow-warm": {
+        "text": "43.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.058,
+        "bytes": 9024,
+        "sha256": "bc556237f4ec37882eef73c833f85e3e149765a480367870702567a6bf3c5792"
+      }
+    },
+    "44": {
+      "meadow-warm": {
+        "text": "44.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 1.054,
+        "bytes": 8832,
+        "sha256": "04ed4ea73fb552d6972ab891909e281078cd68b1a2eef723c75d9c048a1301a7"
+      }
+    },
+    "45": {
+      "meadow-warm": {
+        "text": "45.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei f\u02c8a\u026av.",
+        "seconds": 1.064,
+        "bytes": 9024,
+        "sha256": "ca6bc6d7ab586da0d228d20bb7a1a6b952917f1517e1a95743d5dbbb9149435e"
+      }
+    },
+    "46": {
+      "meadow-warm": {
+        "text": "46.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei s\u02c8\u026aks.",
+        "seconds": 1.04,
+        "bytes": 8832,
+        "sha256": "77c3e85cfa4d0b210530a191016f20e8c93ed3304a3f608f2c6425c604af8c3b"
+      }
+    },
+    "47": {
+      "meadow-warm": {
+        "text": "47.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei s\u02c8\u025bv\u0259n.",
+        "seconds": 1.047,
+        "bytes": 8832,
+        "sha256": "28e5dc6ec87d3af4d181a76401a75319c54811fc92f72eac818eaf5f78068aed"
+      }
+    },
+    "48": {
+      "meadow-warm": {
+        "text": "48.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei \u02c8e\u026at.",
+        "seconds": 0.948,
+        "bytes": 8064,
+        "sha256": "f6ac50c01c00d76545171a9d093ca6a1bb68b8b508e65613a481ffea10c08441"
+      }
+    },
+    "49": {
+      "meadow-warm": {
+        "text": "49.",
+        "phonemes": "f\u02c8\u0254\u02d0\u0279\u027ei n\u02c8a\u026an.",
+        "seconds": 1.044,
+        "bytes": 8832,
+        "sha256": "b352672bfc30887868acdbcc7ea775ef4840bf3d4bb9f54b3b0369193799a7e9"
+      }
+    },
+    "50": {
+      "meadow-warm": {
+        "text": "50.",
+        "phonemes": "f\u02c8\u026afti.",
+        "seconds": 0.857,
+        "bytes": 7296,
+        "sha256": "c86b72a3416772db667b1e0cd4e856c37821b75777986bf2b51a6f9c9750cb6a"
+      }
+    },
+    "51": {
+      "meadow-warm": {
+        "text": "51.",
+        "phonemes": "f\u02c8\u026afti w\u02c8\u028cn.",
+        "seconds": 1.023,
+        "bytes": 8640,
+        "sha256": "b5d24f6b2dd15f61fcbf5408022eb107906af27853e14eb96a8238d53d1350ea"
+      }
+    },
+    "52": {
+      "meadow-warm": {
+        "text": "52.",
+        "phonemes": "f\u02c8\u026afti t\u02c8u\u02d0.",
+        "seconds": 1.065,
+        "bytes": 9024,
+        "sha256": "844caceabfab073dde17d72e6413968dea7cfac17c32661b1c347349da77baa2"
+      }
+    },
+    "53": {
+      "meadow-warm": {
+        "text": "53.",
+        "phonemes": "f\u02c8\u026afti \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.043,
+        "bytes": 8832,
+        "sha256": "0c27826e2ba12ae927929d6e9c1ebeb3ff41e5dae6f2c76ac0ef8e2e3570051a"
+      }
+    },
+    "54": {
+      "meadow-warm": {
+        "text": "54.",
+        "phonemes": "f\u02c8\u026afti f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 1.076,
+        "bytes": 9024,
+        "sha256": "4528fd9a5c548666c8a9594406860ee3080d6fc0e94818aa52176bbc30f47ed2"
+      }
+    },
+    "55": {
+      "meadow-warm": {
+        "text": "55.",
+        "phonemes": "f\u02c8\u026afti f\u02c8a\u026av.",
+        "seconds": 1.092,
+        "bytes": 9216,
+        "sha256": "faf086001c8d7df2f02d051f85c343e6a87a039f84b1f04e14a4634c1b741593"
+      }
+    },
+    "56": {
+      "meadow-warm": {
+        "text": "56.",
+        "phonemes": "f\u02c8\u026afti s\u02c8\u026aks.",
+        "seconds": 1.058,
+        "bytes": 9024,
+        "sha256": "64c719a4de4225aa466221f3af85cdd047321fc92d60a06a3679414dc1ae6413"
+      }
+    },
+    "57": {
+      "meadow-warm": {
+        "text": "57.",
+        "phonemes": "f\u02c8\u026afti s\u02c8\u025bv\u0259n.",
+        "seconds": 1.081,
+        "bytes": 9216,
+        "sha256": "ece6263eee53e608e2d40d67d29e74ee56e16f37fe2b7f4383b98f99629fac5e"
+      }
+    },
+    "58": {
+      "meadow-warm": {
+        "text": "58.",
+        "phonemes": "f\u02c8\u026afti \u02c8e\u026at.",
+        "seconds": 0.983,
+        "bytes": 8256,
+        "sha256": "cad80e49e66136f9fd4ace55abf673e705a086d3a3cf4971083774ce172d7daa"
+      }
+    },
+    "59": {
+      "meadow-warm": {
+        "text": "59.",
+        "phonemes": "f\u02c8\u026afti n\u02c8a\u026an.",
+        "seconds": 1.047,
+        "bytes": 8832,
+        "sha256": "6d0ee748dbde7a245a92fa3278a1f29f3c9a3c708da0eba72f5901f3cc27b4f8"
+      }
+    },
+    "60": {
+      "meadow-warm": {
+        "text": "60.",
+        "phonemes": "s\u02c8\u026aksti.",
+        "seconds": 0.913,
+        "bytes": 7872,
+        "sha256": "1d423d293c8eb10a3cbdbf0532e15de4cd3c6919a5e31fa5300ecd7a6e85131c"
+      }
+    },
+    "61": {
+      "meadow-warm": {
+        "text": "61.",
+        "phonemes": "s\u02c8\u026aksti w\u02c8\u028cn.",
+        "seconds": 1.072,
+        "bytes": 9024,
+        "sha256": "5f602349b5c177a24be48820a061eb11247131276454a33e3d4710aa23d51ab4"
+      }
+    },
+    "62": {
+      "meadow-warm": {
+        "text": "62.",
+        "phonemes": "s\u02c8\u026aksti t\u02c8u\u02d0.",
+        "seconds": 1.135,
+        "bytes": 9600,
+        "sha256": "ec80317187f7573bbe166f740b62bbfcf2299cf4aeeae15aa9d48b80e3f561d0"
+      }
+    },
+    "63": {
+      "meadow-warm": {
+        "text": "63.",
+        "phonemes": "s\u02c8\u026aksti \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.092,
+        "bytes": 9216,
+        "sha256": "765754e4a0fe2b4c800334ff8f91ff8793d8faf138129acd901e7a44edf6ed3b"
+      }
+    },
+    "64": {
+      "meadow-warm": {
+        "text": "64.",
+        "phonemes": "s\u02c8\u026aksti f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 1.134,
+        "bytes": 9600,
+        "sha256": "3fe3ca0c63f8c96aff221f618bb318fb74c3af3b44aa01e02cbbe0a9d3a36949"
+      }
+    },
+    "65": {
+      "meadow-warm": {
+        "text": "65.",
+        "phonemes": "s\u02c8\u026aksti f\u02c8a\u026av.",
+        "seconds": 1.162,
+        "bytes": 9792,
+        "sha256": "8149d59028466d19dd00b0e36991bd561ccd787e196eb7efaed6573bccc2350d"
+      }
+    },
+    "66": {
+      "meadow-warm": {
+        "text": "66.",
+        "phonemes": "s\u02c8\u026aksti s\u02c8\u026aks.",
+        "seconds": 1.099,
+        "bytes": 9216,
+        "sha256": "76c837d1b36c2bc4e1d5a524b5487d0bfc82a4d4d298854181071ff2948ee160"
+      }
+    },
+    "67": {
+      "meadow-warm": {
+        "text": "67.",
+        "phonemes": "s\u02c8\u026aksti s\u02c8\u025bv\u0259n.",
+        "seconds": 1.152,
+        "bytes": 9600,
+        "sha256": "aa044f5194c6154b49786fe8144aa16385d80bf7343791cd0d88d562eaaa1078"
+      }
+    },
+    "68": {
+      "meadow-warm": {
+        "text": "68.",
+        "phonemes": "s\u02c8\u026aksti \u02c8e\u026at.",
+        "seconds": 1.061,
+        "bytes": 9024,
+        "sha256": "6baf5438b54f1b0271981378912de2dc297b10b39f37a1861fa93ce31d0bb5ba"
+      }
+    },
+    "69": {
+      "meadow-warm": {
+        "text": "69.",
+        "phonemes": "s\u02c8\u026aksti n\u02c8a\u026an.",
+        "seconds": 1.099,
+        "bytes": 9216,
+        "sha256": "bd26458a80b21ff62b0490b5e881762447a7ef33cf5b15ac277ef29de23624dd"
+      }
+    },
+    "70": {
+      "meadow-warm": {
+        "text": "70.",
+        "phonemes": "s\u02c8\u025bv\u0259nti.",
+        "seconds": 0.927,
+        "bytes": 7872,
+        "sha256": "f8ed209c0ac461fddc29a3ccc72a6ff06160ea0e75ad560aee5c14dff78a0be5"
+      }
+    },
+    "71": {
+      "meadow-warm": {
+        "text": "71.",
+        "phonemes": "s\u02c8\u025bv\u0259nti w\u02c8\u028cn.",
+        "seconds": 1.121,
+        "bytes": 9408,
+        "sha256": "303e4fd37a4a2e82fae57f4a9df9da36d0f9350dc04a0c61d324a71ec65e6215"
+      }
+    },
+    "72": {
+      "meadow-warm": {
+        "text": "72.",
+        "phonemes": "s\u02c8\u025bv\u0259nti t\u02c8u\u02d0.",
+        "seconds": 1.078,
+        "bytes": 9024,
+        "sha256": "c9d968bf75609d24a7f97e27516a87accd9eaf38bb4000509fbec492a046e5b4"
+      }
+    },
+    "73": {
+      "meadow-warm": {
+        "text": "73.",
+        "phonemes": "s\u02c8\u025bv\u0259nti \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.117,
+        "bytes": 9408,
+        "sha256": "79ce011bad61450639806f02c63c1917e71ce02c5baf5a6430285d7563c5c784"
+      }
+    },
+    "74": {
+      "meadow-warm": {
+        "text": "74.",
+        "phonemes": "s\u02c8\u025bv\u0259nti f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 1.118,
+        "bytes": 9408,
+        "sha256": "53717f25cd00e8829287791fa8fdc75ecb7e5e80973c2bb627169d68d1400bb4"
+      }
+    },
+    "75": {
+      "meadow-warm": {
+        "text": "75.",
+        "phonemes": "s\u02c8\u025bv\u0259nti f\u02c8a\u026av.",
+        "seconds": 1.17,
+        "bytes": 9792,
+        "sha256": "fef29cb0be7972d2d5abbfae36f267cf19bdc93d88dc99a6685888e4a5689a94"
+      }
+    },
+    "76": {
+      "meadow-warm": {
+        "text": "76.",
+        "phonemes": "s\u02c8\u025bv\u0259nti s\u02c8\u026aks.",
+        "seconds": 1.113,
+        "bytes": 9408,
+        "sha256": "430f8cd56d571547aeeb760fa67185ac9c8aaa90f5ac4ab6ce19df2ef78f37d7"
+      }
+    },
+    "77": {
+      "meadow-warm": {
+        "text": "77.",
+        "phonemes": "s\u02c8\u025bv\u0259nti s\u02c8\u025bv\u0259n.",
+        "seconds": 1.139,
+        "bytes": 9600,
+        "sha256": "eb1bb4a0aa2e6d33ce000ec2b3f6bd19e9cec0cef972c02ddae1d5b815983f8b"
+      }
+    },
+    "78": {
+      "meadow-warm": {
+        "text": "78.",
+        "phonemes": "s\u02c8\u025bv\u0259nti \u02c8e\u026at.",
+        "seconds": 1.075,
+        "bytes": 9024,
+        "sha256": "7d1e4e460444a569b370c8f11da83e3906fe86cf29b44042c734c5558fd48e8b"
+      }
+    },
+    "79": {
+      "meadow-warm": {
+        "text": "79.",
+        "phonemes": "s\u02c8\u025bv\u0259nti n\u02c8a\u026an.",
+        "seconds": 1.117,
+        "bytes": 9408,
+        "sha256": "18da5a80f1197774d8536f31da97fd14effb87cf27e77ccbb0da1a115e314820"
+      }
+    },
+    "80": {
+      "meadow-warm": {
+        "text": "80.",
+        "phonemes": "\u02c8e\u026a\u027ei.",
+        "seconds": 0.853,
+        "bytes": 7296,
+        "sha256": "2cf73e848d26d1dfc7bf1e5f01bf478de50e0fc4fc2b4dd6e0be34d2eaa3a703"
+      }
+    },
+    "81": {
+      "meadow-warm": {
+        "text": "81.",
+        "phonemes": "\u02c8e\u026a\u027ei w\u02c8\u028cn.",
+        "seconds": 1.011,
+        "bytes": 8640,
+        "sha256": "cfb3d810315839b3d3bdfc8271a269d5d01c38adf31a98f66c58b293703b9e2a"
+      }
+    },
+    "82": {
+      "meadow-warm": {
+        "text": "82.",
+        "phonemes": "\u02c8e\u026a\u027ei t\u02c8u\u02d0.",
+        "seconds": 1.033,
+        "bytes": 8832,
+        "sha256": "e47f82a7582739354c63c9734e3363625ba7297df2faa7f586c99db3ea7b32b5"
+      }
+    },
+    "83": {
+      "meadow-warm": {
+        "text": "83.",
+        "phonemes": "\u02c8e\u026a\u027ei \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.108,
+        "bytes": 9408,
+        "sha256": "6666e282bd1c76ca6f9b2789ef75021209ac9d4b6a722e10ef7e62ea758c4fd3"
+      }
+    },
+    "84": {
+      "meadow-warm": {
+        "text": "84.",
+        "phonemes": "\u02c8e\u026a\u027ei f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 0.987,
+        "bytes": 8448,
+        "sha256": "332a94ca3cd123ef888b4fbfbe0fc7c54e66c9180e31ac38cc7db3e0be4a5101"
+      }
+    },
+    "85": {
+      "meadow-warm": {
+        "text": "85.",
+        "phonemes": "\u02c8e\u026a\u027ei f\u02c8a\u026av.",
+        "seconds": 1.058,
+        "bytes": 9024,
+        "sha256": "a872529820052bfe56628cb7f715746e56c2f4b78d33a2ae98bd260641e73fd4"
+      }
+    },
+    "86": {
+      "meadow-warm": {
+        "text": "86.",
+        "phonemes": "\u02c8e\u026a\u027ei s\u02c8\u026aks.",
+        "seconds": 1.061,
+        "bytes": 9024,
+        "sha256": "82e77053a84ff30e97a06258ab7442f83365b53ce6a704860e2a105c0baf9383"
+      }
+    },
+    "87": {
+      "meadow-warm": {
+        "text": "87.",
+        "phonemes": "\u02c8e\u026a\u027ei s\u02c8\u025bv\u0259n.",
+        "seconds": 1.052,
+        "bytes": 8832,
+        "sha256": "ba202f16b0b74c0303c0309ae7334460f1bae10ee761577ce6dd68b03944164c"
+      }
+    },
+    "88": {
+      "meadow-warm": {
+        "text": "88.",
+        "phonemes": "\u02c8e\u026a\u027ei \u02c8e\u026at.",
+        "seconds": 0.998,
+        "bytes": 8448,
+        "sha256": "2fa9efe1d429e9bd433798e82d2086f9909f2f4b2aa729b19e833f62bed3dc34"
+      }
+    },
+    "89": {
+      "meadow-warm": {
+        "text": "89.",
+        "phonemes": "\u02c8e\u026a\u027ei n\u02c8a\u026an.",
+        "seconds": 1.064,
+        "bytes": 9024,
+        "sha256": "7eb498419197e16ddbd39bf860a41bed1d6e2c4ff2aacdd34e54f41ae74e4993"
+      }
+    },
+    "90": {
+      "meadow-warm": {
+        "text": "90.",
+        "phonemes": "n\u02c8a\u026anti.",
+        "seconds": 0.892,
+        "bytes": 7680,
+        "sha256": "992c2465762c7b5d2dd5259d0021028ae516c1aaa03e790d9dd3731f578c5f48"
+      }
+    },
+    "91": {
+      "meadow-warm": {
+        "text": "91.",
+        "phonemes": "n\u02c8a\u026anti w\u02c8\u028cn.",
+        "seconds": 1.032,
+        "bytes": 8640,
+        "sha256": "289567ede3a24840540beb407fb524d45d1ac8ea6920dd34579b52956f4935ba"
+      }
+    },
+    "92": {
+      "meadow-warm": {
+        "text": "92.",
+        "phonemes": "n\u02c8a\u026anti t\u02c8u\u02d0.",
+        "seconds": 1.086,
+        "bytes": 9216,
+        "sha256": "737c2ba5abe3d0c716ba135d3fda19f8393c864448568de5c4902eb1f6827ecc"
+      }
+    },
+    "93": {
+      "meadow-warm": {
+        "text": "93.",
+        "phonemes": "n\u02c8a\u026anti \u03b8\u0279\u02c8i\u02d0.",
+        "seconds": 1.096,
+        "bytes": 9216,
+        "sha256": "1d81b3eb375a7877bd42c4bdd8c34198f20866e722248b2509c8465d5fcf2283"
+      }
+    },
+    "94": {
+      "meadow-warm": {
+        "text": "94.",
+        "phonemes": "n\u02c8a\u026anti f\u02c8\u0254\u02d0\u0279.",
+        "seconds": 1.085,
+        "bytes": 9216,
+        "sha256": "0999ba157443e52c4ba3b2c4c734f5151f6ea0ebdecd705fc4bc2a2ecf62aa8f"
+      }
+    },
+    "95": {
+      "meadow-warm": {
+        "text": "95.",
+        "phonemes": "n\u02c8a\u026anti f\u02c8a\u026av.",
+        "seconds": 1.053,
+        "bytes": 8832,
+        "sha256": "5b93f8131a7a80b326e919e5323053567e4ac4b85561da27f26105ba283e9337"
+      }
+    },
+    "96": {
+      "meadow-warm": {
+        "text": "96.",
+        "phonemes": "n\u02c8a\u026anti s\u02c8\u026aks.",
+        "seconds": 1.106,
+        "bytes": 9408,
+        "sha256": "733f2019ce51bf2ebf67c08ca7171f37a88687c1317cd584b75409942409c124"
+      }
+    },
+    "97": {
+      "meadow-warm": {
+        "text": "97.",
+        "phonemes": "n\u02c8a\u026anti s\u02c8\u025bv\u0259n.",
+        "seconds": 1.124,
+        "bytes": 9408,
+        "sha256": "56176006ef291a493f84e990f60158419c4c7e2d5fa16a32601ccd431e02d355"
+      }
+    },
+    "98": {
+      "meadow-warm": {
+        "text": "98.",
+        "phonemes": "n\u02c8a\u026anti \u02c8e\u026at.",
+        "seconds": 1.014,
+        "bytes": 8640,
+        "sha256": "dfcf7044915506960c345baafb7de72a87f0be5af57e7ea2190f1f7a4473a119"
+      }
+    },
+    "99": {
+      "meadow-warm": {
+        "text": "99.",
+        "phonemes": "n\u02c8a\u026anti n\u02c8a\u026an.",
+        "seconds": 1.1,
+        "bytes": 9216,
+        "sha256": "ef149b54a4750b452b4cf6ded245e0494b3b64e5f9871093cf8bbde5e67733b5"
+      }
+    },
+    "100": {
+      "meadow-warm": {
+        "text": "100.",
+        "phonemes": "w\u02c8\u028cnh\u02c8\u028cnd\u0279\u026ad.",
+        "seconds": 1.079,
+        "bytes": 9024,
+        "sha256": "d8ce547c4c06f7c91a386b9a166c6ccf3f2a1eb9be4a9901d2ec914aba188408"
+      }
+    }
+  }
+}

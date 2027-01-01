@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#86cdf6" />
+    <title>Aury's Space</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="modulepreload" href="engine/three.js" />
+    <link rel="modulepreload" href="engine/nature.js" />
+    <link rel="modulepreload" href="engine/rail.js" />
+    <link rel="modulepreload" href="engine/life.js" />
+    <link rel="modulepreload" href="engine/town.js" />
+    <link rel="modulepreload" href="home/home.js" />
+    <link rel="modulepreload" href="engine/shape.js" />
+    <link rel="modulepreload" href="engine/glyphs.js" />
+    <link rel="modulepreload" href="engine/body.js" />
+    <link rel="modulepreload" href="home/world.js" />
+    <link rel="modulepreload" href="home/tree.js" />
+    <link rel="modulepreload" href="home/slope.js" />
+    <link rel="modulepreload" href="engine/stage.js" />
+    <link rel="modulepreload" href="engine/paint.js" />
+    <link rel="modulepreload" href="engine/sky.js" />
+    <link rel="modulepreload" href="engine/keep.js" />
+    <link rel="modulepreload" href="engine/guide.js" />
+    <link rel="modulepreload" href="engine/touch.js" />
+    <link rel="modulepreload" href="engine/answer.js" />
+    <link rel="modulepreload" href="engine/far.js" />
+    <link rel="modulepreload" href="home/stars.js" />
+    <link rel="modulepreload" href="engine/sound.js" />
+    <link rel="modulepreload" href="home/lives.js" />
+    <link rel="modulepreload" href="engine/words.js" />
+    <link rel="modulepreload" href="engine/robot.js" />
+    <link rel="modulepreload" href="app.js" />
+    <link rel="modulepreload" href="engine/shine.js" />
+    <link rel="modulepreload" href="engine/print.js" />
+    <link rel="modulepreload" href="home/miniatures.js" />
+    <link rel="modulepreload" href="engine/ui.js" />
+    <link rel="modulepreload" href="home/gus.js" />
+    <link rel="modulepreload" href="engine/rig.js" />
+    <link rel="modulepreload" href="engine/iris.js" />
+    <link rel="modulepreload" href="games.js" />
+    <link rel="modulepreload" href="engine/levels.js" />
+    <link rel="modulepreload" href="home/grown.js" />
+    <link rel="modulepreload" href="engine/colors.js" />
+    <link rel="modulepreload" href="engine/bits.js" />
+    <link rel="modulepreload" href="engine/glide.js" />
+    <link rel="modulepreload" href="engine/sign.js" />
+    <link rel="modulepreload" href="engine/many.js" />
+    <link rel="modulepreload" href="engine/forge.js" />
+    <link rel="modulepreload" href="home/robots.js" />
+    <link rel="modulepreload" href="home/round.js" />
+    <link rel="modulepreload" href="engine/fly.js" />
+    <link rel="modulepreload" href="engine/weld.js" />
+    <link rel="modulepreload" href="engine/move.js" />
+    <link rel="modulepreload" href="home/moons.js" />
+    <link rel="modulepreload" href="engine/thing.js" />
+    <link rel="modulepreload" href="home/plinth.js" />
+    <link rel="modulepreload" href="things/index.js" />
+  </head>
+  <body>
+    <canvas id="stage" tabindex="0" aria-label="Play field"></canvas>
+    <!-- The round gate he sees at once, while everything else still loads; engine/iris.js opens it. -->
+    <div id="gate" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100"><path d="M22 -9L31 -8L31 8L22 9L22 9L27 17L17 27L9 22L9 22L8 31L-8 31L-9 22L-9 22L-17 27L-27 17L-22 9L-22 9L-31 8L-31 -8L-22 -9L-22 -9L-27 -17L-17 -27L-9 -22L-9 -22L-8 -31L8 -31L9 -22L9 -22L17 -27L27 -17L22 -9ZM9 0A9 9 0 1 0 -9 0A9 9 0 1 0 9 0Z" /></svg>
+      <svg viewBox="-50 -50 100 100"><circle r="44.9" /></svg>
+    </div>
+    <div id="ui"></div>
+    <script type="module">import { start } from "./app.js"; window.app = start("home");</script>
+  </body>
+</html>

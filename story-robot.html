@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1626">
+<meta name="description" content="Aury's Stories — Pip Wants to Fly. A read-along 3D storybook: tap words, hear them, watch the scenes change.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<meta property="og:title" content="Aury's Stories — Pip Wants to Fly">
+<meta property="og:description" content="A read-along robot story in six 3D scenes. Tap any word to hear it.">
+<meta property="og:type" content="article">
+<title>Aury's Stories — Pip Wants to Fly</title>
+<style>
+  :root{
+    --accent:#ffcf3f; --accent2:#5eb3e6; --bg:#0a1626; --panel:#101c30; --card:#0f1c30;
+    --line:rgba(255,255,255,.14); --text:#fdf6e3; --body:#e8ddc4; --dim:#9aa8c3;
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    color:var(--text);
+    font-family:"Baloo 2",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    background:radial-gradient(1000px 600px at 50% -80px,#1b2c4d 0%,var(--bg) 60%);
+    min-height:100dvh;
+  }
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(10,22,38,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+  .brand h1{font-size:15px;letter-spacing:.14em;font-weight:800}
+  .brand h1 span{color:var(--accent)}
+  .brand p{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-top:2px}
+  nav.series{display:flex;gap:6px;flex-wrap:wrap}
+  nav.series a{
+    color:var(--dim);font-size:12px;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  nav.series a:hover{color:var(--text);border-color:var(--accent)}
+  nav.series a.active{color:#3a2c00;background:var(--accent);border-color:var(--accent);font-weight:800}
+  #stars{position:fixed;top:14px;right:16px;z-index:30;background:rgba(8,12,28,.8);border:1px solid rgba(255,207,63,.4);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;color:var(--accent);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+  main.wrap{display:block;padding-bottom:56px}
+  .lede{padding:26px 0 18px;max-width:72ch}
+  .lede .kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:800}
+  .lede h2{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.01em}
+  .lede p{color:var(--body);font-size:16px;max-width:68ch}
+  .layout{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:22px;
+    margin-top:20px;align-items:start;
+  }
+  .diagram{position:sticky;top:76px}
+  .viewport{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:radial-gradient(600px 380px at 50% 30%,#274a75 0%,#12233d 65%,#0a1424 100%);
+    height:66vh;min-height:420px;
+  }
+  .viewport canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .viewport canvas:active{cursor:grabbing}
+  .viewbar{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;
+  }
+  .viewbar button,.stepnav button,.readbtn{
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;
+    font-family:inherit;
+  }
+  .viewbar button:hover,.stepnav button:hover,.readbtn:hover{border-color:var(--accent)}
+  .viewbar button.on{background:var(--accent);border-color:var(--accent);color:#3a2c00;font-weight:800}
+  .viewbar button:active,.stepnav button:active,.readbtn:active{transform:scale(.97)}
+  .viewbar button,.stepnav button,.readbtn{transition:border-color .18s,background .18s,transform .12s}
+  button:disabled{opacity:.38;cursor:default}
+  .viewbar .note{font-size:12px;color:var(--dim)}
+  .lesson{min-width:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--accent);color:#0b0b0b}
+  .progress{height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;width:16.6%;background:var(--accent);border-radius:2px;transition:width .35s cubic-bezier(.2,0,0,1)}
+  .pagedots{display:flex;gap:6px;margin-bottom:12px}
+  .pagedots i{width:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .2s}
+  .pagedots i.done{background:var(--accent2)}
+  .pagedots i.current{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  article.card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+  }
+  article.card .kicker{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+  .storytext{font-size:22px;line-height:1.75;margin:10px 0 4px;font-weight:600}
+  .storytext .w{cursor:pointer;border-radius:6px;padding:1px 3px;margin:0 -1px;transition:background .15s,color .15s}
+  .storytext .w:hover{background:rgba(255,207,63,.18)}
+  .storytext .w.said{background:var(--accent);color:#3a2c00}
+  .storytext .w.quoted{color:var(--accent2)}
+  .readrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .readbtn{flex:1;font-size:15px;font-weight:800;background:rgba(255,207,63,.1);border-color:rgba(255,207,63,.45)}
+  .readbtn:hover{background:rgba(255,207,63,.22)}
+  .readbtn.ghost{flex:0 0 auto}
+  .stepnav{display:flex;gap:8px;margin-top:10px}
+  .stepnav button{flex:1}
+  .finishbtn{
+    display:none;width:100%;margin-top:14px;padding:14px;font-size:16px;font-weight:800;
+    border-radius:14px;border:1px solid var(--accent);cursor:pointer;
+    background:var(--accent);color:#3a2c00;font-family:inherit;
+  }
+  .finishbtn.show{display:block}
+  .finishbtn:disabled{opacity:.6}
+  .figcap{position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.32) 100%)}
+  #toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(10,15,26,.94);border:1px solid var(--accent);padding:8px 18px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:92vw}
+  #toast.show{opacity:1}
+  #loader{position:fixed;inset:0;z-index:60;background:#0a1626;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .4s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .bar{width:200px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #loader .bar i{display:block;height:100%;width:40%;background:var(--accent);animation:load 1.1s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+  #loader p{font-size:10px;letter-spacing:.4em;color:var(--dim)}
+  #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
+  footer.page{margin-top:22px;color:var(--dim);font-size:13px;max-width:72ch}
+  footer.page a{color:var(--accent)}
+  @media(max-width:899px){
+    .layout{grid-template-columns:1fr}
+    .diagram{position:static}
+    .viewport{height:38vh;min-height:300px}
+    .lede{padding:20px 0 12px}
+    .wrap{padding:0 14px}
+    .storytext{font-size:20px}
+    .stepnav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;padding:6px;border-radius:18px;background:rgba(10,22,38,.92)}
+  }
+  /* A phone on its side: the picture on the left, the words on the right. */
+  @media(max-width:899px) and (max-height:500px){
+    .layout{grid-template-columns:1fr 1fr;gap:14px;margin-top:0}
+    .viewport{height:calc(100vh - 130px);min-height:200px}
+    .storytext{font-size:18px;line-height:1.55;margin:6px 0 0}
+    article.card{padding:12px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  .storytext .w.said{background:#ffe27a;border-radius:8px}
+  .readrow button,.stepnav button,.finishbtn{min-height:76px;display:grid;place-items:center;font-size:36px}
+  .finishbtn{margin-top:0}
+  .finishbtn:not(.show),.stepnav button[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="adventures.css">
+<script src="adventures.js" defer></script>
+<link rel="stylesheet" href="way-home.css">
+</head>
+<body data-adventure-page="story-robot">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+<div id="loader" role="status" aria-label="Loading"><div class="bar"><i></i></div><p>OPENING STORYBOOK</p></div>
+<div id="stars" aria-label="Stars earned">⭐ <span id="starCount">0</span></div>
+
+<header class="site adventure-header"><div class="wrap hbar"><h1 class="adventure-sr-only">Aury’s Stories</h1></div></header>
+
+<main class="wrap">
+  <div class="layout">
+    <section class="diagram" aria-label="Story scene">
+      <div class="viewport" id="viewport">
+        <div class="figcap" id="figcap"></div>
+      </div>
+      <div class="viewbar" hidden><button id="rotateBtn" class="on" aria-pressed="true">Rotate on</button><button id="resetBtn">Reset view</button></div>
+    </section>
+
+    <section class="lesson" aria-label="Story">
+      <div class="progress" aria-hidden="true"><i id="progfill"></i></div>
+      <div class="pagedots" id="pagedots" aria-hidden="true"></div>
+      <article class="card" id="lesson" aria-live="polite"></article>
+      <div class="stepnav">
+        <button id="prevBtn" aria-label="Back"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="readbtn" id="readBtn" aria-label="Read to me"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+        <button id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="finishbtn" id="finishBtn" aria-label="Finished">⭐</button>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<div id="toast"></div>
+<div id="err"></div>
+
+<script src="vendor/three-r128.min.js"></script>
+<script src="learn-path.js"></script>
+<script src="next/engine/grow.js"></script>
+<script src="next/engine/pull.js"></script>
+<script src="hand.js"></script>
+<script>
+(function(){
+  'use strict';
+  var errBox = document.getElementById('err');
+  function fail(m){ errBox.style.display='block'; errBox.textContent=m; }
+  if (typeof THREE === 'undefined'){ fail('3D library failed to load. The story below still works — reconnect and reload for the pictures.'); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  var reduceMotion = false;
+  try{ reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  /* ---------- story content: short lines, tap-to-hear words ---------- */
+  // Only words that have a recording (data/learn-voice-manifest.js).
+  var PAGES = [
+    { title:'The robot looks up',
+      lines:['The robot can walk.','The robot can beep.','The robot can not fly.','The birds fly up, up, up.'],
+      cam:{t:[0,0.8,0], r:6.4} },
+    { title:'Wings',
+      lines:['The robot can make wings.','Big wings. Red wings.','“Now I can fly!” said the robot.'],
+      cam:{t:[0,0.8,0], r:5.6} },
+    { title:'Bump! Splash!',
+      lines:['The robot can run fast.','Jump! Bump! Splash!','The robot fell in the mud.','“Oh no,” said the robot.'],
+      cam:{t:[0,0.5,0.3], r:5.4} },
+    { title:'Friends',
+      lines:['The bird flew down.','The dog can run fast.','“We will help you fly!”'],
+      cam:{t:[0,0.7,0], r:5.8} },
+    { title:'Up, up, up!',
+      lines:['Up goes the big red balloon!','The robot is in the basket.','Up, up, up they go.','They look so small.'],
+      cam:{t:[0,1.4,0], r:6.6} },
+    { title:'Fly!',
+      lines:['The robot can fly!','The bird and the dog are happy.','Thank you, friends!','The end.'],
+      cam:{t:[0,1.4,0], r:6.8} }
+  ];
+
+  /* ---------- wallet: shared kid-stars + activity ---------- */
+  var stars = 0, storyDone = {};
+  try{ stars = parseInt(localStorage.getItem('kid-stars')||'0',10)||0; }catch(e){}
+  try{ storyDone = JSON.parse(localStorage.getItem('aury-stories')||'{}')||{}; }catch(e){ storyDone = {}; }
+  function refreshStars(){ document.getElementById('starCount').textContent = stars; }
+  function saveStars(){ try{ localStorage.setItem('kid-stars', String(stars)); }catch(e){} }
+  function logActivity(n){
+    try{
+      var d = new Date(), k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      var log = JSON.parse(localStorage.getItem('aury-activity')||'{}')||{};
+      var e = log[k]||{stars:0,taps:0,correct:0,words:0};
+      e.stars += n; e.taps += n; e.correct += n; log[k] = e;
+      localStorage.setItem('aury-activity', JSON.stringify(log));
+    }catch(e){}
+  }
+  function awardStar(){
+    if(storyDone['robot-fly']) return false;
+    storyDone['robot-fly'] = 1;
+    try{ localStorage.setItem('aury-stories', JSON.stringify(storyDone)); }catch(e){}
+    stars += 1; saveStars(); refreshStars(); logActivity(1);
+    return true;
+  }
+  refreshStars();
+
+  /* ---------- voice: recorded words only, one after the other, each lit while it is said (learn-path.js) ---------- */
+  var reading = 0;
+  function hush(){ reading++; window.LearnPath.hush(); window.LearnPath.away(); }
+  function plain(w){ return String(w).toLowerCase().replace(/[“”".,!?:;]/g,''); }
+  async function readPage(){
+    hush(); clearTimeout(later);
+    var mine = reading, spans = lesson.querySelectorAll('.w');
+    for(var i=0;i<spans.length;i++){
+      spans[i].classList.add('said');
+      var end = await window.LearnPath.tell([plain(spans[i].textContent)]);
+      spans[i].classList.remove('said');
+      if(mine !== reading || end !== 'ended') return;
+    }
+    heard = true;
+    // Then the hand shows the way on, and again when he waits.
+    window.LearnPath.invite(function(){ return mine === reading; }, function(){ return [document.getElementById(page===PAGES.length-1 && !storyDone['robot-fly'] ? 'finishBtn' : 'nextBtn')]; }, null, 0, 5000);
+  }
+  var heard = false, later = 0;
+  // At his touch the hand is gone.
+  window.addEventListener('pointerdown', function(){ touched = true; clearTimeout(begin); window.LearnPath.away(); });
+  var touched = false, begin = 0;
+  // A page opened by a link stays silent until it is touched: then it is read.
+  window.addEventListener('pointerup', function(e){ if(!heard && !(e.target.closest && e.target.closest('button,a,.w'))) readPage(); });
+  window.addEventListener('adventurenavigationopen', hush);
+  window.addEventListener('pagehide', hush);
+
+  /* ---------- page state ---------- */
+  var page = 0;
+  try{ page = clamp(parseInt(localStorage.getItem('aury-story-robot-page')||'0',10)||0, 0, PAGES.length-1); }catch(e){ page = 0; }
+  function persistPage(){ try{ localStorage.setItem('aury-story-robot-page', String(page)); }catch(e){} }
+
+  var lesson = document.getElementById('lesson');
+  var dots = document.getElementById('pagedots');
+  var finishBtn = document.getElementById('finishBtn');
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function plainText(pg){
+    return PAGES[pg].lines.join(' ');
+  }
+  function renderDots(){
+    dots.innerHTML = '';
+    for(var i=0;i<PAGES.length;i++){
+      var d = document.createElement('i');
+      if(i < page) d.className = 'done';
+      else if(i === page) d.className = 'current';
+      dots.appendChild(d);
+    }
+  }
+  function renderPage(){
+    hush();
+    var pg = PAGES[page];
+    var html = '<div class="kicker">PAGE '+(page+1)+' OF '+PAGES.length+' · '+esc(pg.title.toUpperCase())+'</div>';
+    html += '<div class="storytext" role="group" aria-label="Story text, tap any word to hear it">';
+    pg.lines.forEach(function(line, li){
+      var words = line.split(/(\s+)/);
+      words.forEach(function(wd){
+        if(/^\s*$/.test(wd)){ html += esc(wd); return; }
+        var quoted = /^[“"]/.test(wd) || /[”"]$/.test(wd) ? ' quoted' : '';
+        html += '<span class="w'+quoted+'" data-w="'+esc(wd.replace(/^["“”]+|["“”.,!?:;]+$/g,''))+'">'+esc(wd)+'</span>';
+      });
+      if(li < pg.lines.length-1) html += '<br>';
+    });
+    html += '</div>';
+    lesson.innerHTML = html;
+    var spans = lesson.querySelectorAll('.w');
+    for(var i=0;i<spans.length;i++){
+      (function(el){
+        el.addEventListener('click', function(){
+          for(var j=0;j<spans.length;j++) spans[j].classList.remove('said');
+          el.classList.add('said');
+          var w = el.getAttribute('data-w') || el.textContent;
+          hush();
+          window.LearnPath.tell([plain(w)]);
+          try{
+            var tapped = JSON.parse(localStorage.getItem('aury-tapped')||'[]');
+            if(tapped.indexOf(w.toLowerCase()) === -1){ tapped.push(w.toLowerCase()); localStorage.setItem('aury-tapped', JSON.stringify(tapped.slice(-200))); }
+          }catch(e){}
+        });
+      })(spans[i]);
+    }
+    renderDots();
+    document.getElementById('progfill').style.width = ((page+1)/PAGES.length*100)+'%';
+    document.getElementById('figcap').textContent = 'Scene '+(page+1)+' — '+pg.title;
+    document.getElementById('prevBtn').disabled = (page===0);
+    var doneAlready = !!storyDone['robot-fly'];
+    finishBtn.classList.toggle('show', page===PAGES.length-1);
+    finishBtn.disabled = doneAlready;
+    document.getElementById('nextBtn').hidden = page===PAGES.length-1 && !doneAlready;
+    if(doneAlready) finishBtn.classList.remove('show');
+    heard = false;
+    clearTimeout(later);
+    later = setTimeout(readPage, 700);
+    // Nobody has touched it yet, so nothing can be heard: after five quiet seconds the hand shows where.
+    clearTimeout(begin);
+    if(!touched) begin = setTimeout(function(){ if(!heard) window.LearnPath.point([document.getElementById('viewport')]); }, 5000);
+  }
+  function setPage(i){
+    page = clamp(i, 0, PAGES.length-1);
+    persistPage(); renderPage(); updatePose();
+    try{ history.replaceState(null, '', '#page-'+(page+1)); }catch(e){}
+  }
+  function scrollLessonTop(){
+    try{
+      if(window.innerWidth < 900){ document.getElementById('lesson').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'}); }
+    }catch(e){}
+  }
+  document.getElementById('prevBtn').addEventListener('click', function(){ setPage(page-1); scrollLessonTop(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(page===PAGES.length-1){ setPage(0); } else { setPage(page+1); } scrollLessonTop();
+  });
+  document.getElementById('readBtn').addEventListener('click', readPage);
+  finishBtn.addEventListener('click', function(){
+    if(awardStar()){
+      showToast('⭐ +1');
+      window.LearnPath.tell(['the','end']);
+      confettiBurst();
+      renderPage();
+    }
+  });
+  window.addEventListener('keydown', function(e){
+    if(e.defaultPrevented) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if(e.key==='ArrowRight'){ setPage(Math.min(page+1,PAGES.length-1)); scrollLessonTop(); }
+    else if(e.key==='ArrowLeft'){ setPage(Math.max(page-1,0)); scrollLessonTop(); }
+  });
+  try{ var hm = location.hash.match(/#page-(\d)/); if(hm){ page = clamp(parseInt(hm[1],10)-1,0,PAGES.length-1); } }catch(e){}
+
+  var toastEl = document.getElementById('toast'), toastH = null;
+  function showToast(t){ toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastH); toastH = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200); }
+
+  /* ---------- 3D scenes: one cheerful diorama per page ---------- */
+  var viewport = document.getElementById('viewport');
+  var scene, camera, renderer, canvas;
+  var yaw=0.6, pitch=0.42, radius=6.4, tYaw=yaw, tPitch=pitch, tRadius=radius;
+  var target = null, tTarget = null, camInit = false;
+  var groups = {};
+  var clock = null, dragging=false, lx=0, ly=0, first=true;
+  var rotateOn = !reduceMotion;
+  var pip = null, pipHead = null, pipArmR = null;
+  var birds = [], balloonGrp = null, confetti = null, confettiVel = null;
+
+  function radialTex(inner){
+    var c=document.createElement('canvas'); c.width=c.height=128;
+    var x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g; x.fillRect(0,0,128,128);
+    return new THREE.CanvasTexture(c);
+  }
+  function V(x,y,z){ return new THREE.Vector3(x,y,z); }
+  function mat(color, rough){
+    return new THREE.MeshStandardMaterial({color:color, roughness:(rough===undefined?0.8:rough)});
+  }
+  function box(w,h,d,color,x,y,z,parent){
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat(color));
+    m.position.set(x,y,z); m.castShadow = true; (parent||scene).add(m); return m;
+  }
+  function ball(r,color,x,y,z,parent,seg){
+    var m = new THREE.Mesh(new THREE.SphereGeometry(r,seg||14,seg||10), mat(color));
+    m.position.set(x,y,z); m.castShadow = true; (parent||scene).add(m); return m;
+  }
+  function tube(a,b,r,color,parent){
+    var d = new THREE.Vector3().subVectors(b,a);
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8), mat(color));
+    m.position.copy(a).addScaledVector(d,0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize());
+    m.castShadow = true; (parent||scene).add(m); return m;
+  }
+
+  function buildPip(){
+    var g = new THREE.Group();
+    var teal = mat(0x3fb8a8), dark = mat(0x2a7a72);
+    var body = new THREE.Mesh(new THREE.BoxGeometry(0.7,0.85,0.5), teal);
+    body.position.y = 0.75; body.castShadow = true; g.add(body);
+    var belly = new THREE.Mesh(new THREE.BoxGeometry(0.4,0.4,0.06),
+      new THREE.MeshBasicMaterial({color:0xfff3b0}));
+    belly.position.set(0,0.75,0.26); g.add(belly);
+    for(var bi=0;bi<3;bi++){
+      var btn = new THREE.Mesh(new THREE.SphereGeometry(0.05,8,8),
+        new THREE.MeshBasicMaterial({color:[0xff5a5a,0x5eb3e6,0x86ff2e][bi]}));
+      btn.position.set(0,0.88-bi*0.13,0.3); g.add(btn);
+    }
+    pipHead = new THREE.Group();
+    var skull = new THREE.Mesh(new THREE.BoxGeometry(0.55,0.45,0.45), teal);
+    skull.castShadow = true; pipHead.add(skull);
+    var eyeW = new THREE.MeshBasicMaterial({color:0xffffff});
+    var eyeB = new THREE.MeshBasicMaterial({color:0x10202c});
+    [-0.13,0.13].forEach(function(ex){
+      var w = new THREE.Mesh(new THREE.SphereGeometry(0.09,10,8), eyeW);
+      w.position.set(ex,0.05,0.23); pipHead.add(w);
+      var p = new THREE.Mesh(new THREE.SphereGeometry(0.04,8,8), eyeB);
+      p.position.set(ex,0.05,0.3); pipHead.add(p);
+    });
+    var ant = new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.3,8), dark);
+    ant.position.y = 0.36; pipHead.add(ant);
+    var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8),
+      new THREE.MeshBasicMaterial({color:0xff5a5a}));
+    bulb.position.y = 0.54; pipHead.add(bulb);
+    pipHead.position.y = 1.42; g.add(pipHead);
+    var armL = tube(V(-0.35,1.05,0), V(-0.62,0.55,0), 0.07, 0x2a7a72, g);
+    pipArmR = new THREE.Group();
+    var armR = tube(V(0,0,0), V(0.27,-0.5,0), 0.07, 0x2a7a72, pipArmR);
+    pipArmR.position.set(0.35,1.05,0);
+    g.add(pipArmR);
+    tube(V(-0.18,0.32,0), V(-0.18,0.02,0), 0.09, 0x2a7a72, g);
+    tube(V(0.18,0.32,0), V(0.18,0.02,0), 0.09, 0x2a7a72, g);
+    var fL = box(0.2,0.08,0.34,0x2a7a72,-0.18,0.04,0.03,g);
+    var fR = box(0.2,0.08,0.34,0x2a7a72,0.18,0.04,0.03,g);
+    pip = g;
+    return g;
+  }
+  function buildBird(color){
+    var g = new THREE.Group();
+    var body = new THREE.Mesh(new THREE.SphereGeometry(0.14,10,8), mat(color||0x4a6a9a));
+    body.castShadow = true; g.add(body);
+    var beak = new THREE.Mesh(new THREE.ConeGeometry(0.05,0.12,8),
+      new THREE.MeshStandardMaterial({color:0xffa726, roughness:.7}));
+    beak.rotation.z = -Math.PI/2; beak.position.set(0.16,0.02,0); g.add(beak);
+    var eye = new THREE.Mesh(new THREE.SphereGeometry(0.03,8,8),
+      new THREE.MeshBasicMaterial({color:0x101418}));
+    eye.position.set(0.07,0.06,0.1); g.add(eye);
+    var wings = [];
+    [-1,1].forEach(function(s){
+      var w = new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.18),
+        new THREE.MeshStandardMaterial({color:color||0x4a6a9a, roughness:.9, side:THREE.DoubleSide}));
+      w.position.set(0,0.06,s*0.2); w.rotation.x = s*0.3; g.add(w); wings.push(w);
+    });
+    g.userData.wings = wings;
+    g.userData.ph = Math.random()*6.28;
+    return g;
+  }
+
+  function initGL(){
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87b5e0);
+    scene.fog = new THREE.FogExp2(0x87b5e0, 0.02);
+    camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
+    target = new THREE.Vector3(0, 0.8, 0);
+    tTarget = new THREE.Vector3(0, 0.8, 0);
+    renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    viewport.insertBefore(renderer.domElement, document.getElementById('figcap'));
+    canvas = renderer.domElement;
+    canvas.setAttribute('aria-label','3D picture for this story page');
+    sizeGL();
+
+    scene.add(new THREE.AmbientLight(0xfff2dd, 0.55));
+    scene.add(new THREE.HemisphereLight(0xbfe0ff, 0x4a7a4a, 0.5));
+    var sunL = new THREE.DirectionalLight(0xfff4e0, 1.0);
+    sunL.position.set(7,11,6); sunL.castShadow = true;
+    sunL.shadow.mapSize.width = 1024; sunL.shadow.mapSize.height = 1024;
+    scene.add(sunL);
+
+    /* meadow + hill + sun + clouds (every scene) */
+    var ground = new THREE.Mesh(
+      new THREE.CircleGeometry(14, 64),
+      new THREE.MeshStandardMaterial({color:0x5da24f, roughness:1})
+    );
+    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+    var hill = new THREE.Mesh(new THREE.SphereGeometry(4.2,24,16),
+      new THREE.MeshStandardMaterial({color:0x4f9145, roughness:1}));
+    hill.scale.set(1,0.28,1); hill.position.set(-1.5,-0.35,-3.5); hill.receiveShadow = true; scene.add(hill);
+    var sunBall = new THREE.Mesh(new THREE.SphereGeometry(0.7,16,12),
+      new THREE.MeshBasicMaterial({color:0xffe08a}));
+    sunBall.position.set(5.5,5.2,-6); scene.add(sunBall);
+    var sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,220,130,0.9)'), transparent:true, opacity:.8, blending:THREE.AdditiveBlending, depthWrite:false}));
+    sunGlow.scale.set(4,4,1); sunGlow.position.copy(sunBall.position); scene.add(sunGlow);
+    var cloudMat = new THREE.MeshStandardMaterial({color:0xffffff, roughness:1});
+    [[-4,4.4,-4,1.1],[3.5,5,-5,1.4],[0,4.8,-6,0.9]].forEach(function(c,ci){
+      var grp = new THREE.Group();
+      for(var k=0;k<3;k++){
+        var puff = new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8), cloudMat);
+        puff.position.set(k*0.55-0.55, (k%2)*0.18, 0); puff.scale.setScalar(c[3]);
+        grp.add(puff);
+      }
+      grp.position.set(c[0],c[1],c[2]);
+      grp.userData.speed = 0.05+ci*0.02;
+      scene.add(grp);
+      (groups.clouds = groups.clouds||[]).push(grp);
+    });
+
+    /* Pip */
+    buildPip(); scene.add(pip);
+    groups.pip = pip;
+
+    /* page 0 extras: nothing (birds added below, reused) */
+    /* birds (pages 0, 4, 5) */
+    birds = [];
+    var birdCols = [0x4a6a9a,0xd86a8a,0x4a9a6a];
+    for(var bi=0;bi<3;bi++){
+      var b = buildBird(birdCols[bi]);
+      b.position.set(-2+bi*0.9, 2.6+bi*0.25, -1.5-bi*0.4);
+      b.userData.cx = -2+bi*0.9; b.userData.cy = 2.6+bi*0.25; b.userData.cz = -1.5-bi*0.4; b.userData.r = 1.2+bi*0.3;
+      scene.add(b); birds.push(b);
+    }
+    groups.birds = new THREE.Group();
+
+    /* page 1: cardboard wings + tape (attached to Pip) */
+    var wings = new THREE.Group();
+    var cardMat = new THREE.MeshStandardMaterial({color:0xb0894a, roughness:1, side:THREE.DoubleSide});
+    [-1,1].forEach(function(s){
+      var w = new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.7), cardMat);
+      w.position.set(s*0.75, 0.85, -0.15); w.rotation.y = s*0.5; w.castShadow = true;
+      wings.add(w);
+      var tape = new THREE.Mesh(new THREE.BoxGeometry(0.16,0.5,0.02),
+        new THREE.MeshStandardMaterial({color:0xe8e4da, roughness:.6}));
+      tape.position.set(s*0.3, 0.85, -0.12); tape.rotation.y = s*0.5;
+      wings.add(tape);
+    });
+    pip.add(wings);
+    groups.wings = wings;
+
+    /* page 2: mud puddle + splats */
+    var mud = new THREE.Group();
+    var puddle = new THREE.Mesh(new THREE.CircleGeometry(1.3,24),
+      new THREE.MeshStandardMaterial({color:0x5a3a22, roughness:1}));
+    puddle.rotation.x = -Math.PI/2; puddle.position.set(0.6,0.015,0.6); puddle.receiveShadow = true; mud.add(puddle);
+    for(var mi=0;mi<5;mi++){
+      var splat = new THREE.Mesh(new THREE.SphereGeometry(0.09+Math.random()*0.08,8,6),
+        new THREE.MeshStandardMaterial({color:0x5a3a22, roughness:1}));
+      splat.scale.y = 0.35;
+      splat.position.set(0.6+(Math.random()-0.5)*2.4, 0.04, 0.6+(Math.random()-0.5)*2.4);
+      mud.add(splat);
+    }
+    groups.mud = mud; scene.add(mud);
+
+    /* page 3: Wren on a post + Pup the dog + blueprint */
+    var friends = new THREE.Group();
+    var perch = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.08,1.3,8),
+      new THREE.MeshStandardMaterial({color:0x54341c, roughness:.92}));
+    perch.position.set(-1.6, 0.65, 0.4); perch.castShadow = true; friends.add(perch);
+    var wren = buildBird(0xd86a8a);
+    wren.position.set(-1.6, 1.45, 0.4); wren.rotation.y = 0.6; friends.add(wren);
+    friends.userData.wren = wren;
+    var pupMat = new THREE.MeshStandardMaterial({color:0xc9a06a, roughness:.9});
+    var pupBody = new THREE.Mesh(new THREE.BoxGeometry(0.7,0.4,0.35), pupMat);
+    pupBody.position.set(1.5, 0.28, 0.6); pupBody.castShadow = true; friends.add(pupBody);
+    var pupHead = new THREE.Mesh(new THREE.BoxGeometry(0.34,0.34,0.32), pupMat);
+    pupHead.position.set(1.95, 0.55, 0.6); pupHead.castShadow = true; friends.add(pupHead);
+    var pupSnout = new THREE.Mesh(new THREE.BoxGeometry(0.16,0.14,0.16), mat(0x8a6a42));
+    pupSnout.position.set(2.16, 0.5, 0.6); friends.add(pupSnout);
+    var pupEar1 = new THREE.Mesh(new THREE.ConeGeometry(0.07,0.18,6), pupMat);
+    pupEar1.position.set(1.86, 0.78, 0.5); friends.add(pupEar1);
+    var pupEar2 = pupEar1.clone(); pupEar2.position.z = 0.7; friends.add(pupEar2);
+    var pupTail = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.03,0.4,6), pupMat);
+    pupTail.position.set(1.1, 0.5, 0.6); pupTail.rotation.z = 0.9; friends.add(pupTail);
+    friends.userData.tail = pupTail;
+    [[-0.25],[0.25]].forEach(function(px){
+      [-0.12,0.12].forEach(function(pz){
+        var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.2,6), pupMat);
+        leg.position.set(1.5+px[0], 0.1, 0.6+pz); friends.add(leg);
+      });
+    });
+    var bpole1 = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.05,1.6,6),
+      new THREE.MeshStandardMaterial({color:0x54341c, roughness:.92}));
+    bpole1.position.set(-0.7, 0.8, -1.2); friends.add(bpole1);
+    var bpole2 = bpole1.clone(); bpole2.position.x = 0.7; friends.add(bpole2);
+    var plan = new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.8),
+      new THREE.MeshStandardMaterial({color:0xf2f5f7, roughness:.8, side:THREE.DoubleSide}));
+    plan.position.set(0, 1.25, -1.2); friends.add(plan);
+    var sketchMat = new THREE.MeshBasicMaterial({color:0x3f7fae});
+    var sk1 = new THREE.Mesh(new THREE.TorusGeometry(0.22,0.025,8,20), sketchMat);
+    sk1.position.set(-0.25, 1.3, -1.18); friends.add(sk1);
+    var sk2 = new THREE.Mesh(new THREE.BoxGeometry(0.5,0.08,0.02), sketchMat);
+    sk2.position.set(0.25, 1.15, -1.18); sk2.rotation.z = 0.3; friends.add(sk2);
+    groups.friends = friends; scene.add(friends);
+
+    /* page 4+5: balloon + basket + ropes */
+    balloonGrp = new THREE.Group();
+    var envelope = new THREE.Mesh(new THREE.SphereGeometry(1.15,20,16),
+      new THREE.MeshStandardMaterial({color:0xe04434, roughness:.55}));
+    envelope.scale.set(1,1.15,1); envelope.position.set(0, 3.1, -0.6); envelope.castShadow = true;
+    balloonGrp.add(envelope);
+    var stripe = new THREE.Mesh(new THREE.TorusGeometry(1.16,0.06,8,28),
+      new THREE.MeshStandardMaterial({color:0xffd23f, roughness:.6}));
+    stripe.rotation.x = Math.PI/2; stripe.position.set(0, 3.1, -0.6);
+    balloonGrp.add(stripe);
+    var basket = new THREE.Mesh(new THREE.BoxGeometry(0.7,0.5,0.7),
+      new THREE.MeshStandardMaterial({color:0x8a5a28, roughness:.95}));
+    basket.position.set(0, 1.15, -0.6); basket.castShadow = true; balloonGrp.add(basket);
+    [[-0.3,-0.3],[0.3,-0.3],[-0.3,0.3],[0.3,0.3]].forEach(function(o){
+      var rope = new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.1,6),
+        new THREE.MeshStandardMaterial({color:0x6a5a42, roughness:1}));
+      rope.position.set(o[0]*0.9, 1.95, -0.6+o[1]*0.9);
+      rope.rotation.z = -o[0]*0.5; rope.rotation.x = o[1]*0.5;
+      balloonGrp.add(rope);
+    });
+    scene.add(balloonGrp);
+
+    /* page 5: rainbow + confetti */
+    var rainbow = new THREE.Group();
+    var bowCols = [0xff5a5a,0xffa63a,0xffd23f,0x5ad66f,0x3fb9ff];
+    for(var qi=0;qi<bowCols.length;qi++){
+      var arc = new THREE.Mesh(new THREE.TorusGeometry(3.4-qi*0.22,0.1,8,40,Math.PI),
+        new THREE.MeshBasicMaterial({color:bowCols[qi], transparent:true, opacity:.85}));
+      arc.position.set(0, 0.2, -5.5);
+      rainbow.add(arc);
+    }
+    scene.add(rainbow);
+    groups.rainbow = rainbow;
+    var CN=120, cgeo=new THREE.BufferGeometry(), cpos=new Float32Array(CN*3);
+    confettiVel = [];
+    var confCols = [0xff5a5a,0xffd23f,0x5ad66f,0x3fb9ff,0xc77bff,0xffffff];
+    var confColArr = new Float32Array(CN*3);
+    for(var cfi=0; cfi<CN; cfi++){
+      cpos[cfi*3]=0; cpos[cfi*3+1]=-10; cpos[cfi*3+2]=0;
+      confettiVel.push({x:(Math.random()-0.5)*2.4, y:1.2+Math.random()*2.2, z:(Math.random()-0.5)*2.4});
+      var cc = new THREE.Color(confCols[cfi%confCols.length]);
+      confColArr[cfi*3]=cc.r; confColArr[cfi*3+1]=cc.g; confColArr[cfi*3+2]=cc.b;
+    }
+    cgeo.setAttribute('position', new THREE.BufferAttribute(cpos,3));
+    cgeo.setAttribute('color', new THREE.BufferAttribute(confColArr,3));
+    confetti = new THREE.Points(cgeo, new THREE.PointsMaterial({size:0.14, vertexColors:true, transparent:true, opacity:1, depthWrite:false}));
+    confetti.frustumCulled = false; scene.add(confetti);
+
+    // The finger that moves counts (hand.js). On the robot it turns the robot alone; on anything else, the scene.
+    var fingers = window.Fingers(), onRobot = {}, spot = new THREE.Raycaster(), at = new THREE.Vector2();
+    function robotAt(x, y){
+      if(!pip.visible) return false;
+      var box = canvas.getBoundingClientRect();
+      scene.updateMatrixWorld();
+      // What is drawn under his finger, or within 10 points of it.
+      return [[0,0],[10,0],[-10,0],[0,10],[0,-10],[7,7],[-7,7],[7,-7],[-7,-7]].some(function(d){
+        at.set((x+d[0]-box.left)/box.width*2-1, 1-(y+d[1]-box.top)/box.height*2);
+        spot.setFromCamera(at, camera);
+        return spot.intersectObject(pip, true).some(function(h){ for(var o=h.object;o;o=o.parent){ if(!o.visible) return false; } return true; });
+      });
+    }
+    if(window.Pull) Pull.quiet(canvas); // The picture keeps still under his finger; the story around it still scrolls.
+    canvas.addEventListener('pointerdown', function(e){
+      if(e.isPrimary){ fingers.clear(); onRobot = {}; }
+      if(!fingers.down(e.pointerId, e.clientX, e.clientY, e.timeStamp, e.pointerType === 'touch' ? Math.max(e.width, e.height) : 0)) return; // A palm.
+      onRobot[e.pointerId] = robotAt(e.clientX, e.clientY);
+      dragging = true;
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    function ptrEnd(e){
+      fingers.up(e.pointerId, e.timeStamp);
+      delete onRobot[e.pointerId];
+      if(!fingers.moving) dragging = false; // A thumb that only lies there does not keep the picture still.
+    }
+    canvas.addEventListener('pointerup', ptrEnd);
+    canvas.addEventListener('pointercancel', ptrEnd);
+    window.addEventListener('pointermove', function(e){
+      var m = fingers.move(e.pointerId, e.clientX, e.clientY);
+      if(!m) return;
+      dragging = true;
+      if(m.pinch){ tRadius = clamp(tRadius / m.zoom, 3.2, 26); return; }
+      if(onRobot[e.pointerId]){ pip.rotation.y += m.dx*0.012; return; }
+      tYaw -= m.dx*0.0055; tPitch = clamp(tPitch + m.dy*0.004, 0.14, 1.3);
+    });
+    canvas.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var wd = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1));
+      wd = clamp(wd, -160, 160);
+      tRadius = clamp(tRadius * Math.exp(wd * 0.0016), 3.2, 26);
+    }, {passive:false});
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      tYaw=0.6; tPitch=0.42; updatePose();
+    });
+
+    clock = new THREE.Clock();
+    if(!reduceMotion){ radius = tRadius + 3.5; }
+    updatePose();
+    animate();
+  }
+
+  var POSES = [
+    {pip:true, pipPos:[0,0,0], pipRotY:0.5, headTilt:-0.35, birds:true, wings:false, mud:false, friends:false, balloon:0, rainbow:false,
+     cam:{t:[0,0.9,0], r:6.4}},
+    {pip:true, pipPos:[0,0,0], pipRotY:0, headTilt:0, birds:false, wings:true, mud:false, friends:false, balloon:0, rainbow:false,
+     cam:{t:[0,0.9,0], r:5.6}},
+    {pip:true, pipPos:[0.6,0,0.6], pipRotY:-0.6, headTilt:0.15, birds:false, wings:true, mud:true, friends:false, balloon:0, rainbow:false,
+     cam:{t:[0.4,0.5,0.4], r:5.4}},
+    {pip:true, pipPos:[-0.2,0,0.2], pipRotY:0.4, headTilt:0.1, birds:false, wings:false, mud:false, friends:true, balloon:0, rainbow:false,
+     cam:{t:[0,0.7,0], r:5.8}},
+    {pip:false, pipPos:[0,0,0], pipRotY:0, headTilt:0, birds:true, wings:false, mud:false, friends:false, balloon:1, rainbow:false,
+     cam:{t:[0,1.6,-0.4], r:6.6}},
+    {pip:false, pipPos:[0,0,0], pipRotY:0, headTilt:0, birds:true, wings:false, mud:false, friends:false, balloon:2, rainbow:true,
+     cam:{t:[0,1.6,-0.6], r:6.8}}
+  ];
+
+  function setVis(obj, v){ if(obj) obj.visible = !!v; }
+  function applyPoseCam(snap){
+    var pz = POSES[page], c = pz.cam;
+    if(!c || !tTarget) return;
+    var narrow = viewport.clientWidth < viewport.clientHeight;
+    var rr = c.r * (narrow ? 1.32 : 1);
+    tTarget.set(c.t[0], c.t[1], c.t[2]);
+    tRadius = rr;
+    if(snap){ target.copy(tTarget); radius = rr + 2.5; }
+  }
+  function updatePose(){
+    if(!scene) return;
+    var pz = POSES[page];
+    applyPoseCam(!camInit); camInit = true;
+    pip.visible = pz.pip;
+    if(pz.pip){
+      pip.position.set(pz.pipPos[0], pz.pipPos[1], pz.pipPos[2]);
+      pip.rotation.y = pz.pipRotY;
+      pipHead.rotation.x = pz.headTilt;
+    }
+    groups.wings.visible = !!pz.wings;
+    groups.mud.visible = !!pz.mud;
+    groups.friends.visible = !!pz.friends;
+    for(var i=0;i<birds.length;i++) birds[i].visible = !!pz.birds;
+    balloonGrp.visible = pz.balloon > 0;
+    if(pz.balloon === 1){ balloonGrp.position.set(2.2, 0, 0.8); }
+    else if(pz.balloon === 2){
+      balloonGrp.position.set(0, 1.5, -0.6);
+      pip.visible = true;
+      pip.position.set(0, 1.5, -0.6);
+      pip.rotation.y = 0;
+      pipHead.rotation.x = -0.15;
+    }
+    groups.rainbow.visible = !!pz.rainbow;
+    if(pz.rainbow){ pipArmR.rotation.z = -2.4; }
+    else { pipArmR.rotation.z = 0; }
+  }
+
+  function sizeGL(){
+    if(!renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  if('ResizeObserver' in window){ try{ new ResizeObserver(sizeGL).observe(viewport); }catch(e){ window.addEventListener('resize', sizeGL); } }
+  else { window.addEventListener('resize', sizeGL); }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    if(document.hidden){ try{ clock.getDelta(); }catch(e){} return; }
+    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    if(rotateOn && !reduceMotion && !dragging){ tYaw += dt*0.1; }
+    yaw += (tYaw-yaw)*0.12; pitch += (tPitch-pitch)*0.12; radius += (tRadius-radius)*0.18;
+    if(tTarget) target.lerp(tTarget, 0.12);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    camera.position.set(target.x + radius*cp*Math.sin(yaw), target.y + radius*sp, target.z + radius*cp*Math.cos(yaw));
+    camera.lookAt(target);
+    if(!reduceMotion){
+      for(var bi=0; bi<birds.length; bi++){
+        var b = birds[bi];
+        if(!b.visible) continue;
+        var a = t*0.5 + b.userData.ph;
+        b.position.x = b.userData.cx + Math.cos(a)*b.userData.r;
+        b.position.z = b.userData.cz + Math.sin(a)*b.userData.r*0.6;
+        b.position.y = b.userData.cy + Math.sin(t*2+b.userData.ph)*0.15;
+        b.rotation.y = -a;
+        for(var wi=0; wi<b.userData.wings.length; wi++){
+          b.userData.wings[wi].rotation.x = (wi===0?1:-1)*(0.3+Math.sin(t*14+b.userData.ph)*0.55);
+        }
+      }
+      if(balloonGrp.visible){ balloonGrp.position.y += Math.sin(t*1.4)*dt*0.12; }
+      if(groups.friends.visible && groups.friends.userData.tail){
+        groups.friends.userData.tail.rotation.x = Math.sin(t*9)*0.35;
+      }
+      if(confetti){
+        var arr = confetti.geometry.attributes.position.array;
+        var live = false;
+        for(var ci=0; ci<confettiVel.length; ci++){
+          if(arr[ci*3+1] < -0.5) continue;
+          live = true;
+          var vv = confettiVel[ci];
+          arr[ci*3] += vv.x*dt; arr[ci*3+1] -= vv.y*dt; arr[ci*3+2] += vv.z*dt;
+        }
+        if(live) confetti.geometry.attributes.position.needsUpdate = true;
+      }
+    }
+    renderer.render(scene, camera);
+    if(first){ first=false; document.getElementById('loader').classList.add('done'); }
+  }
+
+  function confettiBurst(){
+    if(!confetti) return;
+    var arr = confetti.geometry.attributes.position.array;
+    for(var i=0, n=window.Cheer ? window.Cheer.some(confettiVel.length) : confettiVel.length;i<n;i++){
+      arr[i*3] = (Math.random()-0.5)*1.5;
+      arr[i*3+1] = 2.2+Math.random()*1.2;
+      arr[i*3+2] = (Math.random()-0.5)*1.5;
+      confettiVel[i] = {x:(Math.random()-0.5)*2.4, y:1.2+Math.random()*2.2, z:(Math.random()-0.5)*2.4};
+    }
+    confetti.geometry.attributes.position.needsUpdate = true;
+    try{
+      if(window.AudioContext || window.webkitAudioContext){
+        var AC = new (window.AudioContext||window.webkitAudioContext)();
+        var notes = [523,659,784,1046];
+        var t0 = AC.currentTime;
+        notes.forEach(function(f, ni){
+          var oo = AC.createOscillator(), gg = AC.createGain();
+          oo.type = 'triangle'; oo.frequency.value = f;
+          gg.gain.setValueAtTime(0.0001, t0+ni*0.12);
+          gg.gain.exponentialRampToValueAtTime(0.12, t0+ni*0.12+0.02);
+          gg.gain.exponentialRampToValueAtTime(0.0001, t0+ni*0.12+0.3);
+          oo.connect(gg); gg.connect(AC.destination);
+          oo.start(t0+ni*0.12); oo.stop(t0+ni*0.12+0.35);
+        });
+      }
+    }catch(e){}
+  }
+
+  var rotateBtn = document.getElementById('rotateBtn');
+  rotateBtn.classList.toggle('on', rotateOn);
+  rotateBtn.setAttribute('aria-pressed', rotateOn ? 'true':'false');
+  rotateBtn.addEventListener('click', function(){ rotateOn = reduceMotion ? false : !rotateOn; rotateBtn.classList.toggle('on',rotateOn); rotateBtn.setAttribute('aria-pressed',rotateOn?'true':'false'); });
+
+  renderPage();
+  if(typeof THREE !== 'undefined'){ try{ initGL(); }catch(e){ fail('3D diagram failed to start: '+e.message+'. The story below is complete without it.'); } }
+  else { try{ document.getElementById('loader').classList.add('done'); }catch(e){} }
+})();
+</script>
+</body>
+</html>

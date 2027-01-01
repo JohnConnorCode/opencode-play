@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d060b">
+<meta name="description" content="Survival Field Series — 11 Heat. A calm, step-by-step field manual with an annotated 3D diagram.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥵</text></svg>">
+<meta property="og:title" content="Survival Field Series — 11 Heat">
+<meta property="og:description" content="Beat dehydration and heat illness before they escalate. Six steps, annotated 3D diagram, printable checklist.">
+<meta property="og:type" content="article">
+<title>Survival Field Series — 11 Heat</title>
+<style>
+  :root{
+    --accent:#e0639a; --bg:#0d060b; --panel:#120a11; --card:#140c13;
+    --line:rgba(255,255,255,.11); --text:#f6ebf2; --body:#d9c9d4; --dim:#a3909e;
+    --amber-bg:rgba(255,176,58,.09); --amber-line:rgba(255,176,58,.4);
+    --red-bg:rgba(255,90,70,.09); --red-line:rgba(255,90,70,.42);
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    color:var(--text);
+    font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    background:radial-gradient(1000px 600px at 50% -80px,#2c0f22 0%,var(--bg) 60%);
+    min-height:100dvh;
+  }
+  /* Only header is sticky. Only loader/err are fixed. Nothing else overlaps by construction. */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(13,6,11,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+  .brand h1{font-size:15px;letter-spacing:.14em;font-weight:800}
+  .brand h1 span{color:var(--accent)}
+  .brand p{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-top:2px}
+  nav.series{display:flex;gap:6px;flex-wrap:wrap}
+  nav.series a{
+    color:var(--dim);font-size:12px;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  nav.series a:hover{color:var(--text);border-color:var(--accent)}
+  nav.series a.active{color:#2a0a1a;background:var(--accent);border-color:var(--accent);font-weight:800}
+  main.wrap{display:block;padding-bottom:56px}
+  .lede{padding:26px 0 18px;max-width:72ch}
+  .lede .kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:800}
+  .lede h2{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.01em}
+  .lede p{color:var(--body);font-size:16.5px;max-width:68ch}
+  .safety-top{
+    margin:16px 0 0;padding:11px 14px;border-radius:12px;font-size:13.5px;
+    background:var(--red-bg);border:1px solid var(--red-line);color:#ffd9cd;max-width:72ch;
+  }
+  .layout{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:22px;
+    margin-top:20px;align-items:start;
+  }
+  /* Diagram */
+  .diagram{position:sticky;top:76px}
+  .viewport{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:radial-gradient(600px 380px at 50% 30%,#33162a 0%,#150b13 65%,#0a0509 100%);
+    height:66vh;min-height:420px;
+  }
+  .viewport canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .viewport canvas:active{cursor:grabbing}
+  .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .tag{
+    position:absolute;transform:translate(-50%,-130%);white-space:nowrap;
+    font-size:12px;font-weight:600;color:#f9ecf3;background:rgba(13,6,11,.85);
+    border:1px solid rgba(224,99,154,.55);border-radius:999px;padding:4px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .tag::after{
+    content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;
+    background:rgba(224,99,154,.65);
+  }
+  .tag.bad{border-color:rgba(255,110,90,.6);color:#ffd9cd}
+  .tag.bad::after{background:rgba(255,110,90,.6)}
+  .viewbar{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;
+  }
+  .viewbar button,.stepnav button,.gb-toggle button{
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;
+  }
+  .viewbar button:hover,.stepnav button:hover,.gb-toggle button:hover{border-color:var(--accent)}
+  .viewbar button.on{background:var(--accent);border-color:var(--accent);color:#2a0a1a;font-weight:800}
+  .viewbar .note{font-size:12px;color:var(--dim)}
+  .gb-toggle{display:none;gap:8px;margin-top:10px}
+  .gb-toggle.show{display:flex}
+  .gb-toggle button.on{border-color:var(--accent);background:rgba(224,99,154,.14)}
+  /* Lesson */
+  .lesson{min-width:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--accent);color:#0b0b0b}
+  .viewbar button,.stepnav button,.gb-toggle button{transition:border-color .18s,background .18s,transform .12s}
+  .viewbar button:active,.stepnav button:active,.gb-toggle button:active{transform:scale(.97)}
+  button:disabled{opacity:.38;cursor:default}
+  ol.steps{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  ol.steps li button{
+    width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    color:var(--text);cursor:pointer;min-height:56px;font-size:14.5px;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  ol.steps li button:hover{border-color:var(--accent)}
+  ol.steps li.current button{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 24px rgba(224,99,154,.12)}
+  ol.steps .n{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:13px;font-weight:800;border:1px solid var(--line);color:var(--dim);margin-top:1px;
+  }
+  ol.steps li.current .n{background:var(--accent);border-color:var(--accent);color:#2a0a1a}
+  ol.steps b{display:block;font-size:14.5px}
+  ol.steps small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+  .progress{height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;width:16.6%;background:var(--accent);border-radius:2px;transition:width .35s cubic-bezier(.2,0,0,1)}
+  article.card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+  }
+  article.card .kicker{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+  article.card h3{font-size:22px;margin:6px 0 8px;line-height:1.25}
+  article.card p{color:var(--body);font-size:15.5px}
+  article.card h4{font-size:12px;letter-spacing:.16em;color:var(--dim);margin:16px 0 8px}
+  article.card ol.how{margin-left:20px;color:var(--body);font-size:15px;display:flex;flex-direction:column;gap:6px}
+  article.card ul.look{margin:8px 0 0 18px;color:var(--body);font-size:14.5px;display:flex;flex-direction:column;gap:5px}
+  .mistake{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffe3b8}
+  .danger{margin-top:10px;background:var(--red-bg);border:1px solid var(--red-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffd9cd}
+  .stepnav{display:flex;gap:8px;margin-top:16px}
+  .stepnav button{flex:1}
+  .stepnav #prevBtn{opacity:.85}
+  .checklist{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .chead h3{font-size:17px}
+  .chead .count{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .checklist p{font-size:13.5px;color:var(--dim);margin:6px 0 10px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:14.5px;color:var(--body);cursor:pointer}
+  .checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+  .mini{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:5px 10px;cursor:pointer;min-height:32px}
+  .mini:hover{color:var(--text);border-color:var(--accent)}
+  footer.page{margin-top:22px;color:var(--dim);font-size:13px;max-width:72ch}
+  footer.page a{color:var(--accent)}
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .pager a{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:rgba(255,255,255,.02);transition:border-color .18s}
+  .pager a:hover{border-color:var(--accent)}
+  .pager small{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim)}
+  .pager b{font-size:14px}
+  .print-all{display:none}
+  .figcap{position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.32) 100%)}
+  .tag{backdrop-filter:blur(6px)}
+  #loader{position:fixed;inset:0;z-index:60;background:#0d060b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .4s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .bar{width:200px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #loader .bar i{display:block;height:100%;width:40%;background:var(--accent);animation:load 1.1s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+  #loader p{font-size:10px;letter-spacing:.4em;color:var(--dim)}
+  #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
+  @media(max-width:899px){
+    .layout{grid-template-columns:1fr}
+    .diagram{position:static}
+    .viewport{height:38vh;min-height:300px}
+    .lede{padding:20px 0 12px}
+    .wrap{padding:0 14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  @media print{
+    header.site,.diagram,.viewbar,.gb-toggle,.stepnav,.pager,.progress,.figcap,#loader{display:none}
+    body{background:#fff;color:#111}
+    article.card,.checklist{border:1px solid #999;background:#fff}
+    .print-all{display:block}
+    .print-all ol{margin:8px 0 0 20px;font-size:12px;color:#111}
+    .print-all li{margin-bottom:6px}
+    .print-all h3{font-size:15px;margin-bottom:4px}
+  }
+</style>
+<link rel="stylesheet" href="adventures.css">
+<script src="adventures.js" defer></script>
+<link rel="stylesheet" href="way-home.css">
+</head>
+<body data-adventure-page="survival-heat">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+<div id="loader" role="status" aria-label="Loading"><div class="bar"><i></i></div><p>PREPARING FIELD GUIDE</p></div>
+
+<header class="site adventure-header"><div class="wrap hbar"><h1 class="adventure-sr-only">Survival field series</h1></div></header>
+
+<main class="wrap">
+  <section class="lede">
+    <div class="kicker">11 · HEAT — HYDRATION, SHADE, AND THE STROKE LINE</div>
+    <h2>Heat illness gives warnings. Read them early.</h2>
+    <p>Read top to bottom. Staying functional in heat is a system too: water plus salt before thirst, midday rest, loose cover, and knowing exactly where exhaustion ends and heat stroke begins. Each step's diagram shows exactly what the text describes.</p>
+    <div class="safety-top"><strong>First:</strong> hot, dry, confused skin — or any collapse in heat — is heat stroke until proven otherwise: call for rescue immediately and cool aggressively. This is the one heat emergency you never wait out.</div>
+  </section>
+
+  <div class="layout">
+    <section class="diagram" aria-label="Annotated 3D diagram">
+      <div class="viewport" id="viewport">
+        <div class="labels" id="labels"></div>
+        <div class="figcap" id="figcap"></div>
+      </div>
+      <div class="viewbar">
+        <button id="labelsBtn" class="on" aria-pressed="true">Labels on</button>
+        <button id="rotateBtn" class="on" aria-pressed="true">Rotate on</button>
+        <button id="resetBtn">Reset view</button>
+        <span class="note">Drag to look · scroll to zoom</span>
+      </div>
+      <div class="gb-toggle" id="gbToggle" role="group" aria-label="Compare heat exhaustion versus heat stroke response">
+        <button id="goodBtn" class="on">Good: cool + call early</button>
+        <button id="badBtn">Bad: push on, wait and see</button>
+      </div>
+    </section>
+
+    <section class="lesson" aria-label="Lesson">
+      <div class="progress" aria-hidden="true"><i id="progfill"></i></div>
+      <ol class="steps" id="stepList"></ol>
+      <article class="card" id="lesson" aria-live="polite"></article>
+      <div class="stepnav">
+        <button id="prevBtn">← Back</button>
+        <button id="nextBtn">Next step →</button>
+      </div>
+
+      <section class="checklist" aria-label="Field checklist">
+        <div class="chead"><h3>Field checklist</h3><span class="count" id="checkCount"></span></div>
+        <p>Tick each item when true on the ground, not on screen. <button class="mini" id="checkReset" type="button">Reset ticks</button></p>
+        <label><input type="checkbox" data-c="c0"> Drinking on schedule with salt and food, urine pale yellow</label>
+        <label><input type="checkbox" data-c="c1"> Hard effort moved to dawn/dusk, midday in shade</label>
+        <label><input type="checkbox" data-c="c2"> Loose light cover on skin, wide hat, sunscreen applied</label>
+        <label><input type="checkbox" data-c="c3"> Whole party knows exhaustion vs stroke signs cold</label>
+        <label><input type="checkbox" data-c="c4"> Cooling kit staged: water, shade, fan or breeze</label>
+        <label><input type="checkbox" data-c="c5"> Car never holds kids/pets; extra gallons aboard; plan shared</label>
+      </section>
+
+      <footer class="page">
+        Principles, not certification — heat illness first aid is worth a hands-on course. In a real emergency call your local emergency number first when any signal is possible. Part of the <a href="survival.html">Survival Field Series</a>: <a href="survival.html">01 Fire</a> · <a href="survival-shelter.html">02 Shelter</a> · <a href="survival-water.html">03 Water</a> · <a href="survival-food.html">04 Food</a> · <a href="survival-tire.html">05 Tire</a> · <a href="survival-fracture.html">06 Fracture</a> · <a href="survival-navigate.html">07 Navigate</a> · <a href="survival-knots.html">08 Knots</a> · <a href="survival-signal.html">09 Signal</a> · <a href="survival-cold.html">10 Cold</a>.
+      </footer>
+      <nav class="pager" aria-label="More field guides">
+        <a href="survival-cold.html"><small>10 ·</small><b>Cold</b><br>Beat hypothermia</a>
+        <a href="survival-bleed.html"><small>NEXT GUIDE →</small><b>12 · Bleed</b><br>Stop severe bleeding fast</a>
+      </nav>
+      <div class="print-all" id="printAll" aria-hidden="true"></div>
+    </section>
+  </div>
+</main>
+
+<div id="err"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var errBox = document.getElementById('err');
+  function fail(m){ errBox.style.display='block'; errBox.textContent=m; }
+  if (typeof THREE === 'undefined'){ fail('3D library failed to load. The written guide below still works — reconnect and reload for the diagram.'); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  var reduceMotion = false;
+  try{ reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  /* ---------- lesson content ---------- */
+  var STEPS = [
+    { title:'Drink before thirst, salt with water',
+      sub:'Schedule sips; pair every liter with salt and food.',
+      what:'Thirst lags an hour behind need, and plain water alone can dilute blood sodium on long hot efforts. Drink steadily, eat salty food, and judge by pale-yellow urine — not by thirst.',
+      how:['Start hydrated: drink well before the hot part of the day.','Sip on a schedule — roughly a mouthful every 15–20 minutes of effort.','Pair water with salty food or electrolytes; never water-only fasting in heat.','Watch urine: pale yellow is the target, dark means drink now.'],
+      look:['Bottle always in hand, not in the pack','Salty food eaten alongside every big drink'],
+      mistake:'Gulping a liter at lunch after ignoring water all morning. Steady beats binges.',
+      safety:'Confusion plus heavy sweating can also mean low sodium — rest, salt, and sip, and evacuate if it worsens.' },
+    { title:'Move at dawn and dusk, rest at noon',
+      sub:'Let the siesta do the heavy lifting.',
+      what:'Midday sun roughly doubles heat load versus morning or evening. Shift hard miles to the cool edges of the day and spend 11–3 resting in real shade with airflow.',
+      how:['Plan big climbs and carries for first light or last light.','Scout the day\u2019s shade at dawn — trees, rock overhangs, north faces.','Rest flat in moving air; even light breeze multiplies cooling.','Resume only when shadows lengthen and the edge comes off.'],
+      look:['Camp quiet and shaded through midday','Miles banked early, not chased at noon'],
+      mistake:'"Beating the heat" by rushing at 1 p.m. Speed in midday sun is how rescues start.',
+      safety:'If anyone stops sweating while still hot, skip the schedule — that is step 4, now.' },
+    { title:'Cover skin loosely and lightly',
+      sub:'Light colors, loose fit, wide hat.',
+      what:'Covered skin sweats more efficiently, blocks burning UV, and loses less water to direct sun than bare skin — provided the cover is loose, light, and ventilated.',
+      how:['Wear loose, light-colored, long sleeves and legs in open sun.','Add a wide-brim hat plus sunglasses; shade eyes and neck.','Apply sunscreen to what stays exposed; reapply with sweat.','Vent on climbs, cover on ridges — adjust like layers in winter.'],
+      look:['Flowing light cloth, skin shaded but air moving','Hat brim shading face and neck'],
+      mistake:'Stripping to shorts for a breeze and gaining sunburn plus faster dehydration.',
+      safety:'Sunburned skin sweats poorly — a bad burn is a heat-illness accelerator, not just pain.' },
+    { title:'Know exhaustion versus stroke',
+      sub:'Sweaty + dizzy rests. Hot + confused calls.',
+      what:'Heat exhaustion (heavy sweat, weakness, nausea, headache) answers to rest, shade, and fluids. Heat stroke (hot dry skin, confusion, slurred speech, collapse, seizure) is organ damage in progress — call for rescue and cool aggressively at once.',
+      how:['Screen the party hourly in heat: skin, sweat, speech, balance.','Exhaustion: shade, lie flat, sip salty fluids, cool skin, reassess in 30 minutes.','Stroke signs — confusion, hot/dry skin, fainting, seizure: call rescue now.','While waiting: shade, strip excess clothing, douse and fan continuously.'],
+      look:['Exhaustion resting flat in shade with fluids','Stroke getting water, air, and a rescue call together'],
+      mistake:'Telling a confused, hot-skinned hiker to walk it off. Compare Good vs Bad in the diagram.',
+      safety:'Never leave a suspected stroke victim alone, and never give fluids to someone who cannot swallow safely.' },
+    { title:'Cool the core: water, air, pulse points',
+      sub:'Neck, armpits, groin — plus moving air.',
+      what:'Blood runs close to the surface at the neck, armpits, and groin — wet cloths there plus airflow pull core temperature down fastest with the least water.',
+      how:['Soak a bandana or shirt and drape neck, armpits, and groin.','Fan steadily — hand fan, hat, or any breeze multiplied across wet skin.','Mist or drizzle water rather than dumping the supply at once.','Recheck temperature signs every 15 minutes; keep cooling until clearly improving.'],
+      look:['Wet wraps on pulse points, air moving over them','Steady improvement logged, not assumed'],
+      mistake:'One splash and done. Evaporative cooling needs re-wetting as cloths dry.',
+      safety:'Ice baths are a trained-responder tool — in the field, steady water-plus-air beats shock immersion.' },
+    { title:'Cars kill in minutes — plan like it',
+      sub:'Never occupants inside; gallons aboard; plan shared.',
+      what:'A parked car in sun passes lethal interior temperatures in under half an hour, windows cracked or not. Treat the vehicle as a furnace: nobody stays inside, and water rides in gallons.',
+      how:['Never leave kids, elders, or pets in a parked car — not for a minute.','Carry extra gallons, not bottles, on any desert or remote leg.','Share the route, return time, and no-contact trigger before leaving pavement.','Break down in heat: shade the car, stay with it, signal in threes.'],
+      look:['Everyone out, car ventilated, water staged in shade','Plan-holder briefed with times and trigger'],
+      mistake:'"Just five minutes" with the windows cracked. Interiors gain tens of degrees that fast.',
+      safety:'A child or pet already in distress in a hot car justifies immediate action — call emergency services at once.' }
+  ];
+
+  /* ---------- step state (resume only, no scores) ---------- */
+  var step = 0, showBad = false, labelsOn = true, rotateOn = !reduceMotion;
+  try{ step = clamp(parseInt(localStorage.getItem('surv-heat-step')||'0',10)||0, 0, STEPS.length-1); }catch(e){ step = 0; }
+  function persistStep(){ try{ localStorage.setItem('surv-heat-step', String(step)); }catch(e){} }
+  try{
+    var saved = JSON.parse(localStorage.getItem('surv-heat-check')||'[]')||[];
+    saved.forEach(function(k){ var el = document.querySelector('input[data-c="'+k+'"]'); if(el) el.checked = true; });
+  }catch(e){}
+  function updateCount(){
+    try{
+      var boxes = document.querySelectorAll('.checklist input');
+      var n = document.querySelectorAll('.checklist input:checked').length;
+      document.getElementById('checkCount').textContent = n + ' / ' + boxes.length;
+    }catch(e){}
+  }
+  document.querySelectorAll('.checklist input').forEach(function(el){
+    el.addEventListener('change', function(){
+      try{
+        var cur = [];
+        document.querySelectorAll('.checklist input:checked').forEach(function(x){ cur.push(x.getAttribute('data-c')); });
+        localStorage.setItem('surv-heat-check', JSON.stringify(cur));
+      }catch(e){}
+      updateCount();
+    });
+  });
+  document.getElementById('checkReset').addEventListener('click', function(){
+    try{
+      document.querySelectorAll('.checklist input').forEach(function(x){ x.checked = false; });
+      localStorage.setItem('surv-heat-check', JSON.stringify([]));
+    }catch(e){}
+    updateCount();
+  });
+  updateCount();
+
+  var stepList = document.getElementById('stepList');
+  var lesson = document.getElementById('lesson');
+  var gbToggle = document.getElementById('gbToggle');
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderList(){
+    stepList.innerHTML = '';
+    STEPS.forEach(function(s,i){
+      var li = document.createElement('li');
+      if(i===step) li.className='current';
+      var b = document.createElement('button');
+      b.setAttribute('aria-current', i===step ? 'step' : 'false');
+      b.innerHTML = '<span class="n">'+(i+1)+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span>';
+      b.addEventListener('click', function(){ setStep(i); });
+      li.appendChild(b); stepList.appendChild(li);
+    });
+  }
+  function renderLesson(){
+    var s = STEPS[step];
+    lesson.innerHTML =
+      '<div class="kicker">STEP '+(step+1)+' OF 6</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.what)+'</p>'+
+      '<h4>HOW</h4><ol class="how">'+s.how.map(function(h){return '<li>'+esc(h)+'</li>';}).join('')+'</ol>'+
+      '<h4>WHAT GOOD LOOKS LIKE</h4><ul class="look">'+s.look.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>'+
+      '<div class="mistake"><strong>Common mistake.</strong> '+esc(s.mistake)+'</div>'+
+      '<div class="danger"><strong>Safety.</strong> '+esc(s.safety)+'</div>';
+    gbToggle.classList.toggle('show', step===3);
+    document.getElementById('prevBtn').disabled = (step===0);
+    document.getElementById('nextBtn').textContent = (step===STEPS.length-1) ? 'Back to top ↑' : 'Next step →';
+    document.getElementById('progfill').style.width = ((step+1)/STEPS.length*100)+'%';
+    document.getElementById('figcap').textContent = 'Fig. '+(step+1)+' — '+s.title;
+  }
+  function setStep(i){ step = clamp(i,0,STEPS.length-1); persistStep(); renderList(); renderLesson(); updatePose(); try{ history.replaceState(null,'','#step-'+(step+1)); }catch(e){} }
+
+  document.getElementById('prevBtn').addEventListener('click', function(){ setStep(step-1); scrollLessonTop(); });
+  window.addEventListener('keydown', function(e){
+    if(e.defaultPrevented) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if(e.key==='ArrowRight'){ setStep(Math.min(step+1,STEPS.length-1)); scrollLessonTop(); }
+    else if(e.key==='ArrowLeft'){ setStep(Math.max(step-1,0)); scrollLessonTop(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(step===STEPS.length-1){ setStep(0); } else { setStep(step+1); } scrollLessonTop();
+  });
+  function scrollLessonTop(){
+    try{
+      if(window.innerWidth < 900){ document.getElementById('lesson').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'}); }
+    }catch(e){}
+  }
+  document.getElementById('goodBtn').addEventListener('click', function(){ showBad=false; syncGB(); updatePose(); });
+  document.getElementById('badBtn').addEventListener('click', function(){ showBad=true; syncGB(); updatePose(); });
+  function syncGB(){
+    document.getElementById('goodBtn').classList.toggle('on', !showBad);
+    document.getElementById('badBtn').classList.toggle('on', showBad);
+  }
+  syncGB();
+  try{ var hm = location.hash.match(/#step-(\d)/); if(hm){ setStep(clamp(parseInt(hm[1],10)-1,0,STEPS.length-1)); } }catch(e){}
+
+  var labelsBtn = document.getElementById('labelsBtn');
+  var rotateBtn = document.getElementById('rotateBtn');
+  labelsBtn.classList.toggle('on', labelsOn);
+  rotateBtn.classList.toggle('on', rotateOn);
+  labelsBtn.setAttribute('aria-pressed', labelsOn ? 'true':'false');
+  rotateBtn.setAttribute('aria-pressed', rotateOn ? 'true':'false');
+  labelsBtn.addEventListener('click', function(){ labelsOn=!labelsOn; labelsBtn.classList.toggle('on',labelsOn); labelsBtn.setAttribute('aria-pressed',labelsOn?'true':'false'); document.getElementById('labels').style.display = labelsOn?'block':'none'; });
+  rotateBtn.addEventListener('click', function(){ rotateOn = reduceMotion ? false : !rotateOn; rotateBtn.classList.toggle('on',rotateOn); rotateBtn.setAttribute('aria-pressed',rotateOn?'true':'false'); });
+
+  /* ---------- 3D diagram: posed illustration, not a sim ---------- */
+  var viewport = document.getElementById('viewport');
+  var labelLayer = document.getElementById('labels');
+  var scene, camera, renderer, canvas;
+  var yaw=0.6, pitch=0.4, radius=6.0, tYaw=yaw, tPitch=pitch, tRadius=radius;
+  var target = null, tTarget = null, camInit = false;
+  var groups = {};
+  var clock = null, dragging=false, lx=0, ly=0, first=true;
+  var activeLabels = [];
+  var mistPts=null, mistSeed=null, fanBlades=null, heatSeed=null;
+
+  function radialTex(inner){
+    var c=document.createElement('canvas'); c.width=c.height=128;
+    var x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g; x.fillRect(0,0,128,128);
+    return new THREE.CanvasTexture(c);
+  }
+  function V(x,y,z){ return new THREE.Vector3(x,y,z); }
+
+  function initGL(){
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x120a12);
+    scene.fog = new THREE.FogExp2(0x120a12, 0.022);
+    camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
+    target = new THREE.Vector3(0, 0.6, 0);
+    tTarget = new THREE.Vector3(0, 0.6, 0);
+    renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    viewport.insertBefore(renderer.domElement, labelLayer);
+    canvas = renderer.domElement;
+    canvas.setAttribute('aria-label','3D diagram of the current heat-safety step');
+    sizeGL();
+
+    scene.add(new THREE.AmbientLight(0xa08fa0, 0.5));
+    scene.add(new THREE.HemisphereLight(0xf0d8e8, 0x141018, 0.42));
+    var sun = new THREE.DirectionalLight(0xfff0dd, 0.95);
+    sun.position.set(7,11,6); sun.castShadow = true;
+    sun.shadow.mapSize.width = 1024; sun.shadow.mapSize.height = 1024;
+    scene.add(sun);
+    /* hot rim light for legibility */
+    var rim = new THREE.DirectionalLight(0xe0639a, 0.35);
+    rim.position.set(-6,4,-7); scene.add(rim);
+
+    var woodMat = new THREE.MeshStandardMaterial({color:0x54341c, roughness:.92});
+    var rockMat = new THREE.MeshStandardMaterial({color:0x5a5a61, roughness:.95});
+    var darkSteel = new THREE.MeshStandardMaterial({color:0x2e3238, roughness:.5, metalness:.6});
+
+    /* sunbaked ground + shaded patch */
+    var ground = new THREE.Mesh(
+      new THREE.CircleGeometry(8.5, 64),
+      new THREE.MeshStandardMaterial({color:0x241a18, roughness:1})
+    );
+    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+    var shaded = new THREE.Mesh(
+      new THREE.CircleGeometry(3.2, 44),
+      new THREE.MeshStandardMaterial({color:0x1a2028, roughness:1})
+    );
+    shaded.rotation.x = -Math.PI/2; shaded.position.y = 0.012; shaded.receiveShadow = true;
+    groups.shaded = shaded; scene.add(shaded);
+
+    /* hydration station: jug + bottle + salt sachets + urine cups */
+    var hydro = new THREE.Group();
+    var jug = new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.46,1.1,16),
+      new THREE.MeshStandardMaterial({color:0x3f7fae, roughness:.4, transparent:true, opacity:.9}));
+    jug.position.set(-1.3, 0.55, 0); jug.castShadow = true; hydro.add(jug);
+    var jugCap = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.14,10), darkSteel);
+    jugCap.position.set(-1.3, 1.16, 0); hydro.add(jugCap);
+    var bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.62,12),
+      new THREE.MeshStandardMaterial({color:0x6fb9dd, roughness:.3, transparent:true, opacity:.9}));
+    bottle.position.set(-0.3, 0.31, 0.3); bottle.castShadow = true; hydro.add(bottle);
+    for(var sci=0; sci<2; sci++){
+      var sachet = new THREE.Mesh(new THREE.BoxGeometry(0.3,0.05,0.2),
+        new THREE.MeshStandardMaterial({color:0xe8e4da, roughness:.7}));
+      sachet.position.set(0.35+sci*0.4, 0.03, 0.55-sci*0.15); sachet.rotation.y = sci*0.5;
+      hydro.add(sachet);
+    }
+    var urineCols = [0xe8dc9a,0xd8b13a,0x8a5a1a];
+    for(var uci=0; uci<3; uci++){
+      var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.1,0.24,12),
+        new THREE.MeshStandardMaterial({color:urineCols[uci], roughness:.3}));
+      cup.position.set(1.15+uci*0.42, 0.12, -0.35); cup.castShadow = true; hydro.add(cup);
+    }
+    groups.hydro = hydro; scene.add(hydro);
+
+    /* timing: two suns (low dawn + high noon) + shade canopy */
+    var timing = new THREE.Group();
+    var canopy = new THREE.Mesh(new THREE.PlaneGeometry(3.4,2.2),
+      new THREE.MeshStandardMaterial({color:0x4a4438, roughness:1, side:THREE.DoubleSide}));
+    canopy.rotation.x = -Math.PI/2+0.22; canopy.position.set(0, 1.9, 0); canopy.castShadow = true; timing.add(canopy);
+    [[-1.5,-0.9],[1.5,-0.9],[-1.5,0.9],[1.5,0.9]].forEach(function(p){
+      var poleT = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,1.9,8), woodMat);
+      poleT.position.set(p[0], 0.95, p[1]); poleT.castShadow = true; timing.add(poleT);
+    });
+    var dawn = new THREE.Mesh(new THREE.SphereGeometry(0.28,14,12),
+      new THREE.MeshBasicMaterial({color:0xffb85a}));
+    dawn.position.set(-2.8, 0.7, -1.4); timing.add(dawn);
+    var noon = new THREE.Mesh(new THREE.SphereGeometry(0.34,14,12),
+      new THREE.MeshBasicMaterial({color:0xffe08a}));
+    noon.position.set(0.6, 2.9, -0.6); timing.add(noon);
+    var noonGlow = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,210,120,0.9)'), transparent:true, opacity:.7, blending:THREE.AdditiveBlending, depthWrite:false}));
+    noonGlow.scale.set(2.2,2.2,1); noonGlow.position.copy(noon.position); timing.add(noonGlow);
+    groups.timing = timing; scene.add(timing);
+
+    /* heat clothing: loose shirt + wide hat on a post */
+    var clothing = new THREE.Group();
+    var cpost = new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,1.9,10),
+      new THREE.MeshStandardMaterial({color:0x6a625a, roughness:.9}));
+    cpost.position.set(0, 0.95, 0); cpost.castShadow = true; clothing.add(cpost);
+    var shirt = new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.55,1.05,14,1,true),
+      new THREE.MeshStandardMaterial({color:0xe8e2d2, roughness:.95, side:THREE.DoubleSide}));
+    shirt.position.set(0, 1.25, 0); shirt.castShadow = true; clothing.add(shirt);
+    var brim = new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.52,0.05,20),
+      new THREE.MeshStandardMaterial({color:0xd8cba8, roughness:.9}));
+    brim.position.set(0, 1.98, 0); brim.castShadow = true; clothing.add(brim);
+    var crown = new THREE.Mesh(new THREE.SphereGeometry(0.24,14,10,0,Math.PI*2,0,Math.PI/2),
+      new THREE.MeshStandardMaterial({color:0xd8cba8, roughness:.9}));
+    crown.position.set(0, 2.0, 0); clothing.add(crown);
+    var shades = new THREE.Mesh(new THREE.BoxGeometry(0.34,0.1,0.05),
+      new THREE.MeshStandardMaterial({color:0x1a1c20, roughness:.3}));
+    shades.position.set(0, 1.78, 0.3); clothing.add(shades);
+    groups.clothing = clothing; scene.add(clothing);
+
+    /* exhaustion (resting kit) vs stroke (urgent kit) */
+    var okay = new THREE.Group();
+    var mat = new THREE.Mesh(new THREE.BoxGeometry(1.7,0.1,0.7),
+      new THREE.MeshStandardMaterial({color:0x3a5a48, roughness:1}));
+    mat.position.set(-0.6, 0.05, 0); mat.receiveShadow = true; okay.add(mat);
+    var restBottle = new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.55,12),
+      new THREE.MeshStandardMaterial({color:0x6fb9dd, roughness:.3, transparent:true, opacity:.9}));
+    restBottle.position.set(0.75, 0.28, 0.25); restBottle.castShadow = true; okay.add(restBottle);
+    var wetcloth = new THREE.Mesh(new THREE.BoxGeometry(0.5,0.06,0.3),
+      new THREE.MeshStandardMaterial({color:0x9ad0e8, roughness:1}));
+    wetcloth.position.set(0.15, 0.12, -0.35); okay.add(wetcloth);
+    groups.okay = okay; scene.add(okay);
+
+    var badG = new THREE.Group();
+    var lonePost = new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.16,1.7,10),
+      new THREE.MeshStandardMaterial({color:0x8a7f72, roughness:.9}));
+    lonePost.position.set(0, 0.85, 0); lonePost.rotation.z = 0.28; lonePost.castShadow = true; badG.add(lonePost);
+    var glare = new THREE.Mesh(new THREE.SphereGeometry(0.4,14,12),
+      new THREE.MeshBasicMaterial({color:0xffe08a}));
+    glare.position.set(0, 2.3, -0.8); badG.add(glare);
+    var badx1 = new THREE.Mesh(new THREE.BoxGeometry(1.2,0.09,0.05), new THREE.MeshBasicMaterial({color:0xe05a4a}));
+    var badx2 = badx1.clone();
+    badx1.rotation.z = 0.5; badx2.rotation.z = -0.5;
+    badx1.position.set(0, 1.1, 0.5); badx2.position.set(0, 1.1, 0.5);
+    badG.add(badx1); badG.add(badx2);
+    badG.visible = false; scene.add(badG);
+    groups.badG = badG;
+
+    /* core cooling: basin + cloths + fan */
+    var cooling = new THREE.Group();
+    var basin = new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.45,0.35,18),
+      new THREE.MeshStandardMaterial({color:0x4a6a8a, roughness:.6}));
+    basin.position.set(-0.8, 0.18, 0.2); basin.castShadow = true; cooling.add(basin);
+    var basinWater = new THREE.Mesh(new THREE.CircleGeometry(0.48,18),
+      new THREE.MeshStandardMaterial({color:0x4f8fb5, roughness:.2}));
+    basinWater.rotation.x = -Math.PI/2; basinWater.position.set(-0.8, 0.34, 0.2); cooling.add(basinWater);
+    for(var cci=0; cci<3; cci++){
+      var cloth = new THREE.Mesh(new THREE.BoxGeometry(0.4,0.04,0.25),
+        new THREE.MeshStandardMaterial({color:0x9ad0e8, roughness:1}));
+      cloth.position.set(0.35+cci*0.45, 0.03+cci*0.02, 0.5-cci*0.3);
+      cloth.rotation.y = cci*0.4; cooling.add(cloth);
+    }
+    var fanBase = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.09,0.9,8), darkSteel);
+    fanBase.position.set(1.5, 0.45, -0.6); cooling.add(fanBase);
+    fanBlades = new THREE.Group();
+    for(var fbi=0; fbi<3; fbi++){
+      var blade = new THREE.Mesh(new THREE.BoxGeometry(0.5,0.12,0.02),
+        new THREE.MeshStandardMaterial({color:0xb8c4cc, roughness:.5}));
+      blade.rotation.z = fbi*Math.PI*2/3;
+      var holder = new THREE.Group(); holder.add(blade);
+      blade.position.x = 0.28;
+      fanBlades.add(holder);
+    }
+    fanBlades.position.set(1.5, 1.05, -0.6);
+    fanBlades.rotation.y = -0.5;
+    cooling.add(fanBlades);
+    var MN=20, mgeo=new THREE.BufferGeometry(), mpos=new Float32Array(MN*3);
+    mistSeed = [];
+    for(var msi=0; msi<MN; msi++){ mpos[msi*3]=0.4+(Math.random()-0.5)*0.6; mpos[msi*3+1]=0.2+Math.random()*0.8; mpos[msi*3+2]=-0.3+(Math.random()-0.5)*0.6; mistSeed.push(0.4+Math.random()*0.8); }
+    mgeo.setAttribute('position', new THREE.BufferAttribute(mpos,3));
+    mistPts = new THREE.Points(mgeo, new THREE.PointsMaterial({color:0xcfe8ff, size:0.2, map:radialTex('rgba(255,255,255,0.85)'), transparent:true, opacity:.5, depthWrite:false}));
+    mistPts.frustumCulled = false; cooling.add(mistPts);
+    groups.cooling = cooling; scene.add(cooling);
+
+    /* parked car: body + cabin + wheels + shimmer + thermometer */
+    var carG = new THREE.Group();
+    var carBody = new THREE.Mesh(new THREE.BoxGeometry(3.0,0.55,1.4),
+      new THREE.MeshStandardMaterial({color:0x8a3030, roughness:.5, metalness:.3}));
+    carBody.position.set(0, 0.55, 0); carBody.castShadow = true; carG.add(carBody);
+    var cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6,0.5,1.2),
+      new THREE.MeshStandardMaterial({color:0x1c2126, roughness:.2, metalness:.4}));
+    cabin.position.set(-0.2, 1.05, 0); cabin.castShadow = true; carG.add(cabin);
+    [[-1.0,0.7],[1.0,0.7],[-1.0,-0.7],[1.0,-0.7]].forEach(function(p){
+      var wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.22,14),
+        new THREE.MeshStandardMaterial({color:0x141416, roughness:.9}));
+      wheel.rotation.x = Math.PI/2; wheel.position.set(p[0], 0.3, p[1]); carG.add(wheel);
+    });
+    var HN=24, hgeo=new THREE.BufferGeometry(), hpos=new Float32Array(HN*3);
+    heatSeed = [];
+    for(var hsi=0; hsi<HN; hsi++){ hpos[hsi*3]=(Math.random()-0.5)*2.6; hpos[hsi*3+1]=1.2+Math.random()*1.4; hpos[hsi*3+2]=(Math.random()-0.5)*1.2; heatSeed.push(0.4+Math.random()*0.8); }
+    hgeo.setAttribute('position', new THREE.BufferAttribute(hpos,3));
+    var heatPts = new THREE.Points(hgeo, new THREE.PointsMaterial({color:0xffb85a, size:0.3, map:radialTex('rgba(255,180,90,0.85)'), transparent:true, opacity:.4, depthWrite:false}));
+    heatPts.frustumCulled = false; carG.add(heatPts);
+    carG.userData.heatPts = heatPts;
+    var ctherm = new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,1.1,10),
+      new THREE.MeshStandardMaterial({color:0xdfe8ee, roughness:.3, transparent:true, opacity:.55}));
+    ctherm.position.set(2.2, 0.55, 0); carG.add(ctherm);
+    var cmerc = new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.7,8),
+      new THREE.MeshBasicMaterial({color:0xe05a4a}));
+    cmerc.position.set(2.2, 0.35, 0); carG.add(cmerc);
+    groups.carG = carG; scene.add(carG);
+
+    var ptrs = {}, pinchD0 = 0, pinchR0 = 0;
+    canvas.addEventListener('pointerdown', function(e){
+      ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(ptrs);
+      if(ids.length >= 2){
+        var pa = ptrs[ids[0]], pb = ptrs[ids[1]];
+        pinchD0 = Math.max(24, Math.hypot(pa.x-pb.x, pa.y-pb.y));
+        pinchR0 = tRadius;
+        dragging = false;
+      } else {
+        dragging=true; lx=e.clientX; ly=e.clientY;
+      }
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    function ptrEnd(e){
+      delete ptrs[e.pointerId];
+      if(Object.keys(ptrs).length < 2) pinchD0 = 0;
+      if(Object.keys(ptrs).length === 0) dragging = false;
+    }
+    canvas.addEventListener('pointerup', ptrEnd);
+    canvas.addEventListener('pointercancel', ptrEnd);
+    window.addEventListener('pointermove', function(e){
+      if(ptrs[e.pointerId]) ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var kk = Object.keys(ptrs);
+      if(kk.length >= 2 && pinchD0 > 0){
+        var qa = ptrs[kk[0]], qb = ptrs[kk[1]];
+        var dd = Math.max(24, Math.hypot(qa.x-qb.x, qa.y-qb.y));
+        tRadius = clamp(pinchR0 * pinchD0 / dd, 3.2, 26);
+        lx=e.clientX; ly=e.clientY;
+        return;
+      }
+      if(!dragging) return;
+      var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+      tYaw -= dx*0.0055; tPitch = clamp(tPitch + dy*0.004, 0.14, 1.3);
+    });
+    window.addEventListener('pointerup', function(){ dragging=false; });
+    canvas.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var wd = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1));
+      wd = clamp(wd, -160, 160);
+      tRadius = clamp(tRadius * Math.exp(wd * 0.0016), 3.2, 26);
+    }, {passive:false});
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      tYaw=0.6; tPitch=0.4; applyPoseCam(false);
+    });
+
+    clock = new THREE.Clock();
+    if(!reduceMotion){ radius = tRadius + 3.5; }
+    updatePose();
+    animate();
+  }
+
+  var POSES = [
+    {hydro:1, timing:0, clothing:0, okay:0, badG:0, cooling:0, carG:0, shaded:0,
+     cam:{t:[-0.2,0.5,0], r:6.0},
+     labels:[{p:[-1.3,1.3,0], t:'Drink on schedule'},{p:[0.5,0.3,0.5], t:'Salt + food with water'},{p:[1.6,0.4,-0.35], t:'Pale yellow is the goal'}]},
+    {hydro:0, timing:1, clothing:0, okay:0, badG:0, cooling:0, carG:0, shaded:1,
+     cam:{t:[0,1.2,-0.2], r:6.4},
+     labels:[{p:[-2.8,1.0,-1.4], t:'Travel dawn + dusk'},{p:[0.6,3.3,-0.6], t:'Rest the noon hours'},{p:[0,2.1,0], t:'Shade + airflow'}]},
+    {hydro:0, timing:0, clothing:1, okay:0, badG:0, cooling:0, carG:0, shaded:0,
+     cam:{t:[0,1.2,0], r:5.2},
+     labels:[{p:[0,2.3,0], t:'Wide hat, loose + light'},{p:[0,1.3,0.2], t:'Cover skin, vent heat'},{p:[0,1.8,0.35], t:'Eyes + neck shaded'}]},
+    {hydro:0, timing:0, clothing:0, okay:1, badG:0, cooling:0, carG:0, shaded:1,
+     cam:{t:[-0.1,0.4,0], r:5.4},
+     labels:[{p:[0.1,0.4,-0.35], t:'Flat, shaded, sipping'},{p:[0.75,0.6,0.25], t:'Reassess in 30 min'},{p:[-0.6,0.35,0], t:'Exhaustion rests here'}],
+     badLabels:[{p:[0,1.3,0.1], t:'Hot + confused = call now', bad:1},{p:[0,0.5,0.3], t:'Never walk it off', bad:1},{p:[0,0.15,0.6], t:'No fluids if unsafe swallow'}]},
+    {hydro:0, timing:0, clothing:0, okay:0, badG:0, cooling:1, carG:0, shaded:0,
+     cam:{t:[0.3,0.6,-0.1], r:5.6},
+     labels:[{p:[-0.8,0.6,0.2], t:'Neck, armpits, groin'},{p:[1.5,1.2,-0.6], t:'Fan + mist beats still air'},{p:[0.7,0.3,0.2], t:'Re-wet as cloths dry'}]},
+    {hydro:0, timing:0, clothing:0, okay:0, badG:0, cooling:0, carG:1, shaded:0,
+     cam:{t:[0,0.7,0], r:6.6},
+     labels:[{p:[0,1.5,0], t:'Nobody stays inside'},{p:[-1.1,0.5,0.9], t:'Gallons aboard, not bottles'},{p:[2.2,1.3,0], t:'Minutes turn lethal'}]}
+  ];
+
+  function setVis(obj, v){ if(obj) obj.visible = !!v; }
+  function applyPoseCam(snap){
+    var pz = POSES[step], c = pz.cam;
+    if(!c || !tTarget) return;
+    var narrow = viewport.clientWidth < viewport.clientHeight;
+    var rr = c.r * (narrow ? 1.32 : 1);
+    tTarget.set(c.t[0], c.t[1], c.t[2]);
+    tRadius = rr;
+    if(snap){ target.copy(tTarget); radius = rr + 2.5; }
+  }
+  function updatePose(){
+    if(!scene) return;
+    var pz = POSES[step];
+    applyPoseCam(!camInit); camInit = true;
+    var useBad = (step===3 && showBad);
+    setVis(groups.hydro, pz.hydro); setVis(groups.timing, pz.timing);
+    setVis(groups.clothing, pz.clothing); setVis(groups.okay, pz.okay && !useBad);
+    setVis(groups.badG, useBad);
+    setVis(groups.cooling, pz.cooling); setVis(groups.carG, pz.carG);
+    setVis(groups.shaded, pz.shaded);
+    rebuildLabels();
+  }
+
+  function rebuildLabels(){
+    labelLayer.innerHTML = '';
+    activeLabels = [];
+    if(!labelsOn || !scene) return;
+    var pz = POSES[step];
+    var list = (step===3 && showBad && pz.badLabels) ? pz.badLabels : pz.labels;
+    list.slice(0,3).forEach(function(L){
+      var el = document.createElement('div');
+      el.className = 'tag' + (L.bad ? ' bad' : ''); el.textContent = L.t;
+      labelLayer.appendChild(el);
+      activeLabels.push({el:el, v:new THREE.Vector3(L.p[0], L.p[1], L.p[2])});
+    });
+  }
+
+  var projV = null;
+  function projectLabels(){
+    if(!activeLabels.length || !renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var placed = [];
+    activeLabels.forEach(function(L){
+      if(!projV) projV = new THREE.Vector3();
+      projV.copy(L.v).project(camera);
+      L._x = (projV.x*0.5+0.5)*w; L._y = (-projV.y*0.5+0.5)*h;
+      L._behind = projV.z > 1;
+      placed.push(L);
+    });
+    /* de-collide: sort top-to-bottom, enforce min vertical gap so pills never stack */
+    placed.sort(function(a,b){ return a._y - b._y; });
+    var GAP = 30;
+    for(var i=1;i<placed.length;i++){
+      if(placed[i]._y < placed[i-1]._y + GAP) placed[i]._y = placed[i-1]._y + GAP;
+    }
+    placed.forEach(function(L){
+      L.el.style.display = L._behind ? 'none' : 'block';
+      L.el.style.left = L._x+'px'; L.el.style.top = L._y+'px';
+    });
+  }
+
+  function sizeGL(){
+    if(!renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  if('ResizeObserver' in window){ try{ new ResizeObserver(sizeGL).observe(viewport); }catch(e){ window.addEventListener('resize', sizeGL); } }
+  else { window.addEventListener('resize', sizeGL); }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    if(document.hidden){ try{ clock.getDelta(); }catch(e){} return; }
+    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    if(rotateOn && !reduceMotion && !dragging){ tYaw += dt*0.1; }
+    yaw += (tYaw-yaw)*0.12; pitch += (tPitch-pitch)*0.12; radius += (tRadius-radius)*0.18;
+    if(tTarget) target.lerp(tTarget, 0.12);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    camera.position.set(target.x + radius*cp*Math.sin(yaw), target.y + radius*sp, target.z + radius*cp*Math.cos(yaw));
+    camera.lookAt(target);
+    /* fan spin + mist drift + heat shimmer */
+    if(!reduceMotion){
+      try{
+        if(fanBlades && groups.cooling.visible){ fanBlades.rotation.z += dt*7; }
+      }catch(e){}
+      try{
+        if(mistPts && groups.cooling.visible){
+          var arr = mistPts.geometry.attributes.position.array;
+          for(var msi=0; msi<mistSeed.length; msi++){
+            arr[msi*3+1] += dt*(0.25+mistSeed[msi]*0.3);
+            arr[msi*3] += Math.sin(t*2+msi)*dt*0.06;
+            if(arr[msi*3+1] > 1.2){ arr[msi*3]=0.4+(Math.random()-0.5)*0.6; arr[msi*3+1]=0.2; arr[msi*3+2]=-0.3+(Math.random()-0.5)*0.6; }
+          }
+          mistPts.geometry.attributes.position.needsUpdate = true;
+        }
+      }catch(e){}
+      try{
+        var hg = groups.carG;
+        if(hg && hg.visible && hg.userData.heatPts){
+          var harr = hg.userData.heatPts.geometry.attributes.position.array;
+          for(var hsi=0; hsi<heatSeed.length; hsi++){
+            harr[hsi*3+1] += dt*(0.5+heatSeed[hsi]*0.6);
+            harr[hsi*3] += Math.sin(t*3+hsi)*dt*0.08;
+            if(harr[hsi*3+1] > 2.8){ harr[hsi*3]=(Math.random()-0.5)*2.6; harr[hsi*3+1]=1.2; harr[hsi*3+2]=(Math.random()-0.5)*1.2; }
+          }
+          hg.userData.heatPts.geometry.attributes.position.needsUpdate = true;
+        }
+      }catch(e){}
+    }
+    renderer.render(scene, camera);
+    projectLabels();
+    if(first){ first=false; document.getElementById('loader').classList.add('done'); }
+  }
+
+  renderList(); renderLesson();
+  try{
+    document.getElementById('printAll').innerHTML = '<h3>All six steps — print reference</h3><ol>' + STEPS.map(function(s){
+      return '<li><b>'+esc(s.title)+'.</b> '+esc(s.sub)+' ' + s.how.map(function(h){ return esc(h); }).join(' ');
+    }).join('') + '</ol>';
+  }catch(e){}
+  if(typeof THREE !== 'undefined'){ try{ initGL(); }catch(e){ fail('3D diagram failed to start: '+e.message+'. The written guide above is complete without it.'); } }
+  else { try{ document.getElementById('loader').classList.add('done'); }catch(e){} }
+})();
+</script>
+</body>
+</html>

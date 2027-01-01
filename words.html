@@ -1,1794 +1,444 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Aury's Word Rocket — a 3D spelling adventure. Tap floating letters, spell words, earn stars!">
-<meta name="theme-color" content="#0a0a1a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Word Rocket">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-<title>Aury's Word Rocket — 3D Spelling Adventure</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{ --accent:#ffcf3f; --accent2:#ff9f2e; --bg:#050512; --panel:rgba(12,16,32,.82);
-    --stroke:rgba(255,207,63,.28); --text:#f2f7ff; --dim:#9aa8c3; --good:#5cf08a;
-    --card-shadow:0 12px 40px rgba(0,0,0,.45); --font-display:'Baloo 2',Inter,-apple-system,'Segoe UI',Roboto,sans-serif; }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;overflow:hidden;background:radial-gradient(1100px 700px at 50% 14%,#1b1850 0%,#0a0a22 48%,#030309 100%);color:var(--text);font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none;height:100dvh}
-  #scene-container{position:fixed;inset:0}
-  #scene-container canvas{display:block;cursor:default;touch-action:none}
-  #vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,10,.55) 100%)}
-  #loader{position:fixed;inset:0;z-index:60;background:radial-gradient(800px 500px at 50% 30%,#15134a,#04040c);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .5s}
-  #loader.done{opacity:0;pointer-events:none}
-  #loader .rocket{font-size:54px;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 24px rgba(255,207,63,.4))}
-  #loader .bar{width:200px;height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
-  #loader .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;animation:load 1.1s ease-in-out infinite}
-  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
-  #loader p{font-family:var(--font-display);font-size:15px;letter-spacing:.3em;font-weight:800;background:linear-gradient(100deg,#ffe89a 20%,#ffffff 40%,#ffe89a 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.2s linear infinite}
-  @keyframes shine{to{background-position:200% center}}
-  #loader small{font-size:11px;letter-spacing:.18em;color:var(--dim)}
-  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(18px + env(safe-area-inset-top)) 22px 18px;pointer-events:none;gap:12px}
-  .brand h1{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:.06em;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.5)}
-  .brand h1 span{background:linear-gradient(180deg,#ffe89a,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,207,63,.5))}
-  .brand p{margin-top:6px;font-size:10px;letter-spacing:.26em;color:var(--dim);font-weight:600}
-  .brand .pilot{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#1a1000;background:linear-gradient(180deg,#ffe89a,var(--accent));padding:5px 12px;border-radius:999px;box-shadow:0 0 18px rgba(255,207,63,.45)}
-  .brand .rule{width:48px;height:3px;background:linear-gradient(90deg,var(--accent),transparent);margin-top:10px;border-radius:2px}
-  .brand nav{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
-  .brand a{pointer-events:auto;color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.06em;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:9px 14px;border-radius:999px;display:inline-flex;align-items:center;min-height:44px;transition:.18s}
-  .brand a:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
-  .brand a.active{color:#1a1000;background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:var(--accent);font-weight:800;box-shadow:0 0 14px rgba(255,207,63,.4)}
-  #chips{display:flex;gap:8px}
-  .chip{background:linear-gradient(180deg,rgba(20,26,52,.9),rgba(10,14,28,.85));border:1px solid var(--stroke);backdrop-filter:blur(12px);border-radius:14px;padding:8px 14px;font-size:16px;font-weight:800;min-width:86px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:var(--card-shadow)}
-  .chip small{display:block;font-size:9px;letter-spacing:.2em;color:var(--dim);font-weight:700;margin-bottom:2px}
-  .chip.hero{border-color:var(--accent);box-shadow:0 0 22px rgba(255,207,63,.25),var(--card-shadow)}
-  #panelToggle{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:11;border:1px solid var(--stroke);background:linear-gradient(180deg,rgba(30,34,64,.95),rgba(12,16,32,.9));backdrop-filter:blur(12px);color:var(--text);border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:var(--card-shadow);transition:.18s;font-family:Inter,sans-serif}
-  #panelToggle:hover{border-color:var(--accent);transform:translateY(-1px)}
-  #panel{position:fixed;top:92px;right:20px;z-index:11;width:272px;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(18,22,44,.92),rgba(10,13,28,.88));border:1px solid var(--stroke);backdrop-filter:blur(18px);border-radius:18px;padding:16px;scrollbar-width:thin;transition:transform .25s,opacity .25s;box-shadow:var(--card-shadow)}
-  #panel.hidden{transform:translateX(12px);opacity:0;pointer-events:none}
-  #panel h2{font-size:10px;letter-spacing:.28em;color:var(--dim);font-weight:700}
-  #panel .sec{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
-  .btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
-  #modePill{align-self:center;font-size:11px;font-weight:800;letter-spacing:.14em;color:#1a1000;background:linear-gradient(180deg,#ffe89a,var(--accent));border-radius:999px;padding:5px 14px;box-shadow:0 4px 14px rgba(255,207,63,.4);pointer-events:none}
-  .slot.shake{animation:slotshake .4s ease;border-color:#ff7a7a!important}
-  @keyframes slotshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
-  #modeBlurb{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.55;min-height:32px}
-  .btns.modes{grid-template-columns:1fr 1fr;gap:8px}
-  button.mode{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.15);box-shadow:0 3px 0 rgba(0,0,0,.35)}
-  button.mode .mi{font-size:26px;line-height:1.25}
-  button.mode .ml{font-size:11px;font-weight:800;letter-spacing:.1em;font-family:var(--font-display)}
-  button.mode.on{background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:#fff3c4;color:#1a1000;box-shadow:0 3px 0 rgba(120,70,0,.55),0 0 20px rgba(255,207,63,.5)}
-  button.mode:active{transform:scale(.96)}
-  .switches{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-  button.switch{position:relative;display:flex;align-items:center;padding:9px 10px 9px 48px;border-radius:12px;font-size:12px;text-align:left}
-  button.switch::before{content:'';position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:18px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);transition:.18s}
-  button.switch::after{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#8a93a8;transition:.18s}
-  button.switch.on{background:rgba(92,240,138,.08);border-color:rgba(92,240,138,.45);color:var(--text);box-shadow:none}
-  button.switch.on::before{background:rgba(92,240,138,.35);border-color:var(--good)}
-  button.switch.on::after{transform:translateY(-50%) translateX(12px);background:var(--good);box-shadow:0 0 8px rgba(92,240,138,.7)}
-  button{border:1px solid rgba(255,207,63,.22);background:rgba(255,207,63,.08);color:var(--text);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:600;cursor:pointer;transition:.16s;font-family:Inter,sans-serif;touch-action:manipulation}
-  button:hover{background:rgba(255,207,63,.2);transform:translateY(-1px)}
-  button:active{transform:translateY(0) scale(.98)}
-  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  button.on{background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:var(--accent);color:#1a1000;font-weight:800;box-shadow:0 4px 16px rgba(255,207,63,.35)}
-  #wordGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-  #wordGrid button{font-size:20px;padding:9px 2px;position:relative;border-radius:12px}
-  #wordGrid button.done{border-color:var(--good)}
-  #wordGrid button.done::after{content:'✓';position:absolute;top:2px;right:5px;font-size:10px;font-weight:800;color:var(--good)}
-  #wordCount{color:var(--accent);letter-spacing:.1em;font-size:10px}
-  #nameRow{display:flex;gap:6px;margin-top:10px}
-  #nameInput{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1px solid var(--stroke);border-radius:12px;color:var(--text);padding:10px 12px;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:Inter,sans-serif}
-  #nameInput:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-  /* clue dock */
-  #dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;width:min(94vw,660px)}
-  #clueWrap{background:rgba(8,10,24,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);border-radius:24px;padding:10px 22px;box-shadow:var(--card-shadow)}
-  #clue{font-size:60px;line-height:1;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));animation:bob 2.4s ease-in-out infinite;text-align:center}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  #clue.happy{animation:cheer .7s ease}
-  @keyframes cheer{0%{transform:scale(1)}30%{transform:scale(1.35) rotate(-8deg)}55%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1)}}
-  #clue.sad{animation:wiggle .5s ease}
-  @keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px) rotate(-6deg)}75%{transform:translateX(12px) rotate(6deg)}}
-  #clue.dance{animation:dance 1.7s ease}
-  @keyframes dance{0%,100%{transform:translateY(0) rotate(0) scale(1)}20%{transform:translateY(-26px) rotate(-10deg) scale(1.2)}40%{transform:translateY(0) rotate(10deg) scale(1.2)}60%{transform:translateY(-26px) rotate(-10deg) scale(1.25)}80%{transform:translateY(0) rotate(0) scale(1.1)}}
-  #slots{display:flex;gap:10px;pointer-events:none;flex-wrap:wrap;justify-content:center;min-height:70px;align-items:center}
-  .slot{width:58px;height:68px;border-radius:16px;border:2px dashed rgba(255,255,255,.32);background:rgba(0,0,0,.5);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;font-family:var(--font-display);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-  .slot.next{border-color:var(--accent);border-style:solid;box-shadow:0 0 18px rgba(255,207,63,.55),inset 0 0 12px rgba(255,207,63,.15);animation:pulse 1.2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-  .slot.filled{border-style:solid;border-color:var(--good);background:linear-gradient(180deg,rgba(24,80,44,.85),rgba(14,50,28,.85));animation:pop .35s ease;box-shadow:0 0 16px rgba(92,240,138,.35)}
-  .slot.word{width:auto;min-width:54px;padding:0 13px;font-size:21px;height:60px}
-  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-  #dockbtns{display:flex;gap:10px;pointer-events:auto}
-  #dockbtns button{font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-  #dockbtns #d-hear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
-  #dockbtns #d-say{background:linear-gradient(180deg,#ff7a7a,#d63a4a);border-color:#ffb3b3;color:#fff;font-weight:800;box-shadow:0 0 18px rgba(255,90,90,.45)}
-  #dockbtns #d-next{background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800}
-  #bigmsg{position:fixed;top:32%;left:50%;transform:translate(-50%,-46%) scale(.92);z-index:14;font-family:var(--font-display);font-size:clamp(42px,9vw,96px);font-weight:800;letter-spacing:.02em;opacity:0;pointer-events:none;text-shadow:0 0 32px var(--accent),0 4px 0 rgba(0,0,0,.45);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);text-align:center;white-space:nowrap;max-width:94vw}
-  #bigmsg.show{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,1.4,.4,1)}
-  #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:12;background:rgba(14,12,2,.92);border:1px solid var(--accent);backdrop-filter:blur(10px);padding:10px 20px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-  #toast.show{opacity:1}
-  #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:12px;font-size:13px}
-  /* ---- reading road map ---- */
-  #mapOverlay{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;background:rgba(2,3,10,.9);backdrop-filter:blur(8px)}
-  #mapOverlay.show{display:flex}
-  #mapCard{width:min(560px,94vw);max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#14122e,#0c0b20);border:1px solid var(--stroke);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
-  #mapHead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
-  #mapTitle{font-family:var(--font-display);font-size:19px;font-weight:800;letter-spacing:.06em}
-  #m-close{border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px}
-  #mapScroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 20px;scrollbar-width:thin}
-  #m-report{width:100%;margin-bottom:14px;background:linear-gradient(180deg,#ffe89a,var(--accent));border-color:var(--accent);color:#1a1000;font-weight:800;font-size:14px;padding:12px;border-radius:14px}
-  #mapScroll h2{font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:10px}
-  #mapScroll h2 small{letter-spacing:.05em;text-transform:none}
-  .sec{margin-bottom:18px}
-  #wotdCard{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;background:linear-gradient(160deg,rgba(255,207,63,.16),rgba(255,159,46,.07));border:2px dashed var(--accent);border-radius:16px;padding:14px 12px;margin-bottom:18px}
-  #wotdLabel{font-size:10px;letter-spacing:.3em;color:var(--accent)}
-  #wotdMain{font-size:30px;font-weight:900;letter-spacing:.08em}
-  #wotdMain #wotdEmoji{font-size:34px;margin-right:8px}
-  #wotdCard.done #wotdMain{color:#7dff9a}
-  #wotdCard button{margin-top:2px;background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800}
-  #crewShelf{display:flex;flex-wrap:wrap;gap:10px}
-  .crew{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;min-width:64px}
-  .crew .em{font-size:26px;line-height:1}
-  .crew .nm{font-size:9px;letter-spacing:.08em;color:var(--dim)}
-  .crew.egg{opacity:.45;filter:grayscale(.6)}
-  #mapPath{position:relative;display:flex;flex-direction:column;gap:8px}
-  .stop{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 12px;cursor:pointer;transition:.15s}
-  .stop:hover{border-color:var(--stroke)}
-  .stop .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:rgba(255,255,255,.1);color:var(--dim);flex:none}
-  .stop .em{font-size:24px;flex:none}
-  .stop .w{font-weight:800;letter-spacing:.14em;font-size:16px}
-  .stop .st{margin-left:auto;font-size:11px;color:var(--dim);letter-spacing:.08em;flex:none}
-  .stop.done{background:rgba(90,214,111,.1);border-color:rgba(90,214,111,.35)}
-  .stop.done .num{background:#5ad66f;color:#04220e}
-  .stop.done .st{color:#7dff9a}
-  .stop.next{border-color:var(--accent);background:rgba(255,207,63,.1);animation:stopPulse 1.4s ease-in-out infinite}
-  .stop.next .num{background:var(--accent);color:#1a1000}
-  @keyframes stopPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,207,63,.35)}50%{box-shadow:0 0 0 7px rgba(255,207,63,0)}}
-  .stop.locked{opacity:.45;cursor:default}
-  /* ---- tracing ---- */
-  #traceOverlay{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(2,3,10,.88);backdrop-filter:blur(6px)}
-  #traceOverlay.show{display:flex}
-  #traceCard{display:flex;flex-direction:column;gap:12px;align-items:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-  #traceTop{display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between}
-  #traceLbl{font-size:17px;font-weight:700;letter-spacing:.04em}
-  #t-close{border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px}
-  #traceBarWrap{width:100%;height:10px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden}
-  #traceBar{height:100%;width:0%;background:linear-gradient(90deg,#ffcf3f,#5ad66f);border-radius:999px;transition:width .15s}
-  #traceCanvas{background:#fffdf6;border-radius:20px;box-shadow:0 16px 50px rgba(0,0,0,.55);touch-action:none;cursor:crosshair;max-width:86vw;max-height:58vh;max-height:58dvh}
-  #traceBtns{display:flex;gap:10px}
-  #traceBtns button{padding:11px 18px;font-size:14px;border-radius:999px}
-  #traceBtns #t-next:not(:disabled){background:linear-gradient(180deg,#ffe89a,var(--accent));color:#1a1000;border-color:var(--accent);font-weight:800;box-shadow:0 4px 16px rgba(255,207,63,.4)}
-  #traceLbl{font-family:var(--font-display)}
-  #traceBtns button:disabled{opacity:.4;cursor:default}
-  #traceCard.flash #traceCanvas{animation:tflash .5s ease}
-  @keyframes tflash{0%{box-shadow:0 0 0 0 rgba(90,214,111,.9)}100%{box-shadow:0 0 0 40px rgba(90,214,111,0)}}
-  @media (prefers-reduced-motion:reduce){#clue,#loader .rocket,#loader .bar i,#loader p,.slot.next,.slot.filled,.slot.shake,.stop.next,#traceCard.flash #traceCanvas{animation:none!important}#bigmsg{transition:opacity .2s ease}}
-  #madefor{position:fixed;left:20px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--dim);background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px);pointer-events:none}
-  #madefor b{color:var(--accent)}
-  #progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:20;background:rgba(255,255,255,.08)}
-  #progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:0 99px 99px 0;box-shadow:0 0 12px rgba(255,207,63,.7);transition:width .5s ease}
-  body.ui-hidden header,body.ui-hidden #panel,body.ui-hidden #dock,body.ui-hidden #panelToggle,body.ui-hidden #madefor{display:none}
-  @media(max-width:720px){#panel{top:auto;bottom:158px;right:12px;width:226px;max-height:38vh;padding:12px}.slot{width:44px;height:54px;font-size:27px;border-radius:13px}#clue{font-size:48px}.chip{min-width:70px;padding:6px 10px}#madefor{display:none}.brand h1{font-size:19px}header{padding:calc(14px + env(safe-area-inset-top)) 14px 14px}#dockbtns button{padding:12px 18px;font-size:14px}#traceCanvas{max-height:46vh}#traceLbl{font-size:14px}#traceBtns button{padding:10px 14px;font-size:12px}#traceCard{padding:10px;gap:8px}nav a{padding:8px 12px;font-size:11px}.btns{grid-template-columns:1fr 1fr}#wordGrid{gap:4px}.chip{min-width:0;padding:6px 9px;font-size:13px}#chips{gap:6px}#bigmsg{white-space:normal;font-size:clamp(30px,8vw,54px);line-height:1.15}}
-  @media(max-width:380px){.btns{grid-template-columns:1fr}.btns.modes{grid-template-columns:1fr 1fr}#panel{width:200px;bottom:150px}#mapCard{max-height:92vh}#wotdMain{font-size:24px}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 14px;font-size:12px}}
-  @media(hover:none){button:hover,.brand a:hover,#panelToggle:hover,.stop:hover{transform:none!important;filter:none}}
-  #panelToggle:active{transform:scale(.97)}
-  .brand a:active{transform:scale(.97)}
-  .stop:active{transform:scale(.98)}
-  @media(max-height:500px) and (orientation:landscape){#clue{font-size:38px}#clueWrap{padding:6px 16px}.slot{width:40px;height:48px;font-size:24px;border-radius:12px}.slot.word{font-size:15px;height:44px}#dock{gap:8px;bottom:calc(10px + env(safe-area-inset-bottom))}#dockbtns{flex-wrap:wrap;justify-content:center}#dockbtns button{padding:10px 16px;font-size:13px}.brand p,.brand .rule,.brand nav{display:none}.brand h1{font-size:17px}header{padding-top:calc(8px + env(safe-area-inset-top))}#panel{top:auto;bottom:calc(110px + env(safe-area-inset-bottom));max-height:62vh;max-height:62dvh}#traceCanvas{max-height:52vh;max-height:52dvh}#mapCard{max-height:94vh;max-height:94dvh}}
-  @media(prefers-reduced-motion:reduce){#clue,.slot.next,.stop.next,#loader .bar i,#loader .rocket,#traceCard.flash #traceCanvas{animation:none!important}#bigmsg{transition:opacity .2s ease}}
-</style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Trace the capital letters stroke by stroke. Hard letters come back another day. Spelling and first sounds are here too."
+    />
+    <meta name="theme-color" content="#86cdf6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>"
+    />
+    <title>Letter tracing · Aury's Space</title>
+    <link rel="stylesheet" href="words.css" />
+    <script src="learn-logic.js" defer></script>
+    <script src="next/engine/grow.js" defer></script>
+    <script src="next/engine/pull.js" defer></script>
+    <script src="learn-core.js" defer></script>
+    <script src="words-tracing.js" defer></script>
+    <script src="words-scene.js" defer></script>
+    <script src="data/word-voice-manifest.js" defer></script>
+    <script src="words-voice.js" defer></script>
+    <script src="words.js" defer></script>
+    <link rel="stylesheet" href="adventures.css" />
+    <script src="adventures.js" defer></script>
+  <link rel="stylesheet" href="way-home.css">
 </head>
-<body>
-<div id="progress"><i id="progressFill"></i></div>
-<div id="loader"><div class="rocket">🚀</div><div class="bar"><i></i></div><p>AURY'S WORD ROCKET</p><small>FUELLING IMAGINATION…</small></div>
-<div id="scene-container"></div>
-<div id="vignette"></div>
-
-<header>
-  <div class="brand"><h1>AURY'S <span>WORD ROCKET</span></h1><p>3D SPELLING ADVENTURE · AGE 3+</p><div class="pilot">🚀 PILOT: AURY</div><div class="rule"></div><nav><a href="index.html" title="Nebula Core">🌌 Nebula</a><a href="solar.html" title="Solar System">🪐 Solar</a><a href="words.html" class="active" title="You are here: Word Rocket">🚀 Words</a><a href="math.html" title="Math Meadow">🧮 Math</a><a href="report.html" title="Star Report">⭐ Report</a></nav></div>
-  <div id="chips">
-    <div class="chip hero"><small>⭐ STARS</small><span id="stars">0</span></div>
-    <div class="chip"><small>📝 WORDS</small><span id="words">0</span></div>
-  </div>
-</header>
-
-<aside id="panel">
-  <h2>PLAY</h2>
-  <div id="modeBlurb">Tap the letters in order to spell the word.</div>
-  <div class="btns modes">
-    <button id="m-spell" class="on mode"><span class="mi">✏️</span><span class="ml">Spell</span></button>
-    <button id="m-letters" class="mode"><span class="mi">🔤</span><span class="ml">Letters</span></button>
-    <button id="b-trace" class="mode"><span class="mi">✍️</span><span class="ml">Trace</span></button>
-    <button id="b-rhyme" class="mode"><span class="mi">👯</span><span class="ml">Rhyme</span></button>
-    <button id="b-read" class="mode"><span class="mi">📖</span><span class="ml">Read</span></button>
-    <button id="b-sounds" class="mode"><span class="mi">👂</span><span class="ml">Sounds</span></button>
-    <button id="b-sight" class="mode"><span class="mi">👁️</span><span class="ml">Sight</span></button>
-    <button id="b-first" class="mode"><span class="mi">🧩</span><span class="ml">First</span></button>
-  </div>
-  <div class="sec"><h2>ACTIONS</h2>
-  <div class="btns">
-    <button id="b-next">🎲 New word</button>
-    <button id="b-hear">🔊 Hear word</button>
-    <button id="b-abc">🎵 ABC song</button>
-    <button id="b-reset">Reset ⭐</button>
-  </div></div>
-  <div class="sec"><h2>SWITCHES</h2>
-  <div class="switches">
-    <button id="b-sky" class="switch">🌈 Sky</button>
-    <button id="b-case" class="switch">🔠 abc</button>
-    <button id="b-slow" class="switch">🐢 Slow voice</button>
-    <button id="b-voice" class="switch on">🔊 Voice</button>
-    <button id="b-tricky" class="switch">😈 Tricky</button>
-    <button id="b-vowels" class="switch">🔴 Vowels</button>
-  </div></div>
-  <div class="sec"><h2>⭐ PILOT AURY</h2>
-    <div id="nameRow">
-      <input id="nameInput" maxlength="8" placeholder="AURY" value="AURY">
-      <button id="b-name" style="white-space:nowrap">Save ➜</button>
-    </div>
-  </div>
-  <div class="sec"><h2>PICK A WORD <span id="wordCount"></span></h2><div id="wordGrid"></div></div>
-  <div class="sec"><h2>💡 FOR GROWN-UPS</h2>
-    <div style="font-size:11px;color:var(--dim);line-height:1.7;margin-top:6px">Say each <b>sound</b> together with Aury as he taps (“mmm!”). Wrong taps are free — no penalty, just the sound. Tricky adds extra letters when spelling gets easy. Progress saves on this device.</div>
-    <div id="acc" style="font-size:12px;color:var(--text);margin-top:6px;font-variant-numeric:tabular-nums">🎯 —</div>
-  </div>
-</aside>
-<button id="panelToggle">⚙️ CONTROLS</button>
-
-<div id="dock">
-  <div id="modePill">✏️ Spell</div>
-  <div id="clueWrap"><div id="clue">🐱</div></div>
-  <div id="slots"></div>
-  <div id="dockbtns"><button id="d-hear">🔊 Hear it</button><button id="d-say">🎤 Say it!</button><button id="d-stretch">🐌 Stretch</button><button id="d-next">Next ➜</button><button id="d-map">🗺️ Map</button></div>
-</div>
-<div id="madefor">Made with 💛 for <b>AURY</b> · Aurelius</div>
-<div id="bigmsg"></div>
-<div id="toast"></div>
-<div id="err"></div>
-
-<div id="mapOverlay">
-  <div id="mapCard">
-    <div id="mapHead">
-      <div id="mapTitle">🗺️ READING ROAD</div>
-      <button id="m-close">✕</button>
-    </div>
-    <div id="mapScroll">
-      <button id="m-report">⭐ See my report card</button>
-      <div id="wotdCard">
-        <div id="wotdLabel">🎁 TODAY'S GIFT WORD</div>
-        <div id="wotdMain"><span id="wotdEmoji"></span><span id="wotdWord"></span></div>
-        <button id="wotdPlay">Play it ➜</button>
+  <body data-adventure-page="words">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <canvas id="rocketCanvas" class="word-universe" aria-hidden="true"></canvas>
+    <header class="app-header adventure-header">
+      <div class="header-actions">
+        <button
+          class="star-chip"
+          id="openCrew"
+          aria-label="Your stars and space crew"
+        >
+          <span aria-hidden="true">⭐</span> <span id="stars">0</span
+          ><span class="sr-only"> stars</span></button
+        ><button class="icon-button" id="openSettings" aria-label="Settings">
+          ⚙<span class="desktop-label"> Settings</span>
+        </button>
       </div>
-      <div class="sec"><h2>🚀 MY CREW <small id="crewHint">(a new buddy hatches every 10 ⭐)</small></h2>
-        <div id="crewShelf"></div>
+    </header>
+    <main class="workspace">
+      <nav class="activities" aria-label="Learning activities">
+        <span class="nav-heading">Let's practice</span>
+        <button
+          class="activity primary-activity selected"
+          data-mode="spell"
+          aria-pressed="true"
+        >
+          <span aria-hidden="true">🔠</span> Spell
+        </button>
+        <button
+          class="activity primary-activity"
+          data-mode="trace"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">✍️</span> Trace
+        </button>
+        <button
+          class="activity extra-activity"
+          data-mode="letters"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">🔤</span> Letters
+        </button>
+        <button
+          class="activity extra-activity"
+          data-mode="sounds"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">👂</span> Sounds
+        </button>
+        <button
+          class="activity extra-activity"
+          data-mode="rhyme"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">🐱</span> Rhyme
+        </button>
+        <button
+          class="activity extra-activity"
+          data-mode="missing"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">🧩</span> First letter
+        </button>
+        <button
+          class="activity extra-activity"
+          data-mode="sight"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">👀</span> Sight words
+        </button>
+        <button
+          class="activity extra-activity"
+          data-mode="read"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">📖</span> Read
+        </button>
+        <button
+          class="activity more-activities"
+          id="openActivities"
+          aria-label="More learning activities"
+        >
+          <span aria-hidden="true">•••</span> More
+        </button>
+        <a class="report-link" href="report.html"
+          >⭐ My progress <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+      <section class="lesson" aria-labelledby="lessonTitle">
+        <div class="lesson-heading">
+          <div>
+            <h1 id="lessonTitle">Let's spell!</h1>
+            <p id="instruction">Listen. Then spell it.</p>
+          </div>
+          <button id="chooseWord" class="quiet-button">
+            <span aria-hidden="true">▦</span> Pick a word
+          </button>
+        </div>
+        <div class="practice-card" id="practiceCard">
+          <div class="exercise-top">
+            <span class="exercise-tag" id="exerciseTag">3 LETTERS</span>
+            <div class="exercise-trail">
+              <div
+                id="flightProgress"
+                class="flight-progress"
+                role="progressbar"
+                aria-label="Words completed in this flight"
+                aria-valuemin="0"
+                aria-valuemax="3"
+                aria-valuenow="0"
+              >
+                <span aria-hidden="true">🌎</span
+                ><span aria-hidden="true">🪐</span
+                ><span aria-hidden="true">🌙</span>
+              </div>
+              <span class="exercise-count" id="exerciseCount">0 / 3 words</span>
+            </div>
+          </div>
+          <div id="wordExercise">
+            <div class="picture-stage" id="pictureStage">
+              <button class="hear-button" id="hear">
+                <span class="hear-icon" aria-hidden="true"
+                  ><span class="audio-play">🔊</span
+                  ><span class="audio-stop">■</span></span
+                >
+                <span id="hearLabel">Hear the word</span>
+              </button>
+              <button class="clue-button" id="clueButton" aria-label="Hear cat">
+                <span class="clue" id="clue" role="img" aria-label="Cat"
+                  >🐱</span
+                >
+              </button>
+              <button
+                class="rocket-buddy"
+                id="rocketBuddy"
+                aria-label="Give Rocco the rocket a high five"
+              >
+                <span class="rocket-fallback" aria-hidden="true">🚀</span>
+              </button>
+            </div>
+            <div class="slots" id="slots" aria-label="Your word"></div>
+            <p class="letter-caption" id="letterCaption"></p>
+            <div class="answer-bank" id="answerBank">
+              <div
+                class="choices"
+                id="choices"
+                aria-label="Letter choices"
+              ></div>
+            </div>
+          </div>
+          <div id="traceExercise" hidden>
+            <div class="trace-intro">
+              <button
+                id="traceLetter"
+                class="trace-letter"
+                type="button"
+                aria-label="Hear letter A"
+              >
+                A
+              </button>
+              <div>
+                <strong id="traceExample">A is for Apple 🍎</strong>
+                <p id="strokeInstruction" class="sr-only">
+                  Start at 1. Follow the arrow.
+                </p>
+              </div>
+            </div>
+            <div class="trace-board">
+              <canvas
+                id="traceCanvas"
+                width="600"
+                height="600"
+                tabindex="0"
+                role="button"
+                aria-label="Trace the letter A"
+                aria-describedby="strokeInstruction"
+              ></canvas>
+            </div>
+            <div class="trace-tools">
+              <button id="retryStroke" class="quiet-button">↶ Try again</button
+              ><span id="strokeCount">Stroke 1 of 3</span
+              ><button id="showStroke" class="quiet-button">▶ Show me</button>
+            </div>
+            <div
+              class="trace-progress"
+              id="traceProgress"
+              role="progressbar"
+              aria-label="Completed strokes"
+              aria-valuemin="0"
+              aria-valuemax="3"
+              aria-valuenow="0"
+            >
+              <i></i>
+            </div>
+          </div>
+          <div class="completion-badge" id="completionBadge" hidden>
+            <span class="reward-coin" id="rewardSymbol" aria-hidden="true"
+              >★</span
+            >
+            <strong id="rewardStars">+2 stars</strong>
+            <span id="flightComplete" class="flight-complete" hidden
+              >Flight complete!</span
+            >
+            <span id="crewUnlock" hidden></span>
+          </div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite">
+            <span id="feedbackIcon" aria-hidden="true">✦</span
+            ><span id="feedbackText">You can take your time.</span>
+          </div>
+          <div class="lesson-footer">
+            <button id="hint" class="quiet-button">💡 Help me</button
+            ><button id="replayRound" class="quiet-button" hidden>
+              ↻ Play again</button
+            ><button id="next" class="next-button">
+              Try another <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="session-footer">
+          <span id="progressText">0 words discovered</span
+          ><button id="pauseWorld" aria-pressed="false">Ⅱ Pause motion</button
+          ><span class="saved-note" id="saveStatus">Progress saves here</span>
+        </div>
+        <p class="audio-note" id="audioNote" role="status" hidden></p>
+      </section>
+    </main>
+    <dialog id="crewDialog" aria-labelledby="crewTitle">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="crewTitle">Your space crew</h2>
+          <p>New discoveries earn stars. Every 10 stars welcomes a friend.</p>
+        </div>
+        <button class="icon-button" data-close aria-label="Close crew">
+          ✕
+        </button>
       </div>
-      <div class="sec"><h2>🛤️ THE ROAD — tap any lit stop to play it again!</h2>
-        <div id="mapPath"></div>
+      <div class="crew-summary">
+        <span id="crewNextPicture" aria-hidden="true">🐣</span>
+        <div>
+          <strong id="crewNextName">Chick is next!</strong>
+          <p id="crewNextProgress">10 more stars</p>
+        </div>
       </div>
-    </div>
-  </div>
-</div>
-
-<div id="traceOverlay">
-  <div id="traceCard">
-    <div id="traceTop"><span id="traceLbl">✍️ Trace the letter!</span><button id="t-close">✕</button></div>
-    <div id="traceBarWrap"><div id="traceBar"></div></div>
-    <canvas id="traceCanvas"></canvas>
-    <div id="traceBtns"><button id="t-clear">🧽 Clear</button><button id="t-hear">🔊 Sound</button><button id="t-next" disabled>Next ➜</button></div>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FXAAShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/MaskPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script>
-(function(){
-  'use strict';
-  var errBox=document.getElementById('err');
-  function fail(m){ errBox.style.display='block'; errBox.textContent=m+' — tap here to try again.'; errBox.style.cursor='pointer'; errBox.onclick=function(){ location.reload(); }; }
-  if(typeof THREE==='undefined'){ fail('Three.js CDN failed to load — connect to the internet and reload. Double-clicking words.html is fine.'); return; }
-  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
-
-  /* ---------- data ---------- */
-  var WORDS=[
-    {w:'CAT',e:'🐱',f:'Cats say meow!'},
-    {w:'DOG',e:'🐶',f:'Dogs say woof woof!'},
-    {w:'SUN',e:'☀️',f:'The Sun is hot and yellow!'},
-    {w:'PIG',e:'🐷',f:'Pigs say oink oink!'},
-    {w:'BUS',e:'🚌',f:'The bus goes beep beep!'},
-    {w:'EGG',e:'🥚',f:'Crack! What is inside?'},
-    {w:'BEE',e:'🐝',f:'Bees buzz and make honey!'},
-    {w:'COW',e:'🐄',f:'Cows say moo! Moo!'},
-    {w:'HAT',e:'🎩',f:'Hats go on your head!'},
-    {w:'BOX',e:'📦',f:'What is hiding in the box?'},
-    {w:'FOX',e:'🦊',f:'Foxes are orange and sneaky!'},
-    {w:'HEN',e:'🐔',f:'Hens lay eggs! Cluck cluck!'},
-    {w:'CUP',e:'🥛',f:'Milk in a cup! Glug glug!'},
-    {w:'FISH',e:'🐟',f:'Fish swim! Blub blub!'},
-    {w:'FROG',e:'🐸',f:'Frogs jump! Ribbit!'},
-    {w:'BIRD',e:'🐦',f:'Birds fly! Tweet tweet!'},
-    {w:'BALL',e:'⚽',f:'Kick the ball! Goal!'},
-    {w:'STAR',e:'⭐',f:'Stars twinkle at night!'},
-    {w:'MOON',e:'🌙',f:'The Moon glows at night!'},
-    {w:'CAKE',e:'🍰',f:'Yummy birthday cake!'},
-    {w:'BAT',e:'🦇',f:'Bats sleep upside down!'},
-    {w:'RAT',e:'🐀',f:'Rats have long wiggly tails!'},
-    {w:'LOG',e:'🪵',f:'Logs come from big trees!'},
-    {w:'PEN',e:'🖊️',f:'Pens draw blue lines!'},
-    {w:'TREE',e:'🌳',f:'Trees grow tall tall tall!'},
-    {w:'RUN',e:'🏃',f:'Run run run! So fast!'},
-    {w:'LEG',e:'🦵',f:'Legs walk and kick! Whee!'}
-  ];
-  var PHONICS={A:'ah',B:'buh',C:'kuh',D:'duh',E:'eh',F:'fff',G:'guh',H:'huh',I:'ih',J:'juh',K:'kuh',L:'lll',M:'mmm',N:'nnn',O:'ah',P:'puh',Q:'kwuh',R:'rrr',S:'sss',T:'tuh',U:'uh',V:'vvv',W:'wuh',X:'ks',Y:'yuh',Z:'zzz'};
-  var LETTERWORDS={A:['Apple','🍎'],B:['Ball','⚽'],C:['Cat','🐱'],D:['Dog','🐶'],E:['Egg','🥚'],F:['Fish','🐟'],G:['Grapes','🍇'],H:['Hat','🎩'],I:['Ice cream','🍦'],J:['Juice','🧃'],K:['Kite','🪁'],L:['Lion','🦁'],M:['Moon','🌙'],N:['Nose','👃'],O:['Orange','🍊'],P:['Pig','🐷'],Q:['Queen','👑'],R:['Rocket','🚀'],S:['Sun','☀️'],T:['Tree','🌳'],U:['Umbrella','☂️'],V:['Van','🚐'],W:['Whale','🐳'],X:['Xylophone','🎼'],Y:['Yo-yo','🪀'],Z:['Zebra','🦓']};
-  var TILECOLORS=['#ff5a5a','#ff9f2e','#ffcf3f','#5ad66f','#3fb9ff','#9a7bff','#ff7ad9','#2ed9c3'];
-  var VOWELS='AEIOU',vowelMode=false;
-  var LETTER_HUES={A:'#ff5a6e',B:'#3fb9ff',C:'#ffb02e',D:'#7ed957',E:'#ff7ad9',F:'#2ed9c3',G:'#9a7bff',H:'#ff8a5a',I:'#ffd43b',J:'#4dd0e1',K:'#ba68c8',L:'#69db7c',M:'#ff6b6b',N:'#5aa2ff',O:'#ff9f2e',P:'#f783ac',Q:'#9c6bff',R:'#ff5a5a',S:'#2ec4ff',T:'#ffc93b',U:'#7bed9f',V:'#70a1ff',W:'#ffa502',X:'#eccc68',Y:'#a3e635',Z:'#ff6b81'};
-  function tileColorFor(letter,k){
-    if(vowelMode){
-      if(VOWELS.indexOf(letter)>=0) return ['#ff5a6e','#ff7a8a','#f43f5e'][k%3];
-      return ['#3fb9ff','#2ed9c3','#9a7bff','#5aa2ff'][k%4];
-    }
-    return LETTER_HUES[letter]||TILECOLORS[k%TILECOLORS.length];
-  }
-
-  /* ---------- voice ---------- */
-  var voiceOn=true,slowVoice=false;
-  var lastSaid='',lastSaidAt=0,iosSayTimer=null;
-  var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
-  function hush(){ roundTok++; try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} if(iosSayTimer){ clearTimeout(iosSayTimer); iosSayTimer=null; } }
-  var roundTok=0;
-  var bestVoice=null;
-  function pickVoice(){
-    try{
-      var vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];
-      if(!vs||!vs.length) return null;
-      var pref=['Samantha','Google US English','Karen','Moira','Tessa','Veena','Fiona','Kathy','Aria','Jenny','Ava','Zira'];
-      for(var p=0;p<pref.length;p++){ for(var i=0;i<vs.length;i++){ if(vs[i].name===pref[p]) return vs[i]; } }
-      for(var j=0;j<vs.length;j++){ if(/^en[-_]US/i.test(vs[j].lang)) return vs[j]; }
-      for(var k=0;k<vs.length;k++){ if(/^en/i.test(vs[k].lang)) return vs[k]; }
-      return null;
-    }catch(e){ return null; }
-  }
-  try{
-    if('speechSynthesis' in window){
-      bestVoice=pickVoice();
-      window.speechSynthesis.onvoiceschanged=function(){ if(!bestVoice) bestVoice=pickVoice(); };
-      var unlockAudio=function(){
-        try{
-          window.speechSynthesis.cancel();
-          bestVoice=bestVoice||pickVoice();
-          if(window.AudioContext||window.webkitAudioContext){
-            if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
-            if(AC.state==='suspended') AC.resume();
-          }
-        }catch(e){}
-      };
-      window.addEventListener('pointerdown',unlockAudio,{once:true});
-      window.addEventListener('keydown',unlockAudio,{once:true});
-    }
-  }catch(e){}
-  function speak(text,rate,pitch){
-    if(!voiceOn) return;
-    try{
-      if(!('speechSynthesis' in window)) return;
-      var now=Date.now();
-      if(text===lastSaid&&now-lastSaidAt<700) return;
-      lastSaid=text; lastSaidAt=now;
-      window.speechSynthesis.cancel();
-      var go=function(){
-        iosSayTimer=null;
-        try{
-          var u=new SpeechSynthesisUtterance(text);
-          u.rate=(rate||0.9)*(slowVoice?0.7:1); u.pitch=pitch||1.2; u.volume=1;
-          if(!bestVoice) bestVoice=pickVoice();
-          if(bestVoice) u.voice=bestVoice;
-          window.speechSynthesis.speak(u);
-        }catch(e){}
-      };
-      if(isIOS){ if(iosSayTimer) clearTimeout(iosSayTimer); iosSayTimer=setTimeout(go,80); }
-      else go();
-    }catch(e){}
-  }
-  setInterval(function(){ try{ var s=window.speechSynthesis; if(s&&s.speaking) s.resume(); }catch(e){} },8000);
-  function speakNow(text,rate,pitch){
-    if(!voiceOn) return;
-    try{
-      if(!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      speak(text,rate,pitch);
-    }catch(e){}
-  }
-
-  /* ---------- scene (shared core pattern) ---------- */
-  var container=document.getElementById('scene-container');
-  var scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x04040c);
-  scene.fog=new THREE.FogExp2(0x04040c,0.012);
-  var camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,500);
-  var renderer;
-  try{ renderer=new THREE.WebGLRenderer({antialias:true}); }
-  catch(e){ fail('WebGL unavailable: '+e.message); return; }
-  renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5)); window.__maxAniso=renderer.capabilities.getMaxAnisotropy();
-  var composer=null,fxaaPass=null;
-  try{
-    if(THREE.EffectComposer&&THREE.RenderPass&&THREE.UnrealBloomPass){
-      composer=new THREE.EffectComposer(renderer);
-      composer.addPass(new THREE.RenderPass(scene,camera));
-      composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.32,0.65,0.82));
-      if(THREE.FXAAShader&&THREE.ShaderPass){
-        fxaaPass=new THREE.ShaderPass(THREE.FXAAShader);
-        var fxpr=renderer.getPixelRatio();
-        fxaaPass.material.uniforms['resolution'].value.set(1/(innerWidth*fxpr),1/(innerHeight*fxpr));
-        composer.addPass(fxaaPass);
-      }
-      if(THREE.GammaCorrectionShader&&THREE.ShaderPass) composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
-    }
-  }catch(e){ composer=null; }
-  renderer.outputEncoding=THREE.sRGBEncoding;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;   renderer.toneMappingExposure=0.85;
-  container.appendChild(renderer.domElement);
-  var canvas=renderer.domElement;
-  canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
-
-  scene.add(new THREE.AmbientLight(0x8a93c0,0.35));
-  var key=new THREE.DirectionalLight(0xffffff,0.8); key.position.set(6,10,8); scene.add(key);
-  var fill=new THREE.DirectionalLight(0xbfd4ff,0.25); fill.position.set(-4,2,9); scene.add(fill);
-  var rim=new THREE.DirectionalLight(0x7fb4ff,0.55); rim.position.set(-6,4,-9); scene.add(rim);
-  var glowL=new THREE.PointLight(0xffcf3f,0.6,40); glowL.position.set(0,3,4); scene.add(glowL);
-
-  var starSprite=(function(){
-    var c=document.createElement('canvas'); c.width=c.height=64;
-    var x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
-    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.35,'rgba(255,255,255,0.7)'); g.addColorStop(1,'rgba(255,255,255,0)');
-    x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
-  })();
-  function makeStars(n,rMin,rMax,size,op){
-    var g=new THREE.BufferGeometry(),a=new Float32Array(n*3),cols=new Float32Array(n*3);
-    var pal=[new THREE.Color(0xbfe0ff),new THREE.Color(0xffffff),new THREE.Color(0xffe3c0)];
-    for(var i=0;i<n;i++){ var r=rMin+Math.random()*(rMax-rMin),th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
-      a[i*3]=r*Math.sin(ph)*Math.cos(th); a[i*3+1]=Math.abs(r*Math.cos(ph))*0.7-2; a[i*3+2]=r*Math.sin(ph)*Math.sin(th);
-      var c=pal[(Math.random()*pal.length)|0];
-      cols[i*3]=c.r; cols[i*3+1]=c.g; cols[i*3+2]=c.b; }
-    g.setAttribute('position',new THREE.BufferAttribute(a,3));
-    g.setAttribute('color',new THREE.BufferAttribute(cols,3));
-    var p=new THREE.Points(g,new THREE.PointsMaterial({size:size*1.7,map:starSprite,vertexColors:true,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
-    scene.add(p); return p;
-  }
-  var starfield=makeStars(900,45,170,0.6,0.8);
-  var neb1=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(150,110,255,0.5)'),transparent:true,opacity:0.08,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
-  neb1.scale.set(70,45,1); neb1.position.set(-30,10,-50); scene.add(neb1);
-  var neb2=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(70,200,220,0.45)'),transparent:true,opacity:0.07,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
-  neb2.scale.set(60,40,1); neb2.position.set(28,-8,-55); scene.add(neb2);
-  var neb3=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,150,120,0.4)'),transparent:true,opacity:0.06,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
-  neb3.scale.set(50,34,1); neb3.position.set(5,22,-60); scene.add(neb3);
-  var DUST_N=70,dustGeo=new THREE.BufferGeometry(),dustBase=new Float32Array(DUST_N*3),dustPhase=new Float32Array(DUST_N);
-  (function(){ var pos=new Float32Array(DUST_N*3);
-    for(var i=0;i<DUST_N;i++){ var dx=(Math.random()-0.5)*26,dy=Math.random()*10-2,dz=(Math.random()-0.5)*14-2;
-      pos[i*3]=dx; pos[i*3+1]=dy; pos[i*3+2]=dz;
-      dustBase[i*3]=dx; dustBase[i*3+1]=dy; dustBase[i*3+2]=dz;
-      dustPhase[i]=Math.random()*6.2832; }
-    dustGeo.setAttribute('position',new THREE.BufferAttribute(pos,3)); })();
-  var dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({size:0.35,map:starSprite,color:0x9fc4ff,transparent:true,opacity:0.4,depthWrite:false,blending:THREE.AdditiveBlending}));
-  scene.add(dust);
-  var tileGlowMat=new THREE.SpriteMaterial({map:radialTex('rgba(255,255,255,0.85)'),transparent:true,opacity:0.32,blending:THREE.AdditiveBlending,depthWrite:false});
-  var blobGeo=new THREE.PlaneGeometry(1.7,1.0);
-  var blobMat=new THREE.MeshBasicMaterial({map:radialTex('rgba(255,255,255,0.9)'),color:0x000000,transparent:true,opacity:0.3,depthWrite:false});
-  var flareTex=(function(){ var c=document.createElement('canvas'); c.width=c.height=128; var x=c.getContext('2d');
-    var g0=x.createRadialGradient(64,64,0,64,64,64); g0.addColorStop(0,'rgba(255,255,255,1)'); g0.addColorStop(0.25,'rgba(255,255,255,0.5)'); g0.addColorStop(1,'rgba(255,255,255,0)');
-    x.fillStyle=g0; x.fillRect(0,0,128,128);
-    var gh=x.createLinearGradient(0,0,128,0); gh.addColorStop(0,'rgba(255,255,255,0)'); gh.addColorStop(0.5,'rgba(255,255,255,0.85)'); gh.addColorStop(1,'rgba(255,255,255,0)');
-    x.fillStyle=gh; x.fillRect(0,61,128,6);
-    var gv=x.createLinearGradient(0,0,0,128); gv.addColorStop(0,'rgba(255,255,255,0)'); gv.addColorStop(0.5,'rgba(255,255,255,0.85)'); gv.addColorStop(1,'rgba(255,255,255,0)');
-    x.fillStyle=gv; x.fillRect(61,0,6,128);
-    return new THREE.CanvasTexture(c); })();
-  var flareMat=new THREE.SpriteMaterial({map:flareTex,transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false});
-  for(var fi=0;fi<12;fi++){ var fl=new THREE.Sprite(flareMat);
-    var fr=42+Math.random()*28,fth=Math.random()*6.2832,fph=Math.acos(2*Math.random()-1);
-    fl.position.set(fr*Math.sin(fph)*Math.cos(fth),Math.abs(fr*Math.cos(fph))*0.7-2,fr*Math.sin(fph)*Math.sin(fth));
-    var fs=1.4+Math.random()*1.6; fl.scale.set(fs,fs,1); scene.add(fl); }
-  var floorSheen=new THREE.Mesh(new THREE.PlaneGeometry(17,9),new THREE.MeshBasicMaterial({map:radialTex('rgba(255,255,255,0.9)'),color:0x2a9db8,transparent:true,opacity:0.3,blending:THREE.AdditiveBlending,depthWrite:false}));
-  floorSheen.rotation.x=-Math.PI/2; floorSheen.position.y=-2.3; scene.add(floorSheen);
-  function radialTex(inner){
-    var c=document.createElement('canvas'); c.width=c.height=256;
-    var x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);
-    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
-    x.fillStyle=g; x.fillRect(0,0,256,256);
-    var t=new THREE.CanvasTexture(c); if(window.__maxAniso) t.anisotropy=window.__maxAniso; return t;
-  }
-  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,207,63,0.5)'),transparent:true,opacity:0.35,blending:THREE.AdditiveBlending,depthWrite:false}));
-  halo.scale.set(20,12,1); halo.position.set(0,1.6,-3); scene.add(halo);
-  var haloPulse=0;
-  /* shooting star */
-  var meteor=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,255,255,1)'),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
-  meteor.scale.set(13,1.1,1); scene.add(meteor);
-  var meteorLife=0,meteorT=7,meteorVel=new THREE.Vector3();
-
-  /* ---------- Rocco the rocket (3D buddy) ---------- */
-  var buddy=new THREE.Group(); buddy.position.set(-5.8,1.6,-1); scene.add(buddy);
-  var bWhite=new THREE.MeshPhysicalMaterial({color:0xf2f5fa,roughness:0.32,metalness:0.2,clearcoat:0.8,clearcoatRoughness:0.3});
-  var bRed=new THREE.MeshPhysicalMaterial({color:0xff5a5a,roughness:0.42,metalness:0.1,clearcoat:0.8,clearcoatRoughness:0.3});
-  buddy.add(new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.6,20),bWhite));
-  var bNose=new THREE.Mesh(new THREE.ConeGeometry(0.55,0.85,20),bRed); bNose.position.y=1.2; buddy.add(bNose);
-  var bBand=new THREE.Mesh(new THREE.CylinderGeometry(0.57,0.57,0.25,20),bRed); bBand.position.y=-0.55; buddy.add(bBand);
-  var bPort=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.09,12,24),new THREE.MeshStandardMaterial({color:0x3fb9ff,roughness:0.3,metalness:0.4}));
-  bPort.position.set(0,0.3,0.52); buddy.add(bPort);
-  var bGlass=new THREE.Mesh(new THREE.CircleGeometry(0.24,24),new THREE.MeshBasicMaterial({color:0x0b2038}));
-  bGlass.position.set(0,0.3,0.56); buddy.add(bGlass);
-  var bGlint=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,255,255,1)'),transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false}));
-  bGlint.scale.set(0.16,0.16,1); bGlint.position.set(-0.08,0.38,0.6); buddy.add(bGlint);
-  for(var bfi=0;bfi<3;bfi++){ var bfin=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.75,0.55),bRed);
-    var bfa=bfi/3*Math.PI*2; bfin.position.set(Math.sin(bfa)*0.62,-0.55,Math.cos(bfa)*0.62); bfin.rotation.y=bfa; buddy.add(bfin); }
-  var bFlame=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,150,40,0.95)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-  bFlame.position.y=-1.25; bFlame.scale.set(0.9,1.2,1); buddy.add(bFlame);
-  var bGlow=new THREE.Sprite(tileGlowMat.clone()); bGlow.material.opacity=0.28; bGlow.scale.set(3.2,2.4,1); bGlow.position.y=-0.4; buddy.add(bGlow);
-  var bAnt=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.5,8),bRed); bAnt.position.y=1.85; buddy.add(bAnt);
-  var bStar=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,240,150,1)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-  bStar.position.y=2.15; bStar.scale.set(0.5,0.5,1); buddy.add(bStar);
-  var eyeWhite=new THREE.MeshBasicMaterial({color:0xffffff});
-  var eyeDark=new THREE.MeshBasicMaterial({color:0x10203a});
-  function makeEye(ex){
-    var g=new THREE.Group(); g.position.set(ex,0.78,0.5);
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.15,16,16),eyeWhite));
-    var pup=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,12),eyeDark);
-    pup.position.z=0.12; g.add(pup); buddy.add(g);
-    return {group:g,pupil:pup};
-  }
-  var eyeL=makeEye(-0.22),eyeR=makeEye(0.22),nextBlink=2.5;
-  var bSpin=0,bSpinV=0,bLoop=0,bLoopV=0,bJumpY=0,bJumpV=0,bWob=0,bLook=0;
-  var pupilPop=0,combo=0,lastAct=Date.now();
-  var BUDDY_Y=1.6;
-  function buddyFit(){ buddy.scale.setScalar(clamp(camera.aspect,0.55,1)); }
-
-  /* ---------- orbit (shared core, gentle auto-drift) ---------- */
-  var target=new THREE.Vector3(0,1.4,0),targetGoal=null;
-  var yaw=0,pitch=0.18,radius=11.5,tYaw=yaw,tPitch=pitch,tRadius=radius;
-  var dragging=false,movedPx=0,lastX=0,lastY=0,autoDrift=true;
-  function applyCam(){
-    yaw+=(tYaw-yaw)*0.08; pitch+=(tPitch-pitch)*0.08; radius+=(tRadius-radius)*0.1;
-    var cp=Math.cos(pitch),sp=Math.sin(pitch);
-    camera.position.set(target.x+radius*cp*Math.sin(yaw),target.y+radius*sp,target.z+radius*cp*Math.cos(yaw));
-    camera.lookAt(target);
-  }
-  canvas.addEventListener('pointerdown',function(e){ dragging=true; movedPx=0; lastX=e.clientX; lastY=e.clientY; try{canvas.setPointerCapture(e.pointerId);}catch(err){} });
-  window.addEventListener('pointermove',function(e){
-    if(!dragging) return;
-    var dx=e.clientX-lastX,dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; movedPx+=Math.abs(dx)+Math.abs(dy);
-    tYaw-=dx*0.005; tPitch=clamp(tPitch+dy*0.004,0.02,1.2);
-  });
-  window.addEventListener('pointerup',function(e){
-    var was=dragging; dragging=false;
-    if(was&&movedPx<8) handleTap(e.clientX,e.clientY);
-  });
-  canvas.addEventListener('wheel',function(e){ e.preventDefault(); tRadius=clamp(tRadius*(1+e.deltaY*0.0011),6,20); },{passive:false});
-
-  /* ---------- letter tiles ---------- */
-  var tileGroup=new THREE.Group(); scene.add(tileGroup);
-  var tiles=[];
-  var edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.22});
-  function letterTexture(letter,bg){
-    var c=document.createElement('canvas'); c.width=512; c.height=512;
-    var x=c.getContext('2d'); x.scale(2,2);
-    function rr(c2,px,py,w,h,r){ c2.beginPath(); c2.moveTo(px+r,py); c2.arcTo(px+w,py,px+w,py+h,r); c2.arcTo(px+w,py+h,px,py+h,r); c2.arcTo(px,py+h,px,py,r); c2.arcTo(px,py,px+w,py,r); c2.closePath(); }
-    x.clearRect(0,0,256,256);
-    rr(x,4,4,248,248,42);
-    x.fillStyle=bg; x.fill();
-    x.save(); rr(x,4,4,248,248,42); x.clip();
-    var gg=x.createLinearGradient(0,0,0,256);
-    gg.addColorStop(0,'rgba(255,255,255,0.30)'); gg.addColorStop(0.45,'rgba(255,255,255,0.05)'); gg.addColorStop(1,'rgba(0,0,0,0.12)');
-    x.fillStyle=gg; x.fillRect(0,0,256,256);
-    x.restore();
-    x.strokeStyle='rgba(255,255,255,0.9)'; x.lineWidth=10;
-    rr(x,17,17,222,222,32);
-    x.stroke();
-    var disp=(lowerMode&&letter.length===1)?letter.toLowerCase():letter;
-    var fs=letter.length===1?176:(letter.length===2?150:(letter.length===3?118:96));
-    x.font='900 '+fs+'px Arial, sans-serif'; x.textAlign='center'; x.textBaseline='middle';
-    x.fillStyle='rgba(6,12,30,0.55)';
-    x.fillText(disp,128,146);
-    x.lineWidth=Math.max(8,Math.round(fs/11)); x.strokeStyle='#ffffff'; x.lineJoin='round';
-    x.strokeText(disp,128,142);
-    x.fillStyle='#10203a';
-    x.fillText(disp,128,142);
-    return new THREE.CanvasTexture(c);
-  }
-  function shade(hex,f){
-    var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
-    r=Math.round(clamp(r*f,0,255)); g=Math.round(clamp(g*f,0,255)); b=Math.round(clamp(b*f,0,255));
-    return 'rgb('+r+','+g+','+b+')';
-  }
-  function roundedRectShape(w,h,r){
-    var s=new THREE.Shape(),x=-w/2,y=-h/2;
-    s.moveTo(x+r,y);
-    s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r);
-    s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-    s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r);
-    s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
-    return s;
-  }
-  function makeTile(letter,colorHex,wide){
-    var bw=wide||1.25;
-    var dark=new THREE.Color(colorHex).multiplyScalar(0.55);
-    var bodyGeo=new THREE.ExtrudeGeometry(roundedRectShape(bw,1.45,0.16),{depth:0.26,bevelEnabled:true,bevelThickness:0.07,bevelSize:0.07,bevelSegments:2,curveSegments:10});
-    bodyGeo.translate(0,0,-0.13);
-    var bodyMat=new THREE.MeshPhysicalMaterial({color:dark,roughness:0.38,metalness:0.12,clearcoat:1,clearcoatRoughness:0.25,transparent:true});
-    var faceTex=letterTexture(letter,colorHex);
-    var faceMat=new THREE.MeshStandardMaterial({map:faceTex,roughness:0.55,metalness:0.05,transparent:true,emissive:0xffffff,emissiveMap:faceTex,emissiveIntensity:0.12});
-    var m=new THREE.Mesh(bodyGeo,bodyMat);
-    var facePlane=new THREE.Mesh(new THREE.PlaneGeometry(bw-0.14,1.31),faceMat);
-    facePlane.position.z=0.202;
-    m.add(facePlane);
-    var tglowMat=tileGlowMat.clone(); tglowMat.color.set(colorHex); tglowMat.userData.own=true;
-    var tglow=new THREE.Sprite(tglowMat); tglow.scale.set(bw+1.5,2.9,1); tglow.position.z=-0.32; m.add(tglow);
-    var blob=new THREE.Mesh(blobGeo,blobMat); blob.rotation.x=-Math.PI/2; blob.position.set(m.position.x,-2.28,m.position.z); scene.add(blob);
-    m.userData.blob=blob;
-    m.userData={letter:letter,word:letter,wide:bw,phase:Math.random()*6.28,state:'idle',anim:0,home:new THREE.Vector3(),mats:[bodyMat,faceMat]};
-    tileGroup.add(m); tiles.push(m);
-    return m;
-  }
-  function disposeTile(m){ tileGroup.remove(m); m.geometry.dispose();
-    if(m.userData.blob){ scene.remove(m.userData.blob); m.userData.blob=null; }
-    for(var j=0;j<m.userData.mats.length;j++){ var mt=m.userData.mats[j]; if(mt.map) mt.map.dispose(); mt.dispose(); }
-    m.children.forEach(function(ch){ if(ch.geometry&&!ch.isSprite) ch.geometry.dispose(); if(ch.isSprite&&ch.material.userData.own) ch.material.dispose(); }); }
-  function clearTiles(){
-    for(var i=0;i<tiles.length;i++) disposeTile(tiles[i]);
-    tiles=[];
-  }
-  var buildTok=0;
-  function swapTiles(build){
-    buildTok++;
-    var tok=buildTok,any=false,i;
-    for(i=tiles.length-1;i>=0;i--){ var u=tiles[i].userData;
-      if(u.state==='fly'){ disposeTile(tiles[i]); tiles.splice(i,1); }
-      else { u.state='leave'; u.anim=0; u.hint=false; any=true; } }
-    if(!any){ build(); return; }
-    setTimeout(function(){ if(tok!==buildTok) return; clearTiles(); build(); },300);
-  }
-  function placeBuddy(halfW){ buddy.position.x=-clamp(halfW+2.4,6,12); }
-  function layoutTiles(animateIn){
-    var n=tiles.length,i,m,withEnter=(animateIn!==false);
-    tileGroup.scale.setScalar(1);
-    function place(mm,xx,yy,zz,idx){
-      var u=mm.userData;
-      u.home.set(xx,yy,zz); u.phase=idx*0.45;
-      if(withEnter){ u.state='enter'; u.anim=-idx*0.07;
-        mm.position.set(xx,yy+9,zz); mm.rotation.set(0,3,0); mm.scale.set(1,1,1); u.hov=1;
-      } else { u.state='idle'; mm.position.copy(u.home); mm.rotation.set(0,0,0); mm.scale.set(1,1,1); u.hov=1; }
-    }
-    if(n<=7){
-      var total=0,ti;
-      for(ti=0;ti<n;ti++) total+=(tiles[ti].userData.wide||1.25);
-      total+=0.4*(n-1);
-      var visW0=2*tRadius*0.554*camera.aspect;
-      var s0=clamp(Math.min(1,visW0/(total+1)),0.45,1);
-      tileGroup.scale.setScalar(s0);
-      placeBuddy((total+1)/2*s0);
-      var cx=-total/2;
-      for(i=0;i<n;i++){ m=tiles[i]; var w=tiles[i].userData.wide||1.25;
-        place(m,cx+w/2,1.5+((i%2)?0.35:-0.1),0,i); cx+=w+0.4; }
-      return;
-    }
-    var rows=camera.aspect<0.75?4:(camera.aspect<1.15?3:2);
-    var per=Math.ceil(n/rows);
-    var needW=(per-1)*1.45+1.3;
-    var visW=2*tRadius*0.554*camera.aspect;
-    var s1=clamp(Math.min(1,visW/needW),0.45,1);
-    tileGroup.scale.setScalar(s1);
-    placeBuddy(needW/2*s1);
-    for(i=0;i<n;i++){ m=tiles[i];
-      var row=(i/per)|0,k=i-row*per,rn=(row===rows-1)?(n-row*per):per;
-      place(m,(k-(rn-1)/2)*1.45,2.7-row*1.85,(Math.random()-0.5)*0.6,i);
-    }
-  }
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0; var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  function clearHints(){ for(var i=0;i<tiles.length;i++) tiles[i].userData.hint=false; }
-  function hintNeeded(need){
-    for(var i=0;i<tiles.length;i++){ var u=tiles[i].userData;
-      if(u.state==='idle'&&tiles[i].userData.letter===need&&!u.hint){ u.hint=true; pupilPop=Math.max(pupilPop,0.6); break; } }
-    showToast('✨ Look for the glowing “'+need+'”!');
-  }
-
-  /* ---------- fly trails ---------- */
-  var trails=[];
-  var trailTex=radialTex('rgba(255,210,110,0.9)');
-  function spawnTrail(x,y,z){ var sm=new THREE.SpriteMaterial({map:trailTex,color:0xffd76a,transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false}); var sp=new THREE.Sprite(sm); sp.position.set(x,y,z); var sc=0.45+Math.random()*0.3; sp.scale.set(sc,sc,1); scene.add(sp); trails.push({m:sp,life:0}); }
-
-  /* ---------- confetti ---------- */
-  var bursts=[];
-  function burst(pos,hex,count){
-    var n=count||50,g=new THREE.BufferGeometry(),p=new Float32Array(n*3),v=[];
-    for(var j=0;j<n;j++){ p[j*3]=pos.x; p[j*3+1]=pos.y; p[j*3+2]=pos.z;
-      v.push(new THREE.Vector3((Math.random()-0.5)*10,(Math.random()*0.9+0.3)*8,(Math.random()-0.5)*10)); }
-    g.setAttribute('position',new THREE.BufferAttribute(p,3));
-    var m=new THREE.Points(g,new THREE.PointsMaterial({color:hex,size:0.18,transparent:true,opacity:1,depthWrite:false}));
-    scene.add(m); bursts.push({m:m,v:v,life:0});
-  }
-  function smallBurst(p){ burst(new THREE.Vector3(p.x,p.y+0.5,p.z),0xfff2b0,22); }
-  function celebrateAt(x,y,z){
-    burst(new THREE.Vector3(x,y,z),0xffcf3f);
-    setTimeout(function(){ burst(new THREE.Vector3(x-1.5,y+1,z),0xff5a5a); },150);
-    setTimeout(function(){ burst(new THREE.Vector3(x+1.5,y+1,z),0x5ad66f); },300);
-    setTimeout(function(){ burst(new THREE.Vector3(x,y+2,z),0x3fb9ff); },450);
-  }
-
-  /* ---------- game state ---------- */
-  var mode='spell',wordIdx=0,nextIdx=0,locked=false,tricky=false,wrongStreak=0;
-  var stars=0,wordsDone=0,doneSet={};
-  try{ stars=parseInt(localStorage.getItem('kid-stars')||'0',10)||0; }catch(e){}
-  try{ doneSet=JSON.parse(localStorage.getItem('aury-words')||'{}')||{}; }catch(e){ doneSet={}; }
-  var starsEl=document.getElementById('stars'),wordsEl=document.getElementById('words');
-  var clueEl=document.getElementById('clue'),slotsEl=document.getElementById('slots');
-  var toast=document.getElementById('toast'),bigmsg=document.getElementById('bigmsg');
-  var toastH=null;
-  starsEl.textContent=stars;
-  function saveWords(){ try{ localStorage.setItem('aury-words',JSON.stringify(doneSet)); }catch(e){} }
-  function updateProgress(){ try{ var n=0; for(var k in doneSet){ if(doneSet.hasOwnProperty(k)) n++; } var pct=Math.round(n/WORDS.length*100); document.getElementById('progressFill').style.width=pct+'%'; }catch(e){} }
-  function refreshWordsChip(){ var n=0; for(var k in doneSet){ if(doneSet.hasOwnProperty(k)) n++; } wordsEl.textContent=n+'/'+WORDS.length; updateProgress(); var wc=document.getElementById('wordCount'); if(wc) wc.textContent='· '+n+'/'+WORDS.length; return n; }
-  refreshWordsChip();
-  function saveStars(){ try{ localStorage.setItem('kid-stars',String(stars)); }catch(e){} }
-  /* ---------- activity log (fuels the report card) ---------- */
-  var LOGKEY='aury-activity';
-  function dayKey(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-  function logActivity(fields){
-    try{
-      var log=JSON.parse(localStorage.getItem(LOGKEY)||'{}')||{};
-      var k=dayKey(),e=log[k]||{stars:0,taps:0,correct:0,words:0};
-      for(var f in fields){ if(fields.hasOwnProperty(f)) e[f]=(e[f]||0)+fields[f]; }
-      log[k]=e; localStorage.setItem(LOGKEY,JSON.stringify(log));
-    }catch(err){}
-  }
-  function addStars(n){ stars+=n; starsEl.textContent=stars; saveStars(); logActivity({stars:n});
-    if(n>0){
-      if(stars%100===0){ bigMsg('🌈 '+stars+' STARS!'); celebrateAt(-3,3,0); celebrateAt(3,3,0);
-        speakNow('Wow! '+stars+' stars! You are a superstar, '+pilotName()+'!',0.9,1.25); return; }
-      var hc=crewCount();
-      if(hc!==lastCrewCount&&lastCrewCount>=0&&hc>0){ var bud=CREW[hc-1];
-        bigMsg(bud[1]+' hatched!',1500); celebrateAt(-2,3,0);
-        speakNow('A new crew member! '+bud[0]+' joined your team!',0.95,1.3); }
-      lastCrewCount=hc;
-      var next=(Math.floor((stars-1)/25)+1)*25;
-      if(stars===next){ showToast('🌈 '+stars+' stars total! Amazing!'); } } }
-  function pilotName(){ try{ return (localStorage.getItem('words-name')||'AURY').toUpperCase(); }catch(e){ return 'AURY'; } }
-  var taps=0,correct=0;
-  function noteTap(ok){ taps++; correct+=ok?1:0; refreshAcc(); logActivity({taps:1,correct:ok?1:0}); }
-  function refreshAcc(){ var el=document.getElementById('acc'); if(el) el.textContent=taps?('🎯 '+Math.round(correct/taps*100)+'% · '+correct+'/'+taps+' taps'):'🎯 —'; }
-  function showToast(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(toastH); toastH=setTimeout(function(){toast.classList.remove('show')},1800); }
-  function bigMsg(t,ms){ var my=++bigMsgTok; bigmsg.textContent=t; bigmsg.classList.add('show'); setTimeout(function(){ if(my===bigMsgTok) bigmsg.classList.remove('show'); },ms||1400); }
-  var bigMsgTok=0;
-  function tuneGood(){ var g=roundTok; blip(660,0.1); setTimeout(function(){ if(g!==roundTok) return; blip(880,0.15); },110); }
-  var NOTES=[523.25,587.33,659.25,783.99,880.0,1046.5];
-  function tuneNote(i){ blip(NOTES[i%NOTES.length],0.22); }
-  function tuneFanfare(){ var g=roundTok; blip(523.25,0.16); setTimeout(function(){ if(g!==roundTok) return; blip(659.25,0.16); },160); setTimeout(function(){ if(g!==roundTok) return; blip(783.99,0.2); },320); setTimeout(function(){ if(g!==roundTok) return; blip(1046.5,0.42); },500); }
-  var AC=null;
-  function blip(f,d){ try{
-    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
-    if(AC.state==='suspended') AC.resume();
-    var o=AC.createOscillator(),g=AC.createGain(); o.type='sine'; o.frequency.value=f;
-    g.gain.setValueAtTime(0.06,AC.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);
-    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d+0.02);
-  }catch(e){} }
-
-  function renderSlots(){
-    var w=WORDS[wordIdx].w;
-    slotsEl.innerHTML='';
-    for(var i=0;i<w.length;i++){
-      var d=document.createElement('div');
-      d.className='slot'+(i===nextIdx?' next':'')+(i<nextIdx?' filled':'');
-      d.textContent=(i<nextIdx)?w[i]:'';
-      d.style.animationDelay=(i*70)+'ms';
-      slotsEl.appendChild(d);
-    }
-  }
-  function newWord(i){
-    hush();
-    wordIdx=(i===undefined)?wordIdx:((i%WORDS.length+WORDS.length)%WORDS.length);
-    nextIdx=0; locked=false; wrongStreak=0;
-    var W=WORDS[wordIdx];
-    try{ localStorage.setItem('aury-nextup',JSON.stringify({w:W.w,e:W.e})); }catch(e){}
-    clueEl.textContent=W.e;
-    clueEl.classList.remove('happy','sad','dance');
-    renderSlots();
-    var letters=W.w.split('');
-    if(tricky){
-      var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-      var pool=shuffle(alpha.filter(function(L){ return letters.indexOf(L)<0; }));
-      letters=letters.concat(pool.slice(0,2));
-    }
-    shuffle(letters);
-    swapTiles(function(){
-      for(var k=0;k<letters.length;k++) makeTile(letters[k],tileColorFor(letters[k],k));
-      layoutTiles();
-    });
-    syncWordGrid();
-  }
-  function syncWordGrid(){
-    var btns=document.getElementById('wordGrid').children;
-    for(var i=0;i<btns.length;i++) btns[i].classList.toggle('done',!!doneSet[WORDS[i].w]);
-  }
-  function clueAnim(cls,ms){ clueEl.classList.remove('happy','sad','dance'); void clueEl.offsetWidth; clueEl.classList.add(cls); setTimeout(function(){ clueEl.classList.remove(cls); },ms);
-    if(cls==='happy'){ pupilPop=1; combo++;
-      if(combo===3) showToast('🔥 3 in a row!');
-      else if(combo===5) showToast('🔥🔥 5 in a row! WOW!');
-      else if(combo===8) showToast('🔥🔥🔥 8 in a row! UNSTOPPABLE!');
-      else if(combo===12) showToast('🌟 12 in a row! READING STAR!');
-    } else if(cls==='sad'){ combo=0; }
-  }
-  function wordDone(forceTok){
-    locked=true;
-    var myTok=(forceTok===undefined)?roundTok:forceTok;
-    var W=WORDS[wordIdx];
-    addStars(2); wordsDone++; logActivity({words:1});
-    doneSet[W.w]=true; saveWords(); syncWordGrid();
-    /* Beat 1 · absorb: tiles finish flying, music resolves, nothing else yet */
-    clueAnim('happy',900);
-    tuneGood();
-    var spelled=W.w.split('').join('. ')+'. '+W.w+'!';
-    setTimeout(function(){
-      if(myTok!==roundTok) return;
-      /* Beat 2 · name it: slow spell + gentle title card */
-      bigMsg(W.e+' '+W.w+'!',2600);
-      speakNow(spelled,0.78,1.2);
-      clueAnim('dance',1700);
-    },700);
-    setTimeout(function(){
-      if(myTok!==roundTok) return;
-      /* Beat 3 · celebrate & release: confetti, fanfare, crew, then next */
-      celebrateAt(0,2.5,0);
-      haloPulse=1; bLoopV+=7; bJumpV=4.6;
-      tuneFanfare();
-      showToast('⭐ +2 stars! '+W.f);
-    },2600);
-    setTimeout(function(){ if(myTok!==roundTok) return; if(mode==='spell') newWord(wordIdx+1); },5200);
-    var uq=refreshWordsChip();
-    if(uq>=WORDS.length){ setTimeout(function(){ if(myTok!==roundTok) return; bigMsg('🏆 ALL WORDS!',3200); speakNow('Aury, you spelled every single word! Aurelius means golden, and you are our golden reading superstar!',0.9,1.25); celebrateAt(-3,3,0); celebrateAt(3,3,0); },3400);
-      setTimeout(function(){ if(myTok!==roundTok) return; if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
-    else if(uq===5){ setTimeout(function(){ if(myTok!==roundTok) return; showToast('🏆 5 words! Golden Aury keeps shining!'); speakNow('Five words, Aury! Golden work!',0.9,1.25); },3400);
-      setTimeout(function(){ if(myTok!==roundTok) return; if(!document.getElementById('mapOverlay').classList.contains('show')) openMap(); },5600); }
-    else if(uq===10){ setTimeout(function(){ if(myTok!==roundTok) return; showToast('🏆 10 words! Aurelius means golden!'); speakNow('Ten words! Aurelius means golden, just like you!',0.9,1.25); },3400); }
-    else if(uq===20){ setTimeout(function(){ if(myTok!==roundTok) return; showToast('🏆 20 words! Superstar reader!'); },3400); }
-  }
-
-  var ray=new THREE.Raycaster();
-  var hoverRay=new THREE.Raycaster(),hovX=innerWidth/2,hovY=innerHeight/2,hovered=null,frame=0;
-  window.addEventListener('pointermove',function(e){ hovX=e.clientX; hovY=e.clientY; });
-  function handleTap(cx,cy){
-    lastAct=Date.now();
-    if(locked) return;
-    var r=canvas.getBoundingClientRect();
-    ray.setFromCamera(new THREE.Vector2(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1),camera);
-    var hits=ray.intersectObjects(tiles,false);
-    if(!hits.length){
-      var bh=ray.intersectObjects(buddy.children,true);
-      if(bh.length){ bSpinV+=6;
-        var lines=["Hi Aury! I'm Rocco the rocket!","Go Aury! Tap the letters! You can do it!","Wheee! I love spelling with you, Aury!","Blast off, Captain Aury!"];
-        speakNow(lines[(Math.random()*lines.length)|0],0.95,1.3);
-      }
-      return;
-    }
-    var m=hits[0].object,u=m.userData;
-    if(u.state!=='idle') return;
-    blip(520,0.08);
-    if(mode==='rhyme'){ rhymeTap(m); return; }
-    if(mode==='read'){ readTap(m); return; }
-    if(mode==='sounds'){ soundsTap(m); return; }
-    if(mode==='sight'){ sightTap(m); return; }
-    if(mode==='missing'){ missingTap(m); return; }
-    if(mode==='letters'){
-      u.state='jump'; u.anim=0;
-      speak(m.userData.letter+'. '+PHONICS[m.userData.letter]+'!',0.9,1.25);
-      return;
-    }
-    var W=WORDS[wordIdx],need=W.w[nextIdx];
-    if(nextIdx>=W.w.length) return;
-    if(u.letter===need){
-      u.state='fly'; u.anim=0;
-      noteTap(true);
-      wrongStreak=0; clearHints();
-      tuneNote(nextIdx); smallBurst(m.position);
-      bSpinV+=7; clueAnim('happy',750);
-      speak(PHONICS[need],0.85,1.3);
-      nextIdx++; renderSlots();
-      if(nextIdx>=W.w.length){ var wtok=roundTok; setTimeout(function(){ if(wtok!==roundTok) return; wordDone(wtok); },550); }
-    } else {
-      u.state='shake'; u.anim=0;
-      wrongStreak++; noteTap(false);
-      if(wrongStreak>=2) hintNeeded(need);
-      bWob=0.7; clueAnim('sad',550);
-      shakeSlot(nextIdx);
-      speak(u.letter+'. Hmm! We need '+need+'. '+PHONICS[need]+'!',0.9,1.2);
-      showToast('We need “'+need+'” — listen! 👂');
-    }
-  }
-
-  /* ---------- rhyme engine ---------- */
-  var rhymeTarget=null,rhymeAnswer=null,FAMS=null,lowerMode=false;
-  function rhymeFamilies(){
-    if(FAMS) return FAMS;
-    FAMS={};
-    WORDS.forEach(function(W){ if(W.w.length<2) return; var k=W.w.slice(-2); (FAMS[k]=FAMS[k]||[]).push(W); });
-    for(var k in FAMS){ if(FAMS[k].length<2) delete FAMS[k]; }
-    return FAMS;
-  }
-  function newRhyme(){
-    hush();
-    locked=false;
-    var fams=rhymeFamilies(),keys=Object.keys(fams);
-    var fam=fams[keys[(Math.random()*keys.length)|0]];
-    var ti=(Math.random()*fam.length)|0;
-    rhymeTarget=fam[ti];
-    var rest=fam.slice(); rest.splice(ti,1);
-    rhymeAnswer=rest[(Math.random()*rest.length)|0];
-    var pool=shuffle(WORDS.filter(function(W){ return W.w.slice(-2)!==rhymeTarget.w.slice(-2); }));
-    var choices=shuffle([rhymeAnswer,pool[0],pool[1]]);
-    clueEl.textContent=rhymeTarget.e;
-    clueEl.classList.remove('happy','sad','dance');
-    renderRhymeSlots();
-    swapTiles(function(){
-      for(var k=0;k<choices.length;k++){ var t=makeTile(choices[k].w,tileColorFor(choices[k].w[0],k),1.0+choices[k].w.length*0.45); t.userData.word=choices[k].w; }
-      layoutTiles();
-    });
-    speakNow(rhymeTarget.w+'! Which word rhymes with '+rhymeTarget.w+'?',0.9,1.2);
-    showToast('👯 Which rhymes with '+rhymeTarget.w+'?');
-  }
-  function renderRhymeSlots(){
-    slotsEl.innerHTML='';
-    var w=rhymeTarget.w;
-    for(var i=0;i<w.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=w[i]; d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
-  }
-  function rhymeTap(m){
-    var u=m.userData;
-    if(u.word===rhymeAnswer.w){
-      u.state='fly'; u.anim=0;
-      noteTap(true);
-      addStars(1);
-      bSpinV+=7; clueAnim('happy',750); tuneNote(2); smallBurst(m.position);
-      celebrateAt(m.position.x,m.position.y+1,m.position.z);
-      tuneFanfare(); haloPulse=1;
-      speakNow('Yes! '+rhymeTarget.w+' and '+rhymeAnswer.w+' rhyme! Yay!',0.9,1.2);
-      bigMsg('🎉 '+rhymeTarget.w+' + '+rhymeAnswer.w+'!');
-      locked=true;
-      var rtok=roundTok;
-      setTimeout(function(){ if(rtok!==roundTok) return; if(mode==='rhyme') newRhyme(); },3200);
-    } else {
-      u.state='shake'; u.anim=0;
-      bWob=0.7; clueAnim('sad',550);
-      speak(u.word+'. Hmm! '+u.word+' does not rhyme with '+rhymeTarget.w+'. Try again!',0.9,1.2);
-      showToast('Listen for the rhyme! 👂');
-    }
-  }
-
-  /* ---------- read engine: first sentences ---------- */
-  var SENTENCES=[
-    {t:'I SEE THE CAT',e:'🐱'},
-    {t:'I SEE THE DOG',e:'🐶'},
-    {t:'MY DOG CAN RUN',e:'🐶'},
-    {t:'A BEE AND A BIRD',e:'🐝'},
-    {t:'I SEE THE MOON',e:'🌙'},
-    {t:'THE PIG CAN RUN',e:'🐷'},
-    {t:'I SEE THE CAT AND THE DOG',e:'🐱🐶',lvl:2},
-    {t:'THE BIRD CAN SEE THE SUN',e:'🐦☀️',lvl:2},
-    {t:'MY CAT AND MY DOG CAN RUN',e:'🐱🐶',lvl:2},
-    {t:'I LIKE THE SUN AND THE MOON',e:'☀️🌙',lvl:2},
-    {t:'THE FROG AND THE FISH CAN SWIM',e:'🐸🐟',lvl:2},
-    {t:'WE CAN SEE A BIG STAR',e:'⭐',lvl:2}
-  ];
-  var readNext=0,readWords=[],readLvl=1,SENT_DONE={},readDeck=[],readCur=null;
-  try{ SENT_DONE=JSON.parse(localStorage.getItem('aury-sents')||'{}')||{}; }catch(e){ SENT_DONE={}; }
-  try{ readLvl=parseInt(localStorage.getItem('aury-readlvl')||'1',10)||1; }catch(e){ readLvl=1; }
-  function saveReadProg(){ try{ localStorage.setItem('aury-sents',JSON.stringify(SENT_DONE)); localStorage.setItem('aury-readlvl',String(readLvl)); }catch(e){} }
-  function l1Count(){ var n=0; for(var i=0;i<SENTENCES.length;i++){ var s=SENTENCES[i]; if(!s.lvl&&SENT_DONE[s.t]) n++; } return n; }
-  function buildReadDeck(){
-    var pool=SENTENCES.filter(function(s){ return (s.lvl||1)===readLvl; });
-    shuffle(pool);
-    readDeck=pool; readIdx=0;
-  }
-  function curSentence(){ return readCur; }
-  function checkLevelUp(){
-    if(readLvl===1&&l1Count()>=4){
-      readLvl=2; saveReadProg(); buildReadDeck();
-      setTimeout(function(){
-        bigMsg('🌟 LEVEL 2!',3000);
-        tuneFanfare(); haloPulse=1; bLoopV+=7; celebrateAt(-2,3,0); celebrateAt(2,3,0);
-        speakNow('Wow! You unlocked Level two! Longer sentences! You are a real reader now!',0.9,1.25);
-        showToast('🌟 Level 2 unlocked — longer sentences!');
-      },3200);
-      return true;
-    }
-    return false;
-  }
-  var readIdx=0;
-  function newRead(){
-    hush();
-    locked=false;
-    if(!readDeck.length) buildReadDeck();
-    if(readIdx>=readDeck.length){ buildReadDeck(); }
-    var S=readDeck[readIdx%readDeck.length]; readCur=S;
-    readWords=S.t.split(' '); readNext=0;
-    clueEl.textContent=S.e;
-    clueEl.classList.remove('happy','sad','dance');
-    renderReadSlots();
-    swapTiles(function(){
-      for(var k=0;k<readWords.length;k++){ var t=makeTile(readWords[k],tileColorFor(readWords[k][0],k),1.0+readWords[k].length*0.45); t.userData.word=readWords[k]; }
-      layoutTiles();
-    });
-    var lvlNote=(readLvl>=2)?' Level '+readLvl+'!':'';
-    speakNow('Tap each word and read with me!'+lvlNote,0.9,1.2);
-    showToast('📖 Tap each word!'+(S.lvl?' ⭐ Level '+S.lvl:''));
-  }
-  function renderReadSlots(){
-    slotsEl.innerHTML='';
-    for(var i=0;i<readWords.length;i++){ var d=document.createElement('div');
-      d.className='slot word'+(i<readNext?' filled':'')+(i===readNext?' next':'');
-      d.textContent=readWords[i]; d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
-  }
-  function readTap(m){
-    var u=m.userData,need=readWords[readNext];
-    if(!need) return;
-    if(u.word===need){
-      u.state='fly'; u.anim=0;
-      noteTap(true);
-      tuneNote(readNext); smallBurst(m.position);
-      bSpinV+=5; clueAnim('happy',600);
-      speak(need,0.8,1.2);
-      readNext++; renderReadSlots();
-      if(readNext>=readWords.length){
-        locked=true;
-        var rtok2=roundTok;
-        var S=readCur;
-        SENT_DONE[S.t]=true; saveReadProg();
-        setTimeout(function(){
-          if(rtok2!==roundTok) return;
-          addStars(2);
-          clueAnim('happy',900);
-          speakNow(S.t+'.',0.75,1.2);
-        },550);
-        setTimeout(function(){
-          if(rtok2!==roundTok) return;
-          celebrateAt(0,2.5,0); haloPulse=1; bLoopV+=7; bJumpV=4.6; clueAnim('dance',1750);
-          tuneFanfare();
-          bigMsg('📖 '+S.t+'!',2600);
-          speakNow('Yay! You read a sentence!',0.85,1.2);
-          showToast('📖 You read a sentence!');
-          readIdx++;
-          checkLevelUp();
-        },2100);
-        setTimeout(function(){ if(rtok2!==roundTok) return; if(mode==='read') newRead(); },5200);
-      }
-    } else {
-      u.state='shake'; u.anim=0; bWob=0.7;
-      noteTap(false); clueAnim('sad',550);
-      speak(u.word+'. Find '+need+'!',0.9,1.2);
-      showToast('Find “'+need+'”! 👂');
-    }
-  }
-
-  /* ---------- sounds engine: hear it, tap it ---------- */
-  var soundTarget=null,soundsRounds=0,soundTok=0,soundWrong=0;
-  var SOUND_ORDER=['S','A','T','I','P','N','C','K','E','H','R','M','D','G','O','U','L','F','B','J','Z','W','V','Y','Q','X'];
-  var soundPos=0;
-  function newSounds(){
-    hush();
-    locked=false; soundWrong=0;
-    document.getElementById('dock').style.display='flex';
-    clueEl.textContent='👂';
-    clueEl.classList.remove('happy','sad','dance');
-    slotsEl.innerHTML='<div class="slot next">?</div>';
-    swapTiles(function(){
-      var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-      for(var k=0;k<alpha.length;k++) makeTile(alpha[k],tileColorFor(alpha[k],k));
-      layoutTiles();
-    });
-    askSound(true);
-  }
-  function askSound(first){
-    soundTok++;
-    var known={},i,j;
-    var nm=pilotName();
-    for(i=0;i<nm.length;i++) if(/[A-Z]/.test(nm[i])) known[nm[i]]=true;
-    for(var wkey in doneSet){ if(doneSet.hasOwnProperty(wkey)){ var ww=wkey.split(''); for(j=0;j<ww.length;j++) known[ww[j]]=true; } }
-    var lk=Object.keys(known),nl;
-    if(lk.length&&Math.random()<0.7){ nl=lk[(Math.random()*lk.length)|0]; }
-    else { nl=SOUND_ORDER[soundPos%SOUND_ORDER.length]; soundPos++; }
-    if(nl===soundTarget) nl=SOUND_ORDER[(SOUND_ORDER.indexOf(nl)+5)%SOUND_ORDER.length];
-    soundTarget=nl;
-    speakNow('Find '+PHONICS[nl]+'!',0.8,1.25);
-    showToast(first?'👂 Listen... find “'+PHONICS[nl]+'”!':'👂 Find “'+PHONICS[nl]+'”!');
-  }
-  function soundsTap(m){
-    var L=m.userData.letter;
-    if(L===soundTarget){
-      m.userData.state='fly'; m.userData.anim=0;
-      noteTap(true); soundWrong=0; clearHints();
-      addStars(1);
-      bSpinV+=7; clueAnim('happy',750); tuneNote(4); smallBurst(m.position);
-      celebrateAt(m.position.x,m.position.y+1,m.position.z);
-      speakNow('Yes! '+L+' says '+PHONICS[L]+'! Yay!',0.9,1.2);
-      bigMsg('🎉 '+L+' = “'+PHONICS[L]+'”!');
-      locked=true;
-      var tok=soundTok;
-      setTimeout(function(){ if(mode!=='sounds'||tok!==soundTok) return; locked=false; soundsRounds++;
-        if(soundsRounds%5===0){ swapTiles(function(){
-          var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-          for(var k=0;k<alpha.length;k++) makeTile(alpha[k],tileColorFor(alpha[k],k));
-          layoutTiles(); }); }
-        askSound(false); },3000);
-    } else {
-      m.userData.state='shake'; m.userData.anim=0;
-      noteTap(false); soundWrong++; bWob=0.7; clueAnim('sad',550);
-      if(soundWrong>=2) hintNeeded(soundTarget);
-      speak(L+'. Hmm! Listen! '+PHONICS[soundTarget]+'!',0.9,1.2);
-      showToast('Listen... “'+PHONICS[soundTarget]+'”! 👂');
-    }
-  }
-
-  /* ---------- sight engine: word discrimination (3 choices) ---------- */
-  var SIGHT=['THE','AND','A','I','SEE','MY','CAN','LIKE','GO','UP','ME','WE'];
-  var sightIdx=0,sightTok=0,sightStarred=false,sightAnswered=false;
-  function newSight(){
-    hush();
-    locked=false; sightTok++; sightStarred=false; sightAnswered=false;
-    var w=SIGHT[sightIdx%SIGHT.length];
-    document.getElementById('dock').style.display='flex';
-    clueEl.textContent='👁️';
-    clueEl.classList.remove('happy','sad','dance');
-    slotsEl.innerHTML='';
-    for(var q=0;q<w.length;q++){ var d=document.createElement('div'); d.className='slot next'; d.textContent='?'; slotsEl.appendChild(d); }
-    var pool=SIGHT.filter(function(x){ return x!==w; });
-    shuffle(pool);
-    var opts=shuffle([w,pool[0],pool[1]]);
-    swapTiles(function(){
-      for(var k=0;k<opts.length;k++) makeTile(opts[k],'#9a7bff',1.0+opts[k].length*0.45);
-      layoutTiles();
-    });
-    speakNow('Which one says '+w+'?',0.85,1.25);
-    showToast('👁️ Find “'+w+'”!');
-    var tok=sightTok;
-    setTimeout(function(){
-      if(mode!=='sight'||tok!==sightTok||sightAnswered) return;
-      speakNow(w+'. '+w+'! Great trying!',0.85,1.2);
-      renderSightSlots(w); clueAnim('happy',750);
-      sightStarred=true;
-      var stok=roundTok;
-      setTimeout(function(){ if(stok!==roundTok) return; if(mode==='sight'){ sightIdx++; newSight(); } },2800);
-    },6500);
-  }
-  function renderSightSlots(w){
-    slotsEl.innerHTML='';
-    for(var i=0;i<w.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=w[i]; d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
-  }
-  function sightTap(m){
-    var w=SIGHT[sightIdx%SIGHT.length];
-    if(sightAnswered) return;
-    if(m.userData.letter===w){
-      sightAnswered=true;
-      m.userData.state='fly'; m.userData.anim=0;
-      noteTap(true);
-      tuneNote(3); smallBurst(m.position); bSpinV+=5;
-      celebrateAt(m.position.x,m.position.y+1,m.position.z);
-      renderSightSlots(w); clueAnim('happy',750);
-      if(!sightStarred){ sightStarred=true; addStars(1); }
-      speakNow(w+'! Great reading!',0.9,1.2);
-      showToast('📖 '+w+'!');
-      var tok=sightTok;
-      setTimeout(function(){ if(mode==='sight'&&tok===sightTok){ sightIdx++; newSight(); } },2600);
-    } else {
-      m.userData.state='shake'; m.userData.anim=0;
-      noteTap(false); bWob=0.7; clueAnim('sad',550);
-      speak(m.userData.letter+'. That says '+m.userData.letter+'. Find '+w+'!',0.9,1.2);
-      showToast('That says “'+m.userData.letter+'” — find “'+w+'”! 👂');
-    }
-  }
-
-  /* ---------- first-sound engine: onset isolation ---------- */
-  var missTarget=null,missOnset=null,missWrong=0;
-  function newMissing(){
-    hush();
-    locked=false; missWrong=0;
-    var fams=rhymeFamilies(),keys=Object.keys(fams);
-    missTarget=fams[keys[(Math.random()*keys.length)|0]][0];
-    var safety=0;
-    while(missTarget.w.length<2&&safety<20){ missTarget=fams[keys[(Math.random()*keys.length)|0]][0]; safety++; }
-    missOnset=missTarget.w[0];
-    var others=[];
-    WORDS.forEach(function(W){ if(W.w[0]!==missOnset&&others.indexOf(W.w[0])<0) others.push(W.w[0]); });
-    shuffle(others);
-    var opts=shuffle([missOnset,others[0],others[1]]);
-    clueEl.textContent=missTarget.e;
-    clueEl.classList.remove('happy','sad','dance');
-    slotsEl.innerHTML='';
-    for(var i=0;i<missTarget.w.length;i++){ var d=document.createElement('div');
-      d.className='slot'+(i===0?' next':' filled'); d.textContent=(i===0?'':missTarget.w[i]); d.style.animationDelay=(i*70)+'ms'; slotsEl.appendChild(d); }
-    swapTiles(function(){
-      for(var k=0;k<opts.length;k++) makeTile(opts[k],tileColorFor(opts[k],k));
-      layoutTiles();
-    });
-    speakNow(missTarget.w+' is missing its first sound! '+PHONICS[missOnset]+'... what goes here?',0.9,1.2);
-    showToast('🧩 First sound missing!');
-  }
-  function missingTap(m){
-    var L=m.userData.letter;
-    if(L===missOnset){
-      m.userData.state='fly'; m.userData.anim=0;
-      noteTap(true); missWrong=0; clearHints();
-      addStars(1);
-      bSpinV+=7; clueAnim('happy',750); tuneNote(3);
-      celebrateAt(0,2.5,0); tuneFanfare(); haloPulse=1;
-      var W=missTarget.w;
-      slotsEl.innerHTML='';
-      for(var i=0;i<W.length;i++){ var d=document.createElement('div'); d.className='slot filled'; d.textContent=W[i]; slotsEl.appendChild(d); }
-      speakNow(PHONICS[missOnset]+'... '+PHONICS[missOnset]+W.slice(1).toLowerCase()+'! '+W+'!',0.85,1.2);
-      bigMsg('🎉 '+W+'!');
-      locked=true;
-      var mtok=roundTok;
-      setTimeout(function(){ if(mtok!==roundTok) return; if(mode==='missing') newMissing(); },3400);
-    } else {
-      m.userData.state='shake'; m.userData.anim=0;
-      noteTap(false); missWrong++; bWob=0.7; clueAnim('sad',550);
-      if(missWrong>=2) hintNeeded(missOnset);
-      speak(L+'. Hmm! Listen! '+PHONICS[missOnset]+'...!',0.9,1.2);
-      shakeSlot(0);
-      showToast('Listen for the first sound! 👂');
-    }
-  }
-
-  /* ---------- trace engine: writing readiness ---------- */
-  var TRACE_SEQ=[],traceI=0,traceLetter='';
-  var traceS=0,glyphIdx=[],paintX=null,paintCv=null,lastPt=null,strokeOn=false,traceDone=false,traceAdv=null,traceMoves=0;
-  var guidePulse=0,guideBaseTime=-1,lastGuideRedraw=0;
-  var START_F={A:[0.05,0.95],B:[0.05,0.15],C:[0.95,0.3],D:[0.95,0.25],E:[0.05,0.2],F:[0.05,0.2],G:[0.95,0.5],H:[0.05,0.2],I:[0.5,0.15],J:[0.95,0.15],K:[0.05,0.2],L:[0.05,0.15],M:[0.05,0.95],N:[0.05,0.95],O:[0.15,0.3],P:[0.05,0.95],Q:[0.15,0.3],R:[0.05,0.95],S:[0.9,0.25],T:[0.5,0.15],U:[0.05,0.2],V:[0.05,0.15],W:[0.05,0.15],X:[0.05,0.15],Y:[0.05,0.15],Z:[0.05,0.15]};
-  function buildTraceSeq(){
-    TRACE_SEQ=[];
-    var nm=pilotName();
-    for(var i=0;i<nm.length;i++) if(/[A-Z]/.test(nm[i])) TRACE_SEQ.push(nm[i]);
-    var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-    for(var j=0;j<alpha.length;j++) if(TRACE_SEQ.indexOf(alpha[j])<0) TRACE_SEQ.push(alpha[j]);
-  }
-  function sizeTrace(){
-    var cv=document.getElementById('traceCanvas');
-    var s=Math.min(innerWidth*0.86,innerHeight*0.58,520);
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    cv.style.width=s+'px'; cv.style.height=s+'px';
-    cv.width=Math.round(s*dpr); cv.height=Math.round(s*dpr);
-    traceS=s;
-    var x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0);
-    paintCv=document.createElement('canvas'); paintCv.width=280; paintCv.height=280;
-    paintX=paintCv.getContext('2d');
-    paintX.lineCap='round'; paintX.lineJoin='round'; paintX.strokeStyle='#ff9f2e';
-    return x;
-  }
-  function drawTraceBase(x){
-    x.clearRect(0,0,traceS,traceS);
-    x.fillStyle='#fffdf6'; x.fillRect(0,0,traceS,traceS);
-    var mid=traceS*0.54;
-    x.strokeStyle='rgba(120,140,170,0.25)'; x.lineWidth=2;
-    x.beginPath(); x.moveTo(0,mid); x.lineTo(traceS,mid); x.stroke();
-    x.setLineDash([6,8]);
-    x.beginPath(); x.moveTo(0,mid-traceS*0.30); x.lineTo(traceS,mid-traceS*0.30); x.stroke();
-    x.beginPath(); x.moveTo(0,mid+traceS*0.30); x.lineTo(traceS,mid+traceS*0.30); x.stroke();
-    x.setLineDash([]);
-    x.save();
-    x.setLineDash([11,13]); x.lineWidth=3.5; x.strokeStyle='#9fb0c8';
-    x.font='900 '+Math.round(traceS*0.62)+'px Arial, sans-serif'; x.textAlign='center'; x.textBaseline='middle';
-    x.strokeText(traceLetter,traceS/2,mid);
-    x.restore();
-    /* composite his strokes so redraws preserve them */
-    if(paintCv) x.drawImage(paintCv,0,0,traceS,traceS);
-    /* stroke guide: pulsing start dot + path hint */
-    if(glyphIdx.length){
-      var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9,i2,gi;
-      for(i2=0;i2<glyphIdx.length;i2++){ gi=glyphIdx[i2]; var gx=gi%280,gy=(gi/280)|0;
-        if(gx<bx0)bx0=gx; if(gx>bx1)bx1=gx; if(gy<by0)by0=gy; if(gy>by1)by1=gy; }
-      var sf=START_F[traceLetter]||[0.05,0.2];
-      var sxp=(bx0+(bx1-bx0)*sf[0])*(traceS/280), syp=(by0+(by1-by0)*sf[1])*(traceS/280);
-      var cxp=traceS/2, cyp=mid, dxp=cxp-sxp, dyp=cyp-syp, dl=Math.sqrt(dxp*dxp+dyp*dyp)||1;
-      var ext=dl+traceS*0.14;
-      var exx=sxp+dxp/dl*ext, eyy=syp+dyp/dl*ext;
-      x.save();
-      x.setLineDash([4,9]); x.lineWidth=2.5; x.strokeStyle='rgba(60,170,90,0.5)';
-      x.beginPath(); x.moveTo(sxp,syp); x.lineTo(exx,eyy); x.stroke();
-      x.setLineDash([]);
-      var gp=0.5+0.5*Math.sin(guidePulse*4);
-      x.fillStyle='rgba(60,170,90,'+(0.16+gp*0.22)+')';
-      x.beginPath(); x.arc(sxp,syp,26+gp*8,0,6.2832); x.fill();
-      x.fillStyle='#2ea44f';
-      x.beginPath(); x.arc(sxp,syp,17,0,6.2832); x.fill();
-      x.fillStyle='#fff'; x.font='900 19px Arial, sans-serif'; x.textAlign='center'; x.textBaseline='middle';
-      x.fillText('1',sxp,syp+1);
-      x.restore();
-    }
-  }
-  function nextTraceLetter(){
-    hush();
-    traceLetter=TRACE_SEQ[traceI%TRACE_SEQ.length]; traceI++;
-    traceDone=false;
-    document.getElementById('traceLbl').textContent='✍️ Trace '+traceLetter+' · '+traceLetter+' is for '+LETTERWORDS[traceLetter][0]+' '+LETTERWORDS[traceLetter][1];
-    document.getElementById('t-next').disabled=true;
-    document.getElementById('traceBar').style.width='0%';
-    var off=document.createElement('canvas'); off.width=280; off.height=280;
-    var ox=off.getContext('2d');
-    ox.fillStyle='#000'; ox.font='900 216px Arial, sans-serif'; ox.textAlign='center'; ox.textBaseline='middle';
-    ox.fillText(traceLetter,140,152);
-    var img=ox.getImageData(0,0,280,280).data;
-    glyphIdx=[];
-    for(var yy=0;yy<280;yy+=2){ for(var xx=0;xx<280;xx+=2){ if(img[(yy*280+xx)*4+3]>100) glyphIdx.push(yy*280+xx); } }
-    var x=sizeTrace(); drawTraceBase(x);
-    speakNow('Trace the letter '+traceLetter+' with your finger! '+PHONICS[traceLetter],0.85,1.25);
-  }
-  function traceProgress(){
-    if(!glyphIdx.length||!paintX) return 0;
-    var img=paintX.getImageData(0,0,280,280).data,hit=0;
-    for(var i=0;i<glyphIdx.length;i++){ if(img[glyphIdx[i]*4+3]>60) hit++; }
-    return hit/glyphIdx.length;
-  }
-  function traceSuccessNow(){
-    traceDone=true;
-    document.getElementById('t-next').disabled=false;
-    document.getElementById('traceCard').classList.add('flash');
-    setTimeout(function(){ document.getElementById('traceCard').classList.remove('flash'); },600);
-    addStars(1); logActivity({traces:1});
-    var LW=LETTERWORDS[traceLetter];
-    speakNow('You traced '+traceLetter+'! '+traceLetter+' is for '+LW[0]+'! '+traceLetter+' says '+PHONICS[traceLetter]+'!',0.9,1.25);
-    clearTimeout(traceAdv);
-    var ttok=roundTok;
-    traceAdv=setTimeout(function(){ if(ttok!==roundTok) return; if(mode==='trace') nextTraceLetter(); },2300);
-  }
-  function tracePoint(e){
-    var r=document.getElementById('traceCanvas').getBoundingClientRect();
-    return {x:e.clientX-r.left,y:e.clientY-r.top};
-  }
-  function traceStroke(a,b){
-    var x=document.getElementById('traceCanvas').getContext('2d');
-    x.strokeStyle='rgba(255,159,46,0.95)'; x.lineWidth=16; x.lineCap='round'; x.lineJoin='round';
-    x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke();
-    var f=280/traceS;
-    paintX.lineWidth=20*f;
-    paintX.beginPath(); paintX.moveTo(a.x*f,a.y*f); paintX.lineTo(b.x*f,b.y*f); paintX.stroke();
-  }
-
-  /* ---------- reading road map ---------- */
-  var CREW=[['Chick','🐣'],['Turtle','🐢'],['Bunny','🐰'],['Fox','🦊'],['Panda','🐼'],['Owl','🦉'],['Octo','🐙'],['Unicorn','🦄'],['Dragon','🐲'],['Rocket','🚀'],['UFO','🛸'],['Rainbow','🌈']];
-  var lastCrewCount=-1;
-  function crewCount(){ return Math.min(CREW.length,Math.floor(stars/10)); }
-  function renderMap(){
-    var shelf=document.getElementById('crewShelf');
-    var have=crewCount();
-    shelf.innerHTML='';
-    for(var i=0;i<CREW.length;i++){
-      var d=document.createElement('div'); d.className='crew'+(i<have?'':' egg');
-      d.innerHTML='<span class="em">'+(i<have?CREW[i][1]:'🥚')+'</span><span class="nm">'+(i<have?CREW[i][0]:((i+1)*10)+'⭐')+'</span>';
-      shelf.appendChild(d);
-    }
-    var path=document.getElementById('mapPath');
-    path.innerHTML='';
-    var nextMarked=false;
-    for(var k=0;k<WORDS.length;k++){
-      var W=WORDS[k],isDone=!!doneSet[W.w];
-      var st=document.createElement('div');
-      var cls='stop '+(isDone?'done':(!nextMarked?'next':'locked'));
-      if(!isDone&&!nextMarked) nextMarked=true;
-      st.className=cls;
-      st.innerHTML='<span class="num">'+(isDone?'✓':(k+1))+'</span><span class="em">'+W.e+'</span><span class="w">'+W.w+'</span><span class="st">'+(isDone?'SPELLED!':(cls.indexOf('next')>=0?'▶ UP NEXT!':'✨ locked'))+'</span>';
-      if(isDone||cls.indexOf('next')>=0){
-        (function(idx){ st.addEventListener('click',function(){
-          document.getElementById('mapOverlay').classList.remove('show');
-          if(mode!=='spell') setMode('spell');
-          newWord(idx); hearWord();
-        }); })(k);
-      }
-      path.appendChild(st);
-    }
-    /* word of the day */
-    var now=new Date(),start=new Date(now.getFullYear(),0,0);
-    var doy=Math.floor((now-start)/86400000);
-    var wi=doy%WORDS.length,SW=WORDS[wi],wDone=!!doneSet[SW.w];
-    document.getElementById('wotdEmoji').textContent=SW.e;
-    var ww=document.getElementById('wotdWord'); ww.textContent=SW.w;
-    document.getElementById('wotdCard').classList.toggle('done',wDone);
-    document.getElementById('wotdLabel').textContent=wDone?'🎁 TODAY\'S WORD — DONE!':'🎁 TODAY\'S GIFT WORD';
-    document.getElementById('wotdPlay').textContent=wDone?'✓ Collected — play again':'Play it ➜';
-    document.getElementById('wotdPlay').onclick=function(){
-      document.getElementById('mapOverlay').classList.remove('show');
-      if(mode!=='spell') setMode('spell');
-      newWord(wi); hearWord();
-    };
-  }
-  function openMap(){ renderMap(); document.getElementById('mapOverlay').classList.add('show'); ac(); }
-  document.getElementById('d-map').addEventListener('click',openMap);
-  document.getElementById('m-close').addEventListener('click',function(){ document.getElementById('mapOverlay').classList.remove('show'); });
-  document.getElementById('m-report').addEventListener('click',function(){ location.href='report.html'; });
-
-  /* ---------- modes ---------- */
-  var MODE_BLURBS={spell:'Tap the letters in order to spell the word.',letters:'Free play — tap any letter to hear its name and sound.',trace:'Trace the letter with a finger. Start at the green dot.',rhyme:'Which word rhymes? Listen for the matching ending.',read:'Tap each word left to right, then read the sentence.',sounds:'Hear a sound, tap its letter. S-A-T first!',sight:'Which tile says the word? Look carefully!',missing:'The first sound is missing — which letter starts it?'};
-  var MODE_DOCK={spell:['d-hear','d-stretch','d-next','d-map'],rhyme:['d-hear','d-stretch','d-next','d-map'],read:['d-hear','d-say','d-stretch','d-next','d-map'],sounds:['d-hear','d-next','d-map'],sight:['d-hear','d-next','d-map'],missing:['d-hear','d-stretch','d-next','d-map'],letters:[],trace:[]};
-  var MODE_PILL={spell:'✏️ Spell',letters:'🔤 Letters',trace:'✍️ Trace',rhyme:'👯 Rhyme',read:'📖 Read',sounds:'👂 Sounds',sight:'👁️ Sight',missing:'🧩 First sound'};
-  function applyDock(mo){ var vis=MODE_DOCK[mo]||[];
-    ['d-hear','d-say','d-stretch','d-next','d-map'].forEach(function(id){ document.getElementById(id).style.display=(vis.indexOf(id)>=0)?'':'none'; });
-    var mp=document.getElementById('modePill'); if(mp) mp.textContent=MODE_PILL[mo]||''; }
-  function shakeSlot(i){ var s=slotsEl.children[i]; if(!s) return; s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); setTimeout(function(){ s.classList.remove('shake'); },450); }
-  function setMode(mo){
-    mode=mo; locked=false;
-    document.getElementById('m-spell').classList.toggle('on',mo==='spell');
-    document.getElementById('m-letters').classList.toggle('on',mo==='letters');
-    document.getElementById('b-rhyme').classList.toggle('on',mo==='rhyme');
-    document.getElementById('b-read').classList.toggle('on',mo==='read');
-    document.getElementById('b-sounds').classList.toggle('on',mo==='sounds');
-    document.getElementById('b-sight').classList.toggle('on',mo==='sight');
-    document.getElementById('b-first').classList.toggle('on',mo==='missing');
-    document.getElementById('b-trace').classList.toggle('on',mo==='trace');
-    var mb=document.getElementById('modeBlurb'); if(mb) mb.textContent=MODE_BLURBS[mo]||'';
-    document.getElementById('traceOverlay').classList.toggle('show',mo==='trace');
-    applyDock(mo);
-    if(mo==='trace'){
-      document.getElementById('dock').style.display='none';
-      if(!TRACE_SEQ.length) buildTraceSeq();
-      nextTraceLetter();
-      return;
-    }
-    if(mo==='spell'){
-      document.getElementById('dock').style.display='flex';
-      newWord(wordIdx);
-      speakNow('Tap the letters to spell! '+WORDS[wordIdx].w.split('').join('. '),0.9,1.2);
-    } else if(mo==='rhyme'){
-      document.getElementById('dock').style.display='flex';
-      newRhyme();
-    } else if(mo==='read'){
-      document.getElementById('dock').style.display='flex';
-      newRead();
-    } else if(mo==='sounds'){
-      newSounds();
-    } else if(mo==='sight'){
-      document.getElementById('dock').style.display='flex';
-      newSight();
-    } else if(mo==='missing'){
-      document.getElementById('dock').style.display='flex';
-      newMissing();
-    } else {
-      document.getElementById('dock').style.display='none';
-      swapTiles(function(){
-        var alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-        for(var k=0;k<alpha.length;k++) makeTile(alpha[k],tileColorFor(alpha[k],k));
-        layoutTiles();
-      });
-      speakNow('The alphabet! Tap any letter!',0.9,1.25);
-      showToast('🔤 Tap any letter!');
-    }
-  }
-
-  /* ---------- panel ---------- */
-  document.getElementById('m-spell').addEventListener('click',function(){ setMode('spell'); });
-  document.getElementById('m-letters').addEventListener('click',function(){ setMode('letters'); });
-  document.getElementById('b-trace').addEventListener('click',function(){ setMode(mode==='trace'?'spell':'trace'); });
-  var tcv=document.getElementById('traceCanvas');
-  tcv.addEventListener('pointerdown',function(e){ if(traceDone) return; e.preventDefault(); strokeOn=true; lastPt=tracePoint(e); try{ tcv.setPointerCapture(e.pointerId); }catch(err){} });
-  tcv.addEventListener('pointermove',function(e){
-    if(!strokeOn||traceDone) return; e.preventDefault();
-    var p=tracePoint(e); traceStroke(lastPt,p); lastPt=p;
-    traceMoves++;
-    if((traceMoves%3)===0){
-      var pr=traceProgress();
-      document.getElementById('traceBar').style.width=Math.round(Math.min(1,pr/0.72)*100)+'%';
-      if(pr>=0.72) traceSuccessNow();
-    }
-  });
-  function traceEnd(){ if(!strokeOn) return; strokeOn=false;
-    var pr=traceProgress();
-    document.getElementById('traceBar').style.width=Math.round(Math.min(1,pr/0.72)*100)+'%';
-    if(pr>=0.72&&!traceDone) traceSuccessNow(); }
-  tcv.addEventListener('pointerup',traceEnd);
-  tcv.addEventListener('pointercancel',traceEnd);
-  tcv.addEventListener('pointerleave',traceEnd);
-  document.getElementById('t-clear').addEventListener('click',function(){
-    paintX&&paintX.clearRect(0,0,280,280);
-    drawTraceBase(document.getElementById('traceCanvas').getContext('2d'));
-    traceDone=false; traceMoves=0;
-    document.getElementById('traceBar').style.width='0%';
-    document.getElementById('t-next').disabled=true;
-  });
-  document.getElementById('t-next').addEventListener('click',nextTraceLetter);
-  document.getElementById('t-close').addEventListener('click',function(){ setMode('spell'); });
-  document.getElementById('t-hear').addEventListener('click',function(){ if(traceLetter) speakNow(traceLetter+'. '+PHONICS[traceLetter]+'.',0.8,1.25); });
-  document.getElementById('b-rhyme').addEventListener('click',function(){ setMode('rhyme'); });
-  document.getElementById('b-read').addEventListener('click',function(){ setMode('read'); });
-  document.getElementById('b-sight').addEventListener('click',function(){ setMode('sight'); });
-  document.getElementById('b-first').addEventListener('click',function(){ setMode('missing'); });
-  var skyIdx=0;
-  var SKYS=[{n:'Space',bg:0x04040c,halo:0xffffff},{n:'Ocean',bg:0x06283d,halo:0xbfe9ff},{n:'Sunset',bg:0x2b1030,halo:0xffc0e0}];
-  document.getElementById('b-sky').addEventListener('click',function(){
-    skyIdx=(skyIdx+1)%SKYS.length;
-    scene.background.setHex(SKYS[skyIdx].bg); scene.fog.color.setHex(SKYS[skyIdx].bg);
-    halo.material.color.setHex(SKYS[skyIdx].halo);
-    showToast('🌈 '+SKYS[skyIdx].n+' sky!');
-  });
-  document.getElementById('b-sounds').addEventListener('click',function(){ setMode('sounds'); });
-  var slowBtn=document.getElementById('b-slow');
-  slowBtn.addEventListener('click',function(){ slowVoice=!slowVoice; slowBtn.classList.toggle('on',slowVoice);
-    showToast(slowVoice?'🐢 Slow talking on!':'Talking speed normal!'); });
-  var caseBtn=document.getElementById('b-case');
-  caseBtn.addEventListener('click',function(){ lowerMode=!lowerMode; caseBtn.classList.toggle('on',lowerMode);
-    setMode(mode); showToast(lowerMode?'Little letters! abc!':'Big letters! ABC!'); });
-  document.getElementById('b-next').addEventListener('click',function(){ if(mode==='rhyme'){ newRhyme(); return; } if(mode==='read'){ readIdx++; newRead(); return; } if(mode==='sounds'){ askSound(false); return; } if(mode==='sight'){ sightIdx++; newSight(); return; } if(mode==='missing'){ newMissing(); return; } if(mode!=='spell') setMode('spell'); newWord(wordIdx+1); speakNow(WORDS[wordIdx].w.split('').join('. '),0.9,1.2); });
-  function hearWord(){
-    if(mode==='rhyme'&&rhymeTarget){ speakNow(rhymeTarget.w.split('').join('. ')+'. '+rhymeTarget.w+'! '+rhymeTarget.f,0.8,1.2); return; }
-    if(mode==='read'&&readCur){ var S=readCur; speakNow(S.t+'. '+S.t+'!',0.75,1.2); return; }
-    if(mode==='sounds'&&soundTarget){ speakNow('Find '+PHONICS[soundTarget]+'!',0.8,1.25); return; }
-    if(mode==='sight'){ var w0=SIGHT[sightIdx%SIGHT.length]; speakNow(w0+'. '+w0+'!',0.8,1.2); return; }
-    if(mode==='missing'&&missTarget){ speakNow(missTarget.w+' is missing its first sound! '+PHONICS[missOnset]+'...!',0.85,1.2); return; }
-    var W=WORDS[wordIdx]; speakNow(W.w.split('').join('. ')+'. '+W.w+'! '+W.f,0.8,1.2);
-  }
-  document.getElementById('b-hear').addEventListener('click',hearWord);
-  document.getElementById('d-hear').addEventListener('click',hearWord);
-  function stretchPh(L){ var s=PHONICS[L]||L.toLowerCase(); return s[0]+s[0]+s[0]+s.slice(1); }
-  function stretchWord(w){ return w.split('').map(stretchPh).join('... ')+'... '+w+'!'; }
-  document.getElementById('d-stretch').addEventListener('click',function(){
-    var w=null;
-    if(mode==='spell') w=WORDS[wordIdx].w;
-    else if(mode==='rhyme'&&rhymeTarget) w=rhymeTarget.w;
-    else if(mode==='read'&&readCur) w=readCur.t;
-    else if(mode==='missing'&&missTarget) w=missTarget.w;
-    else if(mode==='sight') w=SIGHT[sightIdx%SIGHT.length];
-    if(!w){ showToast('Pick a word first! 📖'); return; }
-    speakNow(w.split(' ').map(stretchWord).join(' '),0.7,1.2);
-    showToast('🐌 Ssslllooowww...');
-  });
-  document.getElementById('d-next').addEventListener('click',function(){ if(mode==='rhyme'){ newRhyme(); return; } if(mode==='read'){ readIdx++; newRead(); return; } if(mode==='sounds'){ askSound(false); return; } if(mode==='sight'){ sightIdx++; newSight(); return; } if(mode==='missing'){ newMissing(); return; } newWord(wordIdx+1); });
-  document.getElementById('b-abc').addEventListener('click',function(){
-    speakNow('A B C D E F G. H I J K L M N O P. Q R S. T U V. W X. Y and Z!',0.8,1.25);
-    showToast('🎵 Sing with me!');
-  });
-  var voiceBtn=document.getElementById('b-voice');
-  voiceBtn.addEventListener('click',function(){ voiceOn=!voiceOn; voiceBtn.classList.toggle('on',voiceOn);
-    if(!voiceOn){ try{ window.speechSynthesis.cancel(); }catch(e){} } });
-  var trickyBtn=document.getElementById('b-tricky');
-  trickyBtn.addEventListener('click',function(){ tricky=!tricky; trickyBtn.classList.toggle('on',tricky);
-    if(mode==='spell') newWord(wordIdx); showToast(tricky?'😈 Tricky letters on!':'Tricky letters off'); });
-  var vowelBtn=document.getElementById('b-vowels');
-  vowelBtn.addEventListener('click',function(){ vowelMode=!vowelMode; vowelBtn.classList.toggle('on',vowelMode);
-    setMode(mode); showToast(vowelMode?'🔴 Vowels are red now! A E I O U!':'🌈 Rainbow letters!'); });
-  document.getElementById('b-reset').addEventListener('click',function(){
-    var btn=this;
-    if(btn.dataset.arm==='1'){ stars=0; starsEl.textContent='0'; saveStars(); doneSet={}; saveWords(); syncWordGrid(); refreshWordsChip(); btn.dataset.arm=''; btn.textContent='Reset ⭐'; showToast('Fresh start for Aury! 🚀'); return; }
-    btn.dataset.arm='1'; btn.textContent='Sure? Tap again!';
-    showToast('Tap Reset again to clear Aury’s stars');
-    setTimeout(function(){ btn.dataset.arm=''; btn.textContent='Reset ⭐'; },3000);
-  });
-  try{
-    var savedName=(localStorage.getItem('words-name')||'AURY').toUpperCase().replace(/[^A-Z]/g,'');
-    if(!savedName) savedName='AURY';
-    try{ document.getElementById('nameInput').value=savedName; }catch(e){}
-    if(savedName.length>=2) WORDS.push({w:savedName,e:'🚀',f:'That spells YOUR name, Aury! '+savedName+'!'});
-  }catch(e){}
-  var grid=document.getElementById('wordGrid');
-  function addWordButton(W,i){
-    var b=document.createElement('button'); b.textContent=W.e; b.title=W.w;
-    b.addEventListener('click',function(){ if(mode!=='spell') setMode('spell'); newWord(i); hearWord(); });
-    grid.appendChild(b);
-  }
-  WORDS.forEach(function(W,i){ addWordButton(W,i); });
-  refreshWordsChip();
-  if(readLvl===1&&l1Count()>=4){ readLvl=2; saveReadProg(); }
-  document.getElementById('b-name').addEventListener('click',function(){
-    var nm=(document.getElementById('nameInput').value||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,8);
-    if(nm.length<2){ showToast('Type a name first! ✏️'); return; }
-    try{ localStorage.setItem('words-name',nm); }catch(e){}
-    var existing=-1;
-    for(var i=0;i<WORDS.length;i++){ if(WORDS[i].f.indexOf('YOUR name')>=0){ existing=i; break; } }
-    if(existing>=0){ WORDS[existing]={w:nm,e:'🚀',f:'That spells YOUR name, Aury! '+nm+'!'}; FAMS=null; }
-    else { WORDS.push({w:nm,e:'🚀',f:'That spells YOUR name, Aury! '+nm+'!'}); addWordButton(WORDS[WORDS.length-1],WORDS.length-1); }
-    FAMS=null;
-    if(mode!=='spell') setMode('spell');
-    newWord(existing>=0?existing:WORDS.length-1);
-    refreshWordsChip();
-    speakNow('Yay Aury! Now spell YOUR name! '+nm.split('').join('. '),0.9,1.25);
-    showToast('⭐ Aury, now spell YOUR name!');
-  });
-  var panel=document.getElementById('panel');
-  document.getElementById('panelToggle').addEventListener('click',function(){ panel.classList.toggle('hidden'); });
-  if(innerWidth<720) panel.classList.add('hidden');
-  window.addEventListener('keydown',function(e){
-    if(!e.key) return; var k=e.key.toLowerCase();
-    if(k==='h') document.body.classList.toggle('ui-hidden');
-  });
-
-  /* ---------- loop ---------- */
-  var clock=new THREE.Clock(),first=true;
-  function animate(){
-    requestAnimationFrame(animate);
-    var rawDt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
-    guidePulse+=rawDt;
-    starfield.material.opacity=0.72+Math.sin(t*1.7)*0.1;
-    flareMat.opacity=0.42+Math.sin(t*1.1)*0.12;
-    neb1.position.x=-30+Math.sin(t*0.05)*4; neb1.position.y=10+Math.cos(t*0.04)*2;
-    neb2.position.x=28+Math.cos(t*0.045)*4;
-    neb3.position.y=22+Math.sin(t*0.038)*2;
-    floorSheen.material.opacity=0.26+Math.sin(t*0.9)*0.05;
-    var dp=dustGeo.attributes.position.array;
-    for(var di=0;di<DUST_N;di++){ dp[di*3+1]=dustBase[di*3+1]+Math.sin(t*0.35+dustPhase[di])*0.45; dp[di*3]=dustBase[di*3]+Math.cos(t*0.22+dustPhase[di])*0.3; }
-    dustGeo.attributes.position.needsUpdate=true;
-    if(mode==='trace'&&t-lastGuideRedraw>0.15){ lastGuideRedraw=t; drawTraceBase(document.getElementById('traceCanvas').getContext('2d')); }
-    if(autoDrift&&!dragging) tYaw+=rawDt*0.06;
-
-    var faceYaw=Math.atan2(camera.position.x-target.x,camera.position.z-target.z);
-    for(var i=tiles.length-1;i>=0;i--){
-      var m=tiles[i],u=m.userData;
-      if(u.state==='enter'){
-        u.anim+=rawDt;
-        var p=u.anim/0.55;
-        if(p<0){ m.position.set(u.home.x,u.home.y+9,u.home.z); }
-        else {
-          var cc=clamp(p,0,1),k=1+2.70158*Math.pow(cc-1,3)+1.70158*Math.pow(cc-1,2);
-          m.position.set(u.home.x,u.home.y+9*(1-k),u.home.z);
-          m.rotation.y=3*(1-cc);
-          if(cc>=1){ u.state='idle'; u.thump=1; m.position.copy(u.home); m.rotation.set(0,faceYaw,0); }
-        }
-      } else if(u.state==='idle'){
-        m.position.y=u.home.y+Math.sin(t*1.6+u.phase)*0.22;
-        m.rotation.y=faceYaw+Math.sin(t*0.9+u.phase)*0.06;
-        m.rotation.x=0;
-        var thx=1,thy=1;
-        if(u.thump>0){ u.thump=Math.max(0,u.thump-rawDt*2.5); var tsq=Math.sin(u.thump*Math.PI); thx=1+0.22*tsq; thy=1-0.22*tsq; }
-        var wv=1+0.028*Math.sin(t*2.2-i*0.55);
-        if(u.hint){
-          var hp=1.12+Math.sin(t*6+u.phase)*0.1;
-          m.scale.set(hp*thx*wv,hp*thy*wv,hp*thx*wv);
-          u.mats[1].emissiveIntensity=0.45;
-        } else {
-          var targetS=(hovered===m)?1.18:1;
-          if(u.hov===undefined) u.hov=1;
-          u.hov+=(targetS-u.hov)*Math.min(1,rawDt*10);
-          m.scale.set(u.hov*thx*wv,u.hov*thy*wv,u.hov*thx*wv);
-          u.mats[1].emissiveIntensity=0.12+((u.hov-1)/0.18)*0.3;
-        }
-      } else if(u.state==='jump'){
-        u.anim+=rawDt;
-        m.position.y=u.home.y+Math.sin(Math.min(1,u.anim*2.2)*Math.PI)*1.1;
-        m.rotation.y+=rawDt*6;
-        if(u.anim>0.6){ u.state='idle'; m.position.copy(u.home); m.rotation.set(0,faceYaw,0); }
-      } else if(u.state==='shake'){
-        u.anim+=rawDt;
-        m.rotation.z=Math.sin(u.anim*38)*0.3*Math.max(0,1-u.anim*1.8);
-        if(u.anim>0.7){ u.state='idle'; m.rotation.z=0; }
-      } else if(u.state==='leave'){
-        u.anim+=rawDt;
-        var lk=Math.max(0,1-u.anim/0.28);
-        m.scale.set(lk,lk,lk);
-        m.position.y=u.home.y-0.8*(1-lk);
-      } else if(u.state==='fly'){
-        u.anim+=rawDt;
-        m.position.y+=rawDt*7;
-        m.rotation.y+=rawDt*9;
-        if((frame&1)===0) spawnTrail(m.position.x,m.position.y,m.position.z);
-        var f=1-u.anim/0.55;
-        for(var j=0;j<u.mats.length;j++){ u.mats[j].opacity=Math.max(0,f); }
-        var s=1+u.anim*0.8; m.scale.set(s,s,s);
-        if(u.anim>=0.55){ disposeTile(m); tiles.splice(i,1); }
-      }
-      if(u.blob){ u.blob.position.x=m.position.x; u.blob.position.z=m.position.z; }
-    }
-
-    for(var bi=bursts.length-1;bi>=0;bi--){ var B=bursts[bi]; B.life+=rawDt;
-      var bp=B.m.geometry.attributes.position.array;
-      for(var bj=0;bj<B.v.length;bj++){ B.v[bj].y-=rawDt*6;
-        bp[bj*3]+=B.v[bj].x*rawDt; bp[bj*3+1]+=B.v[bj].y*rawDt; bp[bj*3+2]+=B.v[bj].z*rawDt;
-        B.v[bj].multiplyScalar(0.985); }
-      B.m.geometry.attributes.position.needsUpdate=true;
-      B.m.material.opacity=Math.max(0,1-B.life/1.3);
-          if(B.life>1.3){ scene.remove(B.m); B.m.geometry.dispose(); B.m.material.dispose(); bursts.splice(bi,1); } }
-        for(var tri=trails.length-1;tri>=0;tri--){ var TR=trails[tri]; TR.life+=rawDt;
-          TR.m.material.opacity=Math.max(0,0.85*(1-TR.life/0.4));
-          var tsc=TR.m.scale.x,ns=Math.max(0.01,tsc-rawDt*1.2); TR.m.scale.set(ns,ns,1);
-          if(TR.life>=0.4){ scene.remove(TR.m); TR.m.material.dispose(); trails.splice(tri,1); } }
-
-    halo.material.opacity=0.3+Math.sin(t*1.8)*0.06+haloPulse*0.45;
-    halo.scale.set(20+haloPulse*7,12+haloPulse*4,1);
-    haloPulse=Math.max(0,haloPulse-rawDt*0.9);
-
-    /* meteor */
-    meteorT-=rawDt;
-    if(meteorLife>0){
-      meteorLife-=rawDt;
-      meteor.position.addScaledVector(meteorVel,rawDt);
-      meteor.material.opacity=Math.max(0,meteorLife/0.9)*0.85;
-      if(meteorLife<=0) meteor.material.opacity=0;
-    } else if(meteorT<=0&&!document.hidden){
-      meteorLife=0.9; meteorT=9+Math.random()*9;
-      meteor.position.set(-18+Math.random()*30,11+Math.random()*7,-14);
-      meteorVel.set(-13-Math.random()*5,-8-Math.random()*3,0);
-      meteor.material.rotation=Math.atan2(meteorVel.y,meteorVel.x);
-      meteor.material.opacity=0.85;
-    }
-
-    /* hover */
-    frame++;
-    if((frame%2)===0){
-      if(dragging){ hovered=null; }
-      else {
-        var hr=canvas.getBoundingClientRect();
-        hoverRay.setFromCamera(new THREE.Vector2(((hovX-hr.left)/hr.width)*2-1,-((hovY-hr.top)/hr.height)*2+1),camera);
-        var hh=hoverRay.intersectObjects(tiles,false);
-        hovered=null;
-        for(var hi=0;hi<hh.length;hi++){ if(hh[hi].object.userData.state==='idle'){ hovered=hh[hi].object; break; } }
-      }
-      canvas.style.cursor=hovered?'pointer':'default';
-    }
-
-    /* buddy */
-    var lookTarget=hovered;
-    if(!lookTarget){ for(var qj=0;qj<tiles.length;qj++){ if(tiles[qj].userData.hint&&tiles[qj].userData.state==='idle'){ lookTarget=tiles[qj]; break; } } }
-    bLook+=(((lookTarget)?clamp((lookTarget.position.x-buddy.position.x)*0.09,-0.5,0.5):0)-bLook)*Math.min(1,rawDt*5);
-    bSpin+=bSpinV*rawDt; bSpinV*=Math.pow(0.2,rawDt);
-    bLoop+=bLoopV*rawDt; bLoopV*=Math.pow(0.25,rawDt);
-    if(bJumpY>0||bJumpV!==0){ bJumpY+=bJumpV*rawDt; bJumpV-=9*rawDt; if(bJumpY<=0){ bJumpY=0; bJumpV=0; } }
-    bWob=Math.max(0,bWob-rawDt*1.4);
-    buddy.position.y=BUDDY_Y+Math.sin(t*2)*0.22+bJumpY+((lookTarget&&lookTarget.userData.hint)?Math.abs(Math.sin(t*6))*0.35:0);
-    buddy.rotation.set(bLoop,bLook+bSpin,Math.sin(t*1.3)*0.06+Math.sin(t*30)*0.14*bWob);
-    bFlame.scale.set(0.85+Math.sin(t*28)*0.18+(bJumpV>0?0.5:0),1.1+Math.sin(t*31)*0.22+(bJumpV>0?0.7:0),1);
-    var bss=0.45+Math.sin(t*5)*0.1+pupilPop*0.25; bStar.scale.set(bss,bss,1);
-
-    /* idle nudge */
-    if(!document.hidden&&Date.now()-lastAct>25000){
-      lastAct=Date.now();
-      bJumpV=2.4; bSpinV+=3;
-      var nudges=['Go Aury! Tap a letter! You can do it!','Psst! Rocco believes in you, Aury!','Which one is next, Captain Aury? Hmm!','Tap tap tap, Aury!'];
-      speak(nudges[(Math.random()*nudges.length)|0],0.95,1.3);
-    }
-    nextBlink-=rawDt;
-    var eyeS=1;
-    if(nextBlink<0){ if(nextBlink<-0.14){ nextBlink=2+Math.random()*3; } else eyeS=0.12; }
-    eyeL.group.scale.y=eyeS; eyeR.group.scale.y=eyeS;
-    var pScale=1+pupilPop*0.9;
-    eyeL.pupil.scale.set(pScale,pScale,1); eyeR.pupil.scale.set(pScale,pScale,1);
-    pupilPop=Math.max(0,pupilPop-rawDt*2.2);
-    var lookX=hovered?clamp((hovered.position.x-buddy.position.x)*0.03,-0.05,0.05):0;
-    eyeL.pupil.position.x=lookX; eyeR.pupil.position.x=lookX;
-
-    applyCam();
-    if(composer) composer.render(); else renderer.render(scene,camera);
-    if(first){ first=false; document.getElementById('loader').classList.add('done'); }
-  }
-  window.addEventListener('resize',function(){
-    camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);
-    if(composer){ composer.setSize(innerWidth,innerHeight);
-      if(fxaaPass){ var fxpr2=renderer.getPixelRatio(); fxaaPass.material.uniforms['resolution'].value.set(1/(innerWidth*fxpr2),1/(innerHeight*fxpr2)); } }
-    layoutTiles(false);
-    buddyFit();
-    if(mode==='trace'&&traceLetter){
-      var keep=null;
-      try{ if(paintCv){ keep=document.createElement('canvas'); keep.width=280; keep.height=280; keep.getContext('2d').drawImage(paintCv,0,0); } }catch(e){}
-      var x=sizeTrace();
-      try{ if(keep) paintX.drawImage(keep,0,0); }catch(e){}
-      drawTraceBase(x);
-      document.getElementById('traceBar').style.width=Math.round(Math.min(1,traceProgress()/0.72)*100)+'%';
-    }
-  });
-
-  applyCam();
-  buddyFit();
-  newWord(0);
-  (function(){
-    var qi=-1;
-    try{ var m=/[?&]word=([A-Za-z]{1,8})/.exec(location.search);
-      if(m){ var qw=m[1].toUpperCase();
-        for(var i=0;i<WORDS.length;i++){ if(WORDS[i].w===qw){ qi=i; break; } } } }catch(e){}
-    if(qi>=0){ newWord(qi); hearWord(); }
-    else showToast('👆 Go Aury! Tap the letters to spell! 🔊');
-  })();
-  window.addEventListener('pointerdown',function(){
-    speak('Hello Aury! Tap the letters to spell '+WORDS[wordIdx].w+'!',0.9,1.25);
-  },{once:true});
-  animate();
-})();
-</script>
-</body>
+      <div
+        class="crew-progress"
+        id="crewProgress"
+        role="progressbar"
+        aria-label="Progress to your next crew member"
+        aria-valuemin="0"
+        aria-valuemax="10"
+        aria-valuenow="0"
+      >
+        <i></i>
+      </div>
+      <div class="crew-grid" id="crewGrid"></div>
+      <p class="crew-note">Tap a friend to bring them along.</p>
+    </dialog>
+    <dialog id="wordDialog" aria-labelledby="wordDialogTitle">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="wordDialogTitle">Pick a word</h2>
+          <p>Tap a picture to spell.</p>
+        </div>
+        <button class="icon-button" data-close aria-label="Close word picker">
+          ✕
+        </button>
+      </div>
+      <div id="wordGrid" class="word-grid"></div>
+      <a class="dialog-link" href="report.html">See your progress ↗</a>
+    </dialog>
+    <dialog id="activityDialog" aria-labelledby="activityDialogTitle">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="activityDialogTitle">What shall we try?</h2>
+          <p>A little listening. A little reading.</p>
+        </div>
+        <button class="icon-button" data-close aria-label="Close activities">
+          ✕
+        </button>
+      </div>
+      <div class="activity-grid">
+        <button data-mode="letters">
+          <span aria-hidden="true">🔤</span><strong>Letters</strong
+          ><small>Explore the alphabet</small>
+        </button>
+        <button data-mode="sounds">
+          <span aria-hidden="true">👂</span><strong>Sounds</strong
+          ><small>Listen for the first sound</small>
+        </button>
+        <button data-mode="rhyme">
+          <span aria-hidden="true">🐱</span><strong>Rhyme</strong
+          ><small>Find matching endings</small>
+        </button>
+        <button data-mode="missing">
+          <span aria-hidden="true">🧩</span><strong>First letter</strong
+          ><small>Finish the word</small>
+        </button>
+        <button data-mode="sight">
+          <span aria-hidden="true">👀</span><strong>Sight words</strong
+          ><small>Find the word you hear</small>
+        </button>
+        <button data-mode="read">
+          <span aria-hidden="true">📖</span><strong>Read</strong
+          ><small>Build a sentence</small>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="settingsTitle">For grown-ups</h2>
+          <p>Make practice feel right for your child.</p>
+        </div>
+        <button class="icon-button" data-close aria-label="Close settings">
+          ✕
+        </button>
+      </div>
+      <div class="setting">
+        <label for="voiceEnabled"
+          ><strong>Voice</strong
+          ><small>Letter names and spoken clues</small></label
+        ><input type="checkbox" id="voiceEnabled" role="switch" checked />
+      </div>
+      <div class="setting">
+        <label for="slowVoice"
+          ><strong>Slower speech</strong
+          ><small>More time to listen</small></label
+        ><input type="checkbox" id="slowVoice" role="switch" />
+      </div>
+      <div class="voice-settings">
+        <label for="voiceSelect">Speaking voice</label>
+        <div class="voice-row">
+          <select id="voiceSelect" aria-describedby="voiceStatus">
+            <option value="rocket-warm">Rocket · Warm</option>
+          </select>
+          <button id="previewVoice" class="quiet-button" type="button">
+            Preview
+          </button>
+        </div>
+        <p id="voiceStatus" role="status"></p>
+        <details class="voice-help">
+          <summary>About device voices</summary>
+          <p>
+            Rocket voices play without installing a speech pack. Device voices
+            come from your browser and operating system; Firefox and Chrome may
+            offer different choices. Custom names use a device voice.
+          </p>
+        </details>
+      </div>
+      <div class="reading-settings">
+        <label for="readingPace">Reading pace</label>
+        <select id="readingPace" aria-describedby="readingPaceHelp">
+          <option value="auto">Grow with progress</option>
+          <option value="starter">Starter sentences</option>
+          <option value="longer">Longer sentences</option>
+        </select>
+        <p id="readingPaceHelp">
+          Stay with shorter sentences for more practice, or switch when your
+          child is ready.
+        </p>
+      </div>
+      <div class="setting">
+        <label for="lowercase"
+          ><strong>Lowercase letters</strong
+          ><small>Tracing always practices capitals</small></label
+        ><input type="checkbox" id="lowercase" role="switch" />
+      </div>
+      <div class="setting">
+        <label for="extraLetters"
+          ><strong>Extra letter choices</strong
+          ><small>Add two choices to spelling</small></label
+        ><input type="checkbox" id="extraLetters" role="switch" />
+      </div>
+      <div class="setting">
+        <label for="colorVowels"
+          ><strong>Highlight vowels</strong
+          ><small>Make A, E, I, O, U stand out</small></label
+        ><input type="checkbox" id="colorVowels" role="switch" />
+      </div>
+      <form id="nameForm">
+        <label for="nameInput">Your child's name</label>
+        <div class="name-row">
+          <input
+            id="nameInput"
+            maxlength="8"
+            pattern="[A-Za-z]{2,8}"
+            required
+            autocomplete="off"
+            spellcheck="false"
+            value="AURY"
+          /><button class="next-button" type="submit">Save</button>
+        </div>
+        <p id="nameStatus" role="status">
+          2–8 letters. Their name becomes a spelling word.
+        </p>
+      </form>
+      <p class="grownup-note">
+        Tracing follows each stroke in order. A slip only repeats that stroke.
+        Letters that were hard come back the next day; easy ones wait longer.
+        With a keyboard or switch, press Enter on the letter and each stroke draws
+        itself. Stars and words stay on this device.
+      </p>
+      <a class="dialog-link" href="words.html?all">Spelling and word games</a>
+      <a class="dialog-link" href="report.html">His progress</a>
+      <a class="dialog-link" href="audio/words/credits.html">Voice sources</a>
+    </dialog>
+    <noscript
+      ><p class="audio-note">
+        Turn on JavaScript to trace letters.
+      </p></noscript
+    >
+  </body>
 </html>

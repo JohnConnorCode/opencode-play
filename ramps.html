@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Predict, roll, and investigate. Compare ramp height and wood or felt surfaces with two identical balls in a calm 3D lab."
+    />
+    <meta name="theme-color" content="#f5f0e7" />
+    <title>Rolling Lab · Aury’s adventures</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔬%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="ramps.css" />
+    <link rel="stylesheet" href="adventures.css" />
+    <script defer src="vendor/three-r128.min.js"></script>
+    <script defer src="ramps-physics.js"></script>
+    <script defer src="data/ramps-voice-manifest.js"></script>
+    <script defer src="words-voice.js"></script>
+    <script defer src="ramps-scene.js"></script>
+    <script defer src="ramps.js"></script>
+    <script defer src="adventures.js"></script>
+  <link rel="stylesheet" href="way-home.css">
+</head>
+  <body data-adventure-page="ramps" data-graphics="loading">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <header class="lab-header adventure-header">
+      <button id="hear" class="quiet-button" aria-label="Hear the question">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M11 4 6 8H3v8h3l5 4V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"
+          /></svg
+        ><span id="hearLabel">Hear</span>
+      </button>
+    </header>
+    <main>
+      <nav class="experiments" aria-label="What to investigate">
+        <button data-mode="height" aria-pressed="true">
+          <svg viewBox="0 0 30 22" aria-hidden="true">
+            <path d="M3 18h24M5 16l19-12v12Z" /></svg
+          >Height
+        </button>
+        <button data-mode="surface" aria-pressed="false">
+          <svg viewBox="0 0 30 22" aria-hidden="true">
+            <path d="M3 8h24M3 16l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3" /></svg
+          >Surface
+        </button>
+      </nav>
+      <div class="lab-layout">
+        <section class="workspace" aria-labelledby="question">
+          <div class="question-row">
+            <h1 id="question">Which ball reaches the line first?</h1>
+            <button
+              id="turnView"
+              aria-pressed="false"
+              class="view-button"
+              aria-label="See the ramps from above"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+              </svg>
+            </button>
+          </div>
+          <div
+            id="stage"
+            class="stage"
+            role="img"
+            aria-label="Two identical balls on wooden ramps. Blue starts higher than Orange."
+          >
+            <div id="scene" aria-hidden="true"></div>
+            <svg id="picture" viewBox="0 0 900 460" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="feltTexture"
+                  width="8"
+                  height="8"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="8" height="8" fill="#687c6c" />
+                  <path d="m0 4 4-4 4 4-4 4Z" fill="none" stroke="#ffffff20" />
+                </pattern>
+                <linearGradient id="blueBall" x2=".7" y2="1">
+                  <stop stop-color="#62b4dc" />
+                  <stop offset="1" stop-color="#1b577c" />
+                </linearGradient>
+                <linearGradient id="orangeBall" x2=".7" y2="1">
+                  <stop stop-color="#ffc072" />
+                  <stop offset="1" stop-color="#ba572b" />
+                </linearGradient>
+              </defs>
+              <g data-picture-lane="0">
+                <text x="32" y="35" fill="#2b6e96">Blue</text>
+                <path class="picture-base" />
+                <path class="picture-top" />
+                <path class="picture-line" />
+                <circle r="16" fill="url(#blueBall)" />
+              </g>
+              <g data-picture-lane="1">
+                <text x="32" y="261" fill="#b05c32">Orange</text>
+                <path class="picture-base" />
+                <path class="picture-top" />
+                <path class="picture-line" />
+                <circle r="16" fill="url(#orangeBall)" />
+              </g>
+            </svg>
+            <span class="stage-label">Finish line</span>
+            <div id="graphicsNotice" hidden>
+              <span>Picture view</span
+              ><button id="retryGraphics">Try 3D</button>
+            </div>
+          </div>
+          <div class="prediction-row" role="group" aria-label="Your prediction">
+            <button data-predict="blue" aria-pressed="false">
+              <span class="ball-dot blue" aria-hidden="true"></span>Blue
+            </button>
+            <button data-predict="orange" aria-pressed="false">
+              <span class="ball-dot orange" aria-hidden="true"></span>Orange
+            </button>
+            <button data-predict="together" aria-pressed="false">
+              <span class="two-dots" aria-hidden="true"
+                ><i class="ball-dot blue"></i
+                ><i class="ball-dot orange"></i></span
+              >Together
+            </button>
+          </div>
+          <div class="action-row">
+            <button id="roll" class="roll-button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 11 7-11 7Z" /></svg
+              ><span id="rollLabel">Roll both balls</span>
+            </button>
+            <button
+              id="pause"
+              class="quiet-button"
+              aria-label="Pause rolling"
+              hidden
+            >
+              Ⅱ
+            </button>
+            <button
+              id="reset"
+              class="quiet-button"
+              aria-label="Reset the experiment"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9a8 8 0 1 1 0 6M4 3v6h6" />
+              </svg>
+            </button>
+          </div>
+          <p id="instruction" class="instruction">
+            Choose Blue, Orange, or Together.
+          </p>
+          <section id="result" class="result" aria-live="polite" hidden>
+            <h2 id="resultTitle"></h2>
+            <p id="resultText"></p>
+            <p id="predictionNote"></p>
+          </section>
+          <p id="audioNotice" class="audio-notice" role="status" hidden></p>
+        </section>
+        <aside class="investigation" aria-labelledby="changeTitle">
+          <div class="investigation-heading">
+            <h2 id="changeTitle">Change the heights</h2>
+            <p id="comparison">
+              Both tracks are wood. Both balls are the same.
+            </p>
+          </div>
+          <div class="ramp-settings">
+            <fieldset class="ramp-control blue-control">
+              <legend>
+                <span class="ball-dot blue" aria-hidden="true"></span>Blue ramp
+              </legend>
+              <div id="blueChoices" class="setting-choices"></div>
+            </fieldset>
+            <fieldset class="ramp-control orange-control">
+              <legend>
+                <span class="ball-dot orange" aria-hidden="true"></span>Orange
+                ramp
+              </legend>
+              <div id="orangeChoices" class="setting-choices"></div>
+            </fieldset>
+          </div>
+          <button id="newSetup" class="new-setup">
+            Try a new setup <span aria-hidden="true">↗</span>
+          </button>
+          <details class="grown-ups">
+            <summary>Grown-up guide</summary>
+            <div>
+              <p>
+                Ask what he thinks will happen, then let him test it. Try the
+                same idea with a ball and a ramp at home.
+              </p>
+              <p id="guideConcept">
+                Keep the surface the same and change the starting height. Ask:
+                “What changed?”
+              </p>
+              <label class="switch-row" for="stepMode"
+                ><span>Step through the motion</span
+                ><input id="stepMode" type="checkbox" role="switch"
+              /></label>
+              <label class="voice-label" for="voice">Speaking voice</label
+              ><select id="voice">
+                <option value="ramps-warm">Warm</option>
+                <option value="ramps-bright">Bright</option>
+              </select>
+              <label class="switch-row" for="slowVoice"
+                ><span>Speak more slowly</span
+                ><input id="slowVoice" type="checkbox" role="switch"
+              /></label>
+              <p>
+                Sound plays only when Hear is tapped. The same button stops it.
+              </p>
+              <details class="model-note">
+                <summary>How this experiment works</summary>
+                <p>
+                  The balls have the same size, mass, and solid shape. They
+                  start from rest and release together. Height trials use the
+                  same wood surface. Surface trials use the same ramp height.
+                </p>
+                <p>
+                  This model assumes rolling without slipping and simplifies
+                  energy lost to rolling resistance. The soft felt here absorbs
+                  more energy than wood. Surface effects can differ with real
+                  materials. The shared landing mat slows both balls after the
+                  finish line.
+                </p>
+                <p>
+                  <a
+                    href="https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion"
+                    target="_blank"
+                    rel="noopener"
+                    >Rolling physics · OpenStax ↗</a
+                  ><a
+                    href="https://www.naeyc.org/resources/pubs/yc/sep2018/design-process-engineering-preschool"
+                    target="_blank"
+                    rel="noopener"
+                    >Preschool investigations · NAEYC ↗</a
+                  ><a href="audio/words/credits.html"
+                    >Included voice sources ↗</a
+                  >
+                </p>
+              </details>
+            </div>
+          </details>
+          <details class="notebook">
+            <summary>What we tried <span id="trialCount">0</span></summary>
+            <ol id="trials"></ol>
+            <p id="saveNote">Experiments stay on this device.</p>
+          </details>
+        </aside>
+      </div>
+      <noscript
+        ><p class="no-script">
+          This lab needs JavaScript to move the balls.
+          <a href="index.html">Choose another adventure</a>.
+        </p></noscript
+      >
+    </main>
+  </body>
+</html>

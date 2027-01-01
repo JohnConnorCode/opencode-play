@@ -1,0 +1,10 @@
+.git
+.vercel
+.DS_Store
+**/.DS_Store
+.env*
+node_modules
+tests
+scripts
+words-scene.source.js
+docs

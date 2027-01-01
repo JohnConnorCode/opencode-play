@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6e4c8" />
+    <title>My first book</title>
+    <link rel="icon" href="learn-art/dog.webp" />
+    <link rel="stylesheet" href="lesson.css" />
+    <link rel="stylesheet" href="book.css" />
+    <script src="vendor/three-r128.min.js" defer></script>
+    <script src="data/letter-shapes.js" defer></script>
+    <script src="data/learn-words.js" defer></script>
+    <script src="learn-logic.js" defer></script>
+    <script src="next/engine/grow.js" defer></script>
+    <script src="learn-know.js" defer></script>
+    <script src="learn-back.js" defer></script>
+    <script src="learn-flow.js" defer></script>
+    <script src="learn-path.js" defer></script>
+    <script src="data/reading-words.js" defer></script>
+    <script src="own-sounds.js" defer></script>
+    <script src="lesson-scene.js" defer></script>
+    <script src="lesson-robot.js" defer></script>
+    <script src="lesson-truck.js" defer></script>
+    <script src="lesson-gift.js" defer></script>
+    <script src="lesson-dino.js" defer></script>
+    <script src="lesson-story.js" defer></script>
+    <script src="lesson-base.js" defer></script>
+    <script src="book.js" defer></script>
+  <link rel="stylesheet" href="way-home.css">
+</head>
+  <body>
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <header>
+      <div id="paws" role="img"></div>
+      <button class="round" id="hear" type="button" aria-label="Help me with the sounds" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.500a5.500 5.500 0 0 1 11 0c0 3-2 4-3 5.500-.8 1.300-.6 4.500-3.500 4.500-1.500 0-2.500-1-2.500-2.500M10 10a2.500 2.500 0 0 1 5 0" /></svg></button>
+    </header>
+    <main>
+      <h1 class="sr">Read a line, then turn the page</h1>
+      <div id="reach" class="sr"></div>
+      <div id="book"><div id="page"><button id="cover" type="button" aria-label="Open the book"></button></div></div>
+      <div id="line" role="group" aria-label="The line on this page"></div>
+      <div id="cards" role="group" aria-label="What does it say?" hidden></div>
+      <button id="next" type="button" aria-label="Next page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      <div id="hand" aria-hidden="true"><svg viewBox="0 0 60 84"><path d="M19 8a8 8 0 0 1 16 0v26l12 3c6 2 9 6 8 12l-3 18c-1 8-6 13-14 13H26c-6 0-10-3-13-8L4 55c-3-6 4-11 9-6l6 6z" /></svg></div>
+      <p id="sorry" hidden>This lesson needs a newer browser.</p>
+    </main>
+  </body>
+</html>

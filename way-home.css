@@ -1,0 +1,39 @@
+/* The one way home: the same house, in the same corner of every page, one tap. */
+a.way-home { position: fixed; z-index: 10020; left: max(14px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); box-sizing: border-box; display: grid; place-items: center; width: 72px; height: 72px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 36% 26%, #fffdf6, #ffe9bf 62%, #f7cf8b); box-shadow: 0 7px 0 #c98a45, 0 14px 22px #5a30103d; color: #22304e; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a.way-home svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+a.way-home:active { transform: translateY(5px); box-shadow: 0 2px 0 #c98a45, 0 6px 12px #5a30103d; }
+a.way-home:focus-visible { outline: 4px solid #2a6fbd; outline-offset: 4px; }
+
+/* Room for it in every top bar: the button ends 86 points in from the left and 91 down. */
+a.way-home ~ header.adventure-header { box-sizing: border-box; min-height: calc(max(12px, env(safe-area-inset-top)) + 84px); padding-left: calc(max(14px, env(safe-area-inset-left)) + 84px); }
+a.way-home ~ header.adventure-header > .wallet, a.way-home ~ header.adventure-header > .header-actions, a.way-home ~ header.adventure-header > #hear, a.way-home ~ header.adventure-header > #chips { margin-left: auto; }
+a.way-home ~ header.adventure-header > #chips { flex-wrap: wrap; justify-content: flex-end; }
+a.way-home ~ header.site { position: static; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+a.way-home ~ main .diagram { top: calc(max(12px, env(safe-area-inset-top)) + 88px); }
+a.way-home ~ #toast, a.way-home ~ #quizbar, a.way-home ~ #comparebar, a.way-home ~ #activity-status { top: calc(max(12px, env(safe-area-inset-top)) + 90px); }
+
+/* Spell, Read and Math. */
+a.way-home ~ .bar { padding-left: calc(max(14px, env(safe-area-inset-left)) + 84px); }
+a.way-home ~ .menu { padding-top: calc(max(12px, env(safe-area-inset-top)) + 90px); }
+a.way-home ~ .fact { top: calc(max(12px, env(safe-area-inset-top)) + 90px); }
+@media (max-width: 480px) {
+  /* Too narrow for one row: the three games beside the house, stars and settings under them. */
+  a.way-home ~ .bar { flex-wrap: wrap; justify-content: flex-end; row-gap: 3px; }
+  a.way-home ~ .bar nav { margin: 0 auto; }
+  a.way-home ~ .bar::after { content: ""; order: 1; flex-basis: 100%; }
+  a.way-home ~ .bar > .stars, a.way-home ~ .bar > .round { order: 2; }
+  a.way-home ~ .menu { padding-top: calc(max(12px, env(safe-area-inset-top)) + 136px); }
+  a.way-home ~ .fact { top: calc(max(12px, env(safe-area-inset-top)) + 136px); }
+}
+
+/* The story book and the word lessons. */
+a.way-home ~ header:has(> #paws) { grid-template-columns: 72px 1fr 60px; min-height: 72px; }
+a.way-home ~ header > #paws { grid-column: 2; }
+a.way-home ~ header > #hear:last-child { grid-column: 3; }
+
+/* A phone on its side is short: the bar stays low and the page stands beside the house. */
+@media (orientation: landscape) and (max-height: 500px) {
+  a.way-home ~ header.adventure-header:not(.site) { min-height: 0; }
+  a.way-home ~ header.adventure-header ~ main:not(.wrap) { box-sizing: border-box; width: auto; max-width: none; margin-left: calc(max(14px, env(safe-area-inset-left)) + 80px); margin-right: 12px; }
+}
+@media print { a.way-home { display: none; } }

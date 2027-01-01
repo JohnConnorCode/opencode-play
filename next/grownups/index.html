@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f1e4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1916" media="(prefers-color-scheme: dark)" />
+    <title>His progress</title>
+    <link rel="icon" href="../../icons/app-192.png" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="modulepreload" href="advice.js" />
+    <link rel="modulepreload" href="../engine/keep.js" />
+    <link rel="modulepreload" href="../engine/levels.js" />
+    <link rel="modulepreload" href="../games.js" />
+    <link rel="modulepreload" href="../home/moons.js" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <main id="page">
+      <nav id="actions" aria-label="App">
+        <a id="back" href="/">← Games</a>
+        <button id="manage" type="button" aria-controls="offline" aria-expanded="false" hidden>Install &amp; updates</button>
+      </nav>
+      <section id="offline" class="card" aria-label="Aury's Space" hidden>
+        <div class="app-name">
+          <img src="../../icons/app-192.png" width="56" height="56" alt="" />
+          <div>
+            <h2>Aury’s Space</h2>
+            <p id="offlined" role="status">Open the app online once to save the games here.</p>
+          </div>
+        </div>
+        <progress id="saving" max="100" aria-label="Games saved" hidden></progress>
+        <p id="install-help" class="hint" hidden></p>
+        <div class="buttons">
+          <button type="button" id="install" class="go" hidden>Install Aury</button>
+          <a id="play-update" class="go" href="/" hidden>Play the update</a>
+          <button type="button" id="update" hidden>Check for updates</button>
+        </div>
+      </section>
+      <noscript><p>Turn on JavaScript to see his progress.</p></noscript>
+      <header id="glance"></header>
+      <section id="level"></section>
+      <section id="cheer"></section>
+      <section id="next"></section>
+      <section id="skills"></section>
+      <section id="time"></section>
+      <section id="games"></section>
+      <details id="settings">
+        <summary><h2>Settings</h2></summary>
+        <div class="pairs">
+          <section class="card">
+            <h3>In the games</h3>
+            <button type="button" role="switch" aria-checked="true" class="switch" data-act="switch" id="voice"><span>Voice</span><i aria-hidden="true"></i></button>
+            <button type="button" role="switch" aria-checked="true" class="switch" data-act="switch" id="sound"><span>Sounds</span><i aria-hidden="true"></i></button>
+            <button type="button" role="switch" aria-checked="true" class="switch" data-act="switch" id="moves"><span>Lively movement</span><i aria-hidden="true"></i></button>
+            <h3>His letter sounds</h3>
+            <p>In a parent's own voice, about four minutes. Until then every letter makes the same soft knock in the games.</p>
+            <p><a class="tap" href="../../record.html">Record his letter sounds</a></p>
+          </section>
+          <section class="card">
+            <h3>How smoothly it runs</h3>
+            <p id="paced"></p>
+            <h3>A copy of his progress</h3>
+            <p>His progress lives only on this device. A file keeps it safe, or takes it to another one.</p>
+            <p><button type="button" data-act="save">Save a copy</button> <button type="button" data-act="bring">Read a copy in</button></p>
+            <input type="file" id="file" accept="application/json,.json" hidden aria-label="Progress file" />
+            <p id="copied" role="status"></p>
+            <div id="ask" hidden>
+              <p id="question" role="alert"></p>
+              <p><button type="button" data-act="yes">Replace with the file</button> <button type="button" data-act="no">Keep what is here</button></p>
+            </div>
+          </section>
+          <section class="card">
+            <h3>Credits</h3>
+            <p class="hint">Sounds</p>
+            <ul id="credits"></ul>
+            <p class="hint">Letters are set in Andika by SIL International (Open Font License).</p>
+            <h3>The app before this one</h3>
+            <p>Space, body, garage and the older games are still there.</p>
+            <p><a class="tap" href="../../index.html">Open the older app</a> <a class="tap" href="../../audio/learn/credits.html">Its pictures and voices</a> <a class="tap" href="../../models/credits.html">Its body pictures</a></p>
+          </section>
+        </div>
+      </details>
+      <footer><p>This is a note of play, not a test. It stays on this device.</p></footer>
+      <p id="said" class="sr" role="status"></p>
+    </main>
+  </body>
+</html>

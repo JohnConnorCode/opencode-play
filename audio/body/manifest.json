@@ -1,0 +1,979 @@
+{
+  "model": "Kokoro-82M v1.0",
+  "engine": "kokoro-onnx 0.6.1",
+  "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "packs": [
+    {
+      "id": "body-warm",
+      "label": "Warm",
+      "voice": "af_heart"
+    },
+    {
+      "id": "body-bright",
+      "label": "Bright",
+      "voice": "af_bella"
+    }
+  ],
+  "clips": {
+    "brain your brain helps you think and remember it sends messages that tell your body to move": {
+      "body-warm": {
+        "text": "Brain. Your brain helps you think and remember. It sends messages that tell your body to move.",
+        "phonemes": "bɹˈeɪn. jʊɹ bɹˈeɪn hˈɛlps juː θˈɪŋk ænd ɹᵻmˈɛmbɚ. ɪt sˈɛndz mˈɛsɪdʒᵻz ðæt tˈɛl jʊɹ bˈɑːdi tə mˈuːv.",
+        "seconds": 6.013,
+        "bytes": 48576,
+        "sha256": "660e1b1283c13432731d1e95b8c17fe53b4d4cd391078d825f476ece7a1b3901"
+      },
+      "body-bright": {
+        "text": "Brain. Your brain helps you think and remember. It sends messages that tell your body to move.",
+        "phonemes": "bɹˈeɪn. jʊɹ bɹˈeɪn hˈɛlps juː θˈɪŋk ænd ɹᵻmˈɛmbɚ. ɪt sˈɛndz mˈɛsɪdʒᵻz ðæt tˈɛl jʊɹ bˈɑːdi tə mˈuːv.",
+        "seconds": 6.449,
+        "bytes": 52032,
+        "sha256": "204c0220e829426889a473cab28567855d7b2c9168d635bafb5b84b1d9b19129"
+      }
+    },
+    "which part sends messages that help you think and move": {
+      "body-warm": {
+        "text": "Which part sends messages that help you think and move?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt sˈɛndz mˈɛsɪdʒᵻz ðæt hˈɛlp juː θˈɪŋk ænd mˈuːv?",
+        "seconds": 3.37,
+        "bytes": 27456,
+        "sha256": "eaf4cb4c619a7b9f6ce941d28f184fa6d27fb2761f703bcb63b47428cf7f501d"
+      },
+      "body-bright": {
+        "text": "Which part sends messages that help you think and move?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt sˈɛndz mˈɛsɪdʒᵻz ðæt hˈɛlp juː θˈɪŋk ænd mˈuːv?",
+        "seconds": 3.603,
+        "bytes": 29376,
+        "sha256": "9043574595f31937550a77988d58514bbf085fb24768cca8af10ae4bbb1d7947"
+      }
+    },
+    "lungs your lungs take oxygen from the air into your blood they help you breathe out too": {
+      "body-warm": {
+        "text": "Lungs. Your lungs take oxygen from the air into your blood. They help you breathe out, too.",
+        "phonemes": "lˈʌŋz. jʊɹ lˈʌŋz tˈeɪk ˈɑːksɪdʒən fɹʌmðɪ ˈɛɹ ˌɪntʊ jʊɹ blˈʌd. ðeɪ hˈɛlp juː bɹˈiːð ˈaʊt, tˈuː.",
+        "seconds": 5.518,
+        "bytes": 44544,
+        "sha256": "e552d905f762d67fa0ea19e50c13c6d82b59eb1343ecd1dad08df6cb83918603"
+      },
+      "body-bright": {
+        "text": "Lungs. Your lungs take oxygen from the air into your blood. They help you breathe out, too.",
+        "phonemes": "lˈʌŋz. jʊɹ lˈʌŋz tˈeɪk ˈɑːksɪdʒən fɹʌmðɪ ˈɛɹ ˌɪntʊ jʊɹ blˈʌd. ðeɪ hˈɛlp juː bɹˈiːð ˈaʊt, tˈuː.",
+        "seconds": 5.977,
+        "bytes": 48384,
+        "sha256": "6845eb522cd4a4dcf13b62285ff7fc92b08a554d58f9e33fb587b4cf2904eec7"
+      }
+    },
+    "which parts take oxygen from the air into your blood": {
+      "body-warm": {
+        "text": "Which parts take oxygen from the air into your blood?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts tˈeɪk ˈɑːksɪdʒən fɹʌmðɪ ˈɛɹ ˌɪntʊ jʊɹ blˈʌd?",
+        "seconds": 3.075,
+        "bytes": 25152,
+        "sha256": "f1cdc6e5e1ebb160edd18d09ef968ffa5f2ebe815a9186f6f3ddcf85b1bfe7e7"
+      },
+      "body-bright": {
+        "text": "Which parts take oxygen from the air into your blood?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts tˈeɪk ˈɑːksɪdʒən fɹʌmðɪ ˈɛɹ ˌɪntʊ jʊɹ blˈʌd?",
+        "seconds": 3.097,
+        "bytes": 25344,
+        "sha256": "69b2e1c2056e2adb623ae7e7f604b8ea7b4ec3dfff7d9b4b0a8a5d4eede6a458"
+      }
+    },
+    "heart your heart pumps blood around your body blood brings oxygen and nutrients where they are needed": {
+      "body-warm": {
+        "text": "Heart. Your heart pumps blood around your body. Blood brings oxygen and nutrients where they are needed.",
+        "phonemes": "hˈɑːɹt. jʊɹ hˈɑːɹt pˈʌmps blˈʌd ɚɹˈaʊnd jʊɹ bˈɑːdi. blˈʌd bɹˈɪŋz ˈɑːksɪdʒən ænd njˈuːtɹiənts wˌɛɹ ðeɪ ɑːɹ nˈiːdᵻd.",
+        "seconds": 6.512,
+        "bytes": 52608,
+        "sha256": "380268ce382cfff687ca01fe9d447375e9c54705b8db3c8c5ae677f7ce1f93e1"
+      },
+      "body-bright": {
+        "text": "Heart. Your heart pumps blood around your body. Blood brings oxygen and nutrients where they are needed.",
+        "phonemes": "hˈɑːɹt. jʊɹ hˈɑːɹt pˈʌmps blˈʌd ɚɹˈaʊnd jʊɹ bˈɑːdi. blˈʌd bɹˈɪŋz ˈɑːksɪdʒən ænd njˈuːtɹiənts wˌɛɹ ðeɪ ɑːɹ nˈiːdᵻd.",
+        "seconds": 6.81,
+        "bytes": 54912,
+        "sha256": "997ff2a0f08137203b66bd7f7496cea48645068bbab535e4d900844c46e7ee9e"
+      }
+    },
+    "which part pumps blood around your body": {
+      "body-warm": {
+        "text": "Which part pumps blood around your body?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt pˈʌmps blˈʌd ɚɹˈaʊnd jʊɹ bˈɑːdi?",
+        "seconds": 2.404,
+        "bytes": 19776,
+        "sha256": "83a2b42dd907d9a35fea0854d5ded8ef874fa1e4255e625a3270a59119a7bd8c"
+      },
+      "body-bright": {
+        "text": "Which part pumps blood around your body?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt pˈʌmps blˈʌd ɚɹˈaʊnd jʊɹ bˈɑːdi?",
+        "seconds": 2.437,
+        "bytes": 19968,
+        "sha256": "71c3af3e62b4b484bc8c8658c163db150189f115ca6a4a12074da6d1515fe734"
+      }
+    },
+    "stomach your stomach squeezes and mixes the food you eat with digestive juices": {
+      "body-warm": {
+        "text": "Stomach. Your stomach squeezes and mixes the food you eat with digestive juices.",
+        "phonemes": "stˈʌmək. jʊɹ stˈʌmək skwˈiːzᵻz ænd mˈɪksᵻz ðə fˈuːd juː ˈiːt wɪð daɪdʒˈɛstɪv dʒˈuːsᵻz.",
+        "seconds": 5.105,
+        "bytes": 41280,
+        "sha256": "d7776420495c5c65d7770dfabe71850f3f56d5895c88dd34ef35fd6cc8cbcbc6"
+      },
+      "body-bright": {
+        "text": "Stomach. Your stomach squeezes and mixes the food you eat with digestive juices.",
+        "phonemes": "stˈʌmək. jʊɹ stˈʌmək skwˈiːzᵻz ænd mˈɪksᵻz ðə fˈuːd juː ˈiːt wɪð daɪdʒˈɛstɪv dʒˈuːsᵻz.",
+        "seconds": 5.351,
+        "bytes": 43200,
+        "sha256": "eaacdc101a02d474f3b97a5e406938f86c54dccaac88863b70f6f0036dc754a6"
+      }
+    },
+    "which part mixes food with digestive juices after you swallow": {
+      "body-warm": {
+        "text": "Which part mixes food with digestive juices after you swallow?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt mˈɪksᵻz fˈuːd wɪð daɪdʒˈɛstɪv dʒˈuːsᵻz ˈæftɚ juː swˈɔloʊ?",
+        "seconds": 4.139,
+        "bytes": 33600,
+        "sha256": "25f7863a27b1c15f57f8255c9f6468e07ae101b05261fd9e88b877df4a0cfa4f"
+      },
+      "body-bright": {
+        "text": "Which part mixes food with digestive juices after you swallow?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt mˈɪksᵻz fˈuːd wɪð daɪdʒˈɛstɪv dʒˈuːsᵻz ˈæftɚ juː swˈɔloʊ?",
+        "seconds": 4.226,
+        "bytes": 34368,
+        "sha256": "dd694fb1706e0080563d9ef5b9f63a098e6feb3d1b901d62041ea973570fd933"
+      }
+    },
+    "intestines your intestines take nutrients and water from food the leftovers become poop": {
+      "body-warm": {
+        "text": "Intestines. Your intestines take nutrients and water from food. The leftovers become poop.",
+        "phonemes": "ɪntˈɛstɪnz. jʊɹ ɪntˈɛstɪnz tˈeɪk njˈuːtɹiənts ænd wˈɔːɾɚ fɹʌm fˈuːd. ðə lˈɛftoʊvɚz bɪkˌʌm pˈuːp.",
+        "seconds": 6.237,
+        "bytes": 50304,
+        "sha256": "d23e9cda9a4287a16e92ade874d39eeac6a0d6301a37278481c2a379bade828a"
+      },
+      "body-bright": {
+        "text": "Intestines. Your intestines take nutrients and water from food. The leftovers become poop.",
+        "phonemes": "ɪntˈɛstɪnz. jʊɹ ɪntˈɛstɪnz tˈeɪk njˈuːtɹiənts ænd wˈɔːɾɚ fɹʌm fˈuːd. ðə lˈɛftoʊvɚz bɪkˌʌm pˈuːp.",
+        "seconds": 6.536,
+        "bytes": 52800,
+        "sha256": "06d0e35f2769cbf71ae59587a64bb1c821980dfbb79154c311bb61e847f2444f"
+      }
+    },
+    "which parts absorb nutrients and water as food travels through": {
+      "body-warm": {
+        "text": "Which parts absorb nutrients and water as food travels through?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts ɐbsˈɔːɹb njˈuːtɹiənts ænd wˈɔːɾɚɹ æz fˈuːd tɹˈævəlz θɹˈuː?",
+        "seconds": 3.935,
+        "bytes": 31872,
+        "sha256": "1fe8d73841de52c1c17eef284799a023d6e723064a39ee932015000dbdd07260"
+      },
+      "body-bright": {
+        "text": "Which parts absorb nutrients and water as food travels through?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts ɐbsˈɔːɹb njˈuːtɹiənts ænd wˈɔːɾɚɹ æz fˈuːd tɹˈævəlz θɹˈuː?",
+        "seconds": 4.039,
+        "bytes": 32832,
+        "sha256": "8c86baf14b6290c8f8df1365106d7dadcf0a1270767164a8ea0e156f7eac383d"
+      }
+    },
+    "liver your liver makes bile a liquid that helps you digest fats": {
+      "body-warm": {
+        "text": "Liver. Your liver makes bile, a liquid that helps you digest fats.",
+        "phonemes": "lˈɪvɚ. jʊɹ lˈɪvɚ mˌeɪks bˈaɪl, ɐ lˈɪkwɪd ðæt hˈɛlps juː daɪdʒˈɛst fˈæts.",
+        "seconds": 4.528,
+        "bytes": 36672,
+        "sha256": "02ea22539bd57702107d387be9bd948efaab913023b4f9811ada8079251e34e7"
+      },
+      "body-bright": {
+        "text": "Liver. Your liver makes bile, a liquid that helps you digest fats.",
+        "phonemes": "lˈɪvɚ. jʊɹ lˈɪvɚ mˌeɪks bˈaɪl, ɐ lˈɪkwɪd ðæt hˈɛlps juː daɪdʒˈɛst fˈæts.",
+        "seconds": 4.893,
+        "bytes": 39552,
+        "sha256": "ae636566a9e7e25f60e76526c4dae26821c228f3d6fafcbcf4bfe6166ee844eb"
+      }
+    },
+    "which helper organ makes bile to help digest fats": {
+      "body-warm": {
+        "text": "Which helper organ makes bile to help digest fats?",
+        "phonemes": "wˌɪtʃ hˈɛlpɚɹ ˈɔːɹɡən mˌeɪks bˈaɪl tə hˈɛlp daɪdʒˈɛst fˈæts?",
+        "seconds": 3.381,
+        "bytes": 27456,
+        "sha256": "4817d5887c5fb2645255b1a57f6dcb5f3d223f118149e51fe4ba048733577d54"
+      },
+      "body-bright": {
+        "text": "Which helper organ makes bile to help digest fats?",
+        "phonemes": "wˌɪtʃ hˈɛlpɚɹ ˈɔːɹɡən mˌeɪks bˈaɪl tə hˈɛlp daɪdʒˈɛst fˈæts?",
+        "seconds": 3.507,
+        "bytes": 28608,
+        "sha256": "c5e3ad14f9af0503f4d5eab870dc0dfa000094d813eb13ae887ce53ce0955ad7"
+      }
+    },
+    "bones your bones hold you up and protect parts inside you joints help your bones move": {
+      "body-warm": {
+        "text": "Bones. Your bones hold you up and protect parts inside you. Joints help your bones move.",
+        "phonemes": "bˈoʊnz. jʊɹ bˈoʊnz hˈoʊld juː ˌʌp ænd pɹətˈɛkt pˈɑːɹts ɪnsˈaɪd juː. dʒˈɔɪnts hˈɛlp jʊɹ bˈoʊnz mˈuːv.",
+        "seconds": 5.613,
+        "bytes": 45312,
+        "sha256": "32d7fb721a448ee1c34fdd9abd872e305ec126e009feb9ef0b6a397d83c8fbb9"
+      },
+      "body-bright": {
+        "text": "Bones. Your bones hold you up and protect parts inside you. Joints help your bones move.",
+        "phonemes": "bˈoʊnz. jʊɹ bˈoʊnz hˈoʊld juː ˌʌp ænd pɹətˈɛkt pˈɑːɹts ɪnsˈaɪd juː. dʒˈɔɪnts hˈɛlp jʊɹ bˈoʊnz mˈuːv.",
+        "seconds": 6.119,
+        "bytes": 49344,
+        "sha256": "4705267260639223679a652346167f1f2074298fc5b0944cba0641f456686f54"
+      }
+    },
+    "which parts form a frame and help protect your brain heart and lungs": {
+      "body-warm": {
+        "text": "Which parts form a frame and help protect your brain, heart, and lungs?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts fˈɔːɹm ɐ fɹˈeɪm ænd hˈɛlp pɹətˈɛkt jʊɹ bɹˈeɪn, hˈɑːɹt, ænd lˈʌŋz?",
+        "seconds": 4.424,
+        "bytes": 35904,
+        "sha256": "b19098291d3ea3e2efccea8783799a9196de6693790aff5f0c4ef217c8b0d638"
+      },
+      "body-bright": {
+        "text": "Which parts form a frame and help protect your brain, heart, and lungs?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts fˈɔːɹm ɐ fɹˈeɪm ænd hˈɛlp pɹətˈɛkt jʊɹ bɹˈeɪn, hˈɑːɹt, ænd lˈʌŋz?",
+        "seconds": 4.634,
+        "bytes": 37632,
+        "sha256": "6f19f764c4b375e22436122f53db148eeb050e9025a24420fa6b7763a950c80b"
+      }
+    },
+    "muscles your muscles pull on your bones to help you move try bending your arm": {
+      "body-warm": {
+        "text": "Muscles. Your muscles pull on your bones to help you move. Try bending your arm!",
+        "phonemes": "mˈʌsəlz. jʊɹ mˈʌsəlz pˈʊl ˌɔn jʊɹ bˈoʊnz tə hˈɛlp juː mˈuːv. tɹˈaɪ bˈɛndɪŋ jʊɹ ˈɑːɹm!",
+        "seconds": 4.721,
+        "bytes": 38208,
+        "sha256": "906a15713c037a21cb661244b01c4ec35bda064b0751a538d21980d651805266"
+      },
+      "body-bright": {
+        "text": "Muscles. Your muscles pull on your bones to help you move. Try bending your arm!",
+        "phonemes": "mˈʌsəlz. jʊɹ mˈʌsəlz pˈʊl ˌɔn jʊɹ bˈoʊnz tə hˈɛlp juː mˈuːv. tɹˈaɪ bˈɛndɪŋ jʊɹ ˈɑːɹm!",
+        "seconds": 5.149,
+        "bytes": 41664,
+        "sha256": "0add01911443fbb8affc04a46be0db523c06b01b4ea8ab1cf4707d5a26594f28"
+      }
+    },
+    "which parts pull on bones to help you lift an arm": {
+      "body-warm": {
+        "text": "Which parts pull on bones to help you lift an arm?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts pˈʊl ˌɔn bˈoʊnz tə hˈɛlp juː lˈɪft ɐn ˈɑːɹm?",
+        "seconds": 3.0,
+        "bytes": 24384,
+        "sha256": "474065e14fcc6fe28c8aa9b804751ccfbb588882c6a4dd7adcdcff27e50df551"
+      },
+      "body-bright": {
+        "text": "Which parts pull on bones to help you lift an arm?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts pˈʊl ˌɔn bˈoʊnz tə hˈɛlp juː lˈɪft ɐn ˈɑːɹm?",
+        "seconds": 3.169,
+        "bytes": 25920,
+        "sha256": "77f1d42d15076c7bfece0c1cf8ce57e3011530fb8fd96ef9174c2f174989ae2e"
+      }
+    },
+    "kidneys your kidneys clean waste and extra water out of your blood they turn it into pee": {
+      "body-warm": {
+        "text": "Kidneys. Your kidneys clean waste and extra water out of your blood. They turn it into pee.",
+        "phonemes": "kˈɪdniz. jʊɹ kˈɪdniz klˈiːn wˈeɪst ænd ˈɛkstɹə wˈɔːɾɚɹ ˌaʊɾəv jʊɹ blˈʌd. ðeɪ tˈɜːn ɪɾ ˌɪntʊ pˈiː.",
+        "seconds": 5.494,
+        "bytes": 44352,
+        "sha256": "8ef4668d5f5f27c478a96274d1885687d1020100eee812fec1407cb007dd2cb3"
+      },
+      "body-bright": {
+        "text": "Kidneys. Your kidneys clean waste and extra water out of your blood. They turn it into pee.",
+        "phonemes": "kˈɪdniz. jʊɹ kˈɪdniz klˈiːn wˈeɪst ænd ˈɛkstɹə wˈɔːɾɚɹ ˌaʊɾəv jʊɹ blˈʌd. ðeɪ tˈɜːn ɪɾ ˌɪntʊ pˈiː.",
+        "seconds": 5.896,
+        "bytes": 47616,
+        "sha256": "fee0ee97fef30a3439c39c9cdb8337c39e143b957cb39b17a49896e24d33170c"
+      }
+    },
+    "which parts clean waste and extra water out of your blood": {
+      "body-warm": {
+        "text": "Which parts clean waste and extra water out of your blood?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts klˈiːn wˈeɪst ænd ˈɛkstɹə wˈɔːɾɚɹ ˌaʊɾəv jʊɹ blˈʌd?",
+        "seconds": 3.435,
+        "bytes": 28032,
+        "sha256": "886f78c3646209803aaa939370b946320715025d23e4c23b8aae7c79a65d8d3a"
+      },
+      "body-bright": {
+        "text": "Which parts clean waste and extra water out of your blood?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts klˈiːn wˈeɪst ænd ˈɛkstɹə wˈɔːɾɚɹ ˌaʊɾəv jʊɹ blˈʌd?",
+        "seconds": 3.528,
+        "bytes": 28608,
+        "sha256": "ee856c2e6882eab5b2bc3b4e4a1c630d6b9ff284dd9911f77a8f71853d8bb97a"
+      }
+    },
+    "bladder your bladder holds pee until it is time to go to the toilet": {
+      "body-warm": {
+        "text": "Bladder. Your bladder holds pee until it is time to go to the toilet.",
+        "phonemes": "blˈædɚ. jʊɹ blˈædɚ hˈoʊldz pˈiː ʌntˈɪl ɪɾ ɪz tˈaɪm tə ɡˌoʊ tə ðə tˈɔɪlɪt.",
+        "seconds": 4.139,
+        "bytes": 33600,
+        "sha256": "f33a6ffbc105dde5fd40cb30b263e168b7f5b23e99c94d5acbc98742a6c5e91a"
+      },
+      "body-bright": {
+        "text": "Bladder. Your bladder holds pee until it is time to go to the toilet.",
+        "phonemes": "blˈædɚ. jʊɹ blˈædɚ hˈoʊldz pˈiː ʌntˈɪl ɪɾ ɪz tˈaɪm tə ɡˌoʊ tə ðə tˈɔɪlɪt.",
+        "seconds": 4.367,
+        "bytes": 35328,
+        "sha256": "6cad9a2590b103cd054881c3f4a988e8b2e0d0f7e61333aef98caa01c18a48f7"
+      }
+    },
+    "which part holds pee until you go to the toilet": {
+      "body-warm": {
+        "text": "Which part holds pee until you go to the toilet?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt hˈoʊldz pˈiː ʌntˈɪl juː ɡˌoʊ tə ðə tˈɔɪlɪt?",
+        "seconds": 3.191,
+        "bytes": 25920,
+        "sha256": "c0451231a0215302e3b9c19b28da5914c6f01868542a4bf4af5c50d65f00cc4b"
+      },
+      "body-bright": {
+        "text": "Which part holds pee until you go to the toilet?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt hˈoʊldz pˈiː ʌntˈɪl juː ɡˌoʊ tə ðə tˈɔɪlɪt?",
+        "seconds": 3.261,
+        "bytes": 26496,
+        "sha256": "909d3f22a54373486eadb13cf5d8971c6419e8987325344084eaffb60cf36b5e"
+      }
+    },
+    "pancreas your pancreas makes juices that help break down food": {
+      "body-warm": {
+        "text": "Pancreas. Your pancreas makes juices that help break down food.",
+        "phonemes": "pˈæŋkɹiəs. jʊɹ pˈæŋkɹiəs mˌeɪks dʒˈuːsᵻz ðæt hˈɛlp bɹˈeɪk dˌaʊn fˈuːd.",
+        "seconds": 4.001,
+        "bytes": 32448,
+        "sha256": "c6916d096d6739cffadc8f9210617c50d8a4eb11b39577c1bc99e2d928a22bf3"
+      },
+      "body-bright": {
+        "text": "Pancreas. Your pancreas makes juices that help break down food.",
+        "phonemes": "pˈæŋkɹiəs. jʊɹ pˈæŋkɹiəs mˌeɪks dʒˈuːsᵻz ðæt hˈɛlp bɹˈeɪk dˌaʊn fˈuːd.",
+        "seconds": 4.334,
+        "bytes": 35136,
+        "sha256": "566c63bbefa6cce0d190ebfda93500544ab9fe99f9e6e39deccb5c03298bd627"
+      }
+    },
+    "which part behind the stomach makes juices to help break down food": {
+      "body-warm": {
+        "text": "Which part behind the stomach makes juices to help break down food?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt bᵻhˌaɪnd ðə stˈʌmək mˌeɪks dʒˈuːsᵻz tə hˈɛlp bɹˈeɪk dˌaʊn fˈuːd?",
+        "seconds": 4.235,
+        "bytes": 34368,
+        "sha256": "6698752aa59b7f46711bb0a0935a1667795e01c4a178cbfe627bfed6227146f0"
+      },
+      "body-bright": {
+        "text": "Which part behind the stomach makes juices to help break down food?",
+        "phonemes": "wˌɪtʃ pˈɑːɹt bᵻhˌaɪnd ðə stˈʌmək mˌeɪks dʒˈuːsᵻz tə hˈɛlp bɹˈeɪk dˌaʊn fˈuːd?",
+        "seconds": 4.317,
+        "bytes": 34944,
+        "sha256": "7cc85033fa8d8ab709ee2cac8219a9d85ddb073858b3c86abbe3e1a2654c4b65"
+      }
+    },
+    "spleen your spleen helps protect you from germs and removes old blood cells": {
+      "body-warm": {
+        "text": "Spleen. Your spleen helps protect you from germs and removes old blood cells.",
+        "phonemes": "splˈiːn. jʊɹ splˈiːn hˈɛlps pɹətˈɛkt juː fɹʌm dʒˈɜːmz ænd ɹᵻmˈuːvz ˈoʊld blˈʌd sˈɛlz.",
+        "seconds": 5.085,
+        "bytes": 41088,
+        "sha256": "8b4ef7a85426747db72268e39b1c367b7ae1c4967cefc80024e5f7020d0e4831"
+      },
+      "body-bright": {
+        "text": "Spleen. Your spleen helps protect you from germs and removes old blood cells.",
+        "phonemes": "splˈiːn. jʊɹ splˈiːn hˈɛlps pɹətˈɛkt juː fɹʌm dʒˈɜːmz ænd ɹᵻmˈuːvz ˈoʊld blˈʌd sˈɛlz.",
+        "seconds": 5.458,
+        "bytes": 44160,
+        "sha256": "86b788a8e052772dc3bb799e21b1fccdf199e7422889d42325e42118e5529d07"
+      }
+    },
+    "which helper near the stomach filters blood and helps fight germs": {
+      "body-warm": {
+        "text": "Which helper near the stomach filters blood and helps fight germs?",
+        "phonemes": "wˌɪtʃ hˈɛlpɚ nˌɪɹ ðə stˈʌmək fˈɪltɚz blˈʌd ænd hˈɛlps fˈaɪt dʒˈɜːmz?",
+        "seconds": 3.892,
+        "bytes": 31680,
+        "sha256": "76f7433a23ee8beb10205ee5959a81f9e90cfbbbd00667ae2f23bdea5e351bb9"
+      },
+      "body-bright": {
+        "text": "Which helper near the stomach filters blood and helps fight germs?",
+        "phonemes": "wˌɪtʃ hˈɛlpɚ nˌɪɹ ðə stˈʌmək fˈɪltɚz blˈʌd ænd hˈɛlps fˈaɪt dʒˈɜːmz?",
+        "seconds": 4.083,
+        "bytes": 33216,
+        "sha256": "36343310d426dddfb87ef7d567038de7e03710c633d6cacfeba9349aae374913"
+      }
+    },
+    "eyes your eyes notice light and send messages to your brain together they help you see": {
+      "body-warm": {
+        "text": "Eyes. Your eyes notice light and send messages to your brain. Together, they help you see.",
+        "phonemes": "ˈaɪz. jʊɹ ˈaɪz nˈoʊɾɪs lˈaɪt ænd sˈɛnd mˈɛsɪdʒᵻz tə jʊɹ bɹˈeɪn. təɡˈɛðɚ, ðeɪ hˈɛlp juː sˈiː.",
+        "seconds": 5.95,
+        "bytes": 48000,
+        "sha256": "7cbd1c643ddf1b05cf568591944213538c6239394f5c95cdfbe721b893148097"
+      },
+      "body-bright": {
+        "text": "Eyes. Your eyes notice light and send messages to your brain. Together, they help you see.",
+        "phonemes": "ˈaɪz. jʊɹ ˈaɪz nˈoʊɾɪs lˈaɪt ænd sˈɛnd mˈɛsɪdʒᵻz tə jʊɹ bɹˈeɪn. təɡˈɛðɚ, ðeɪ hˈɛlp juː sˈiː.",
+        "seconds": 6.246,
+        "bytes": 50496,
+        "sha256": "74a6b2b7a8bdbe8f58e6fb2b1e566ac03a49e711ef0c75e1d1cf79d49c80f0c8"
+      }
+    },
+    "which parts notice light and help you see": {
+      "body-warm": {
+        "text": "Which parts notice light and help you see?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts nˈoʊɾɪs lˈaɪt ænd hˈɛlp juː sˈiː?",
+        "seconds": 2.593,
+        "bytes": 21312,
+        "sha256": "6020d1ae4839c175afc7b2a90b5962fa4964b71882c1905f4345f565979043be"
+      },
+      "body-bright": {
+        "text": "Which parts notice light and help you see?",
+        "phonemes": "wˌɪtʃ pˈɑːɹts nˈoʊɾɪs lˈaɪt ænd hˈɛlp juː sˈiː?",
+        "seconds": 2.565,
+        "bytes": 20928,
+        "sha256": "a548f6d0198ea274d5e0275a5c02d521776663c2d4c04ea744c3bcea89c93e72"
+      }
+    },
+    "air meets blood air travels down a tiny tube and fills the air sacs": {
+      "body-warm": {
+        "text": "Air meets blood. Air travels down a tiny tube and fills the air sacs.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. ˈɛɹ tɹˈævəlz dˌaʊn ɐ tˈaɪni tˈuːb ænd fˈɪlz ðɪ ˈɛɹ sˈæks.",
+        "seconds": 4.68,
+        "bytes": 37824,
+        "sha256": "25dca2af4abef6b5fd273eb5a58a5b2322bc903108fcbbaccac7c39b859bf86c"
+      },
+      "body-bright": {
+        "text": "Air meets blood. Air travels down a tiny tube and fills the air sacs.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. ˈɛɹ tɹˈævəlz dˌaʊn ɐ tˈaɪni tˈuːb ænd fˈɪlz ðɪ ˈɛɹ sˈæks.",
+        "seconds": 4.69,
+        "bytes": 38016,
+        "sha256": "db2320cdc28628f594c14b5bfbe4bfe2b3f2d98cd63a2995270cb2b48096d928"
+      }
+    },
+    "air meets blood oxygen enters the blood carbon dioxide moves into the air sacs at the same time": {
+      "body-warm": {
+        "text": "Air meets blood. Oxygen enters the blood. Carbon dioxide moves into the air sacs at the same time.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. ˈɑːksɪdʒən ˈɛntɚz ðə blˈʌd. kˈɑːɹbən daɪˈɑːksaɪd mˈuːvz ˌɪntʊ ðɪ ˈɛɹ sˈæks æt ðə sˈeɪm tˈaɪm.",
+        "seconds": 7.166,
+        "bytes": 57792,
+        "sha256": "823c20999019e06ca9daba2d7bad3c906ae1712bb0e04b190e0f46730aa1d386"
+      },
+      "body-bright": {
+        "text": "Air meets blood. Oxygen enters the blood. Carbon dioxide moves into the air sacs at the same time.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. ˈɑːksɪdʒən ˈɛntɚz ðə blˈʌd. kˈɑːɹbən daɪˈɑːksaɪd mˈuːvz ˌɪntʊ ðɪ ˈɛɹ sˈæks æt ðə sˈeɪm tˈaɪm.",
+        "seconds": 7.347,
+        "bytes": 59328,
+        "sha256": "7e69a03bf07d90d09b3f5e0e47f18f16e3e5e500dbe140fe2a33bf390ce51e94"
+      }
+    },
+    "air meets blood air carries carbon dioxide back out of your lungs": {
+      "body-warm": {
+        "text": "Air meets blood. Air carries carbon dioxide back out of your lungs.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. ˈɛɹ kˈæɹiz kˈɑːɹbən daɪˈɑːksaɪd bˈæk ˌaʊɾəv jʊɹ lˈʌŋz.",
+        "seconds": 4.573,
+        "bytes": 37056,
+        "sha256": "f809e4a54703b665a3ab7e514a0fafe8d1b7a0319a358d2dac53c202413ea876"
+      },
+      "body-bright": {
+        "text": "Air meets blood. Air carries carbon dioxide back out of your lungs.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. ˈɛɹ kˈæɹiz kˈɑːɹbən daɪˈɑːksaɪd bˈæk ˌaʊɾəv jʊɹ lˈʌŋz.",
+        "seconds": 4.59,
+        "bytes": 37248,
+        "sha256": "b84a10d4f16cd113ad2e66f1de68d3376f1b3aa1ac8dc36c9d2011cea33670e9"
+      }
+    },
+    "follow the blood heart → lungs blood goes to the lungs to collect oxygen": {
+      "body-warm": {
+        "text": "Follow the blood. Heart to lungs. Blood goes to the lungs to collect oxygen.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. hˈɑːɹt tə lˈʌŋz. blˈʌd ɡoʊz tə ðə lˈʌŋz tə kəlˈɛkt ˈɑːksɪdʒən.",
+        "seconds": 5.226,
+        "bytes": 42240,
+        "sha256": "7d476aad151ce82856451df2439970fb6a1f2fe3a193817abca590272dc4fd38"
+      },
+      "body-bright": {
+        "text": "Follow the blood. Heart to lungs. Blood goes to the lungs to collect oxygen.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. hˈɑːɹt tə lˈʌŋz. blˈʌd ɡoʊz tə ðə lˈʌŋz tə kəlˈɛkt ˈɑːksɪdʒən.",
+        "seconds": 5.458,
+        "bytes": 44160,
+        "sha256": "36b050e6a542451615a8d5b0cd04670b627d8669b816b0450942fd08e0c80afb"
+      }
+    },
+    "follow the blood lungs → heart oxygen-rich blood returns to the heart": {
+      "body-warm": {
+        "text": "Follow the blood. Lungs to heart. Oxygen-rich blood returns to the heart.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. lˈʌŋz tə hˈɑːɹt. ˈɑːksɪdʒənɹˈɪtʃ blˈʌd ɹᵻtˈɜːnz tə ðə hˈɑːɹt.",
+        "seconds": 5.162,
+        "bytes": 41856,
+        "sha256": "61e4d9a9d25763cad29c6ce6f8dd363692f3f792ffdfb60e1cca5d774de711bf"
+      },
+      "body-bright": {
+        "text": "Follow the blood. Lungs to heart. Oxygen-rich blood returns to the heart.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. lˈʌŋz tə hˈɑːɹt. ˈɑːksɪdʒənɹˈɪtʃ blˈʌd ɹᵻtˈɜːnz tə ðə hˈɑːɹt.",
+        "seconds": 5.317,
+        "bytes": 43008,
+        "sha256": "557807caa868e69fe48714217ccf5df267d6efde6fb2c5be7cdeeed0e47db9af"
+      }
+    },
+    "follow the blood heart → body the heart pumps oxygen-rich blood to the body": {
+      "body-warm": {
+        "text": "Follow the blood. Heart to body. The heart pumps oxygen-rich blood to the body.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. hˈɑːɹt tə bˈɑːdi. ðə hˈɑːɹt pˈʌmps ˈɑːksɪdʒənɹˈɪtʃ blˈʌd tə ðə bˈɑːdi.",
+        "seconds": 5.375,
+        "bytes": 43392,
+        "sha256": "9a67e778010727fa13a228e9125aa2e38afcb917c260136c77d227d7ea4eb299"
+      },
+      "body-bright": {
+        "text": "Follow the blood. Heart to body. The heart pumps oxygen-rich blood to the body.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. hˈɑːɹt tə bˈɑːdi. ðə hˈɑːɹt pˈʌmps ˈɑːksɪdʒənɹˈɪtʃ blˈʌd tə ðə bˈɑːdi.",
+        "seconds": 5.637,
+        "bytes": 45504,
+        "sha256": "a773b3639ab61e3451866295e1afeb42f9a18557330b4ddaffd72fee79134660"
+      }
+    },
+    "follow the blood body → heart blood returns ready for another trip to the lungs": {
+      "body-warm": {
+        "text": "Follow the blood. Body to heart. Blood returns, ready for another trip to the lungs.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. bˈɑːdi tə hˈɑːɹt. blˈʌd ɹᵻtˈɜːnz, ɹˈɛdi fɔːɹ ɐnˈʌðɚ tɹˈɪp tə ðə lˈʌŋz.",
+        "seconds": 5.508,
+        "bytes": 44544,
+        "sha256": "fdf05a456466770b7b09bcab8dcabd1559e9695adf5ee1a5cc00feed394c14df"
+      },
+      "body-bright": {
+        "text": "Follow the blood. Body to heart. Blood returns, ready for another trip to the lungs.",
+        "phonemes": "fˈɑːloʊ ðə blˈʌd. bˈɑːdi tə hˈɑːɹt. blˈʌd ɹᵻtˈɜːnz, ɹˈɛdi fɔːɹ ɐnˈʌðɚ tɹˈɪp tə ðə lˈʌŋz.",
+        "seconds": 5.711,
+        "bytes": 46080,
+        "sha256": "8518c1a6da0e2b6422bfb47d340413d8be4466cf7fc1ac9a1e83b83259a62b32"
+      }
+    },
+    "see a breath air moves in the diaphragm moves down and the lungs expand oxygen from the air can enter the blood": {
+      "body-warm": {
+        "text": "See a breath. Air moves in. The diaphragm moves down and the lungs expand. Oxygen from the air can enter the blood.",
+        "phonemes": "sˈiː ɐ bɹˈɛθ. ˈɛɹ mˈuːvz ˈɪn. ðə dˈaɪəfɹˌæm mˈuːvz dˌaʊn ænd ðə lˈʌŋz ɛkspˈænd. ˈɑːksɪdʒən fɹʌmðɪ ˈɛɹ kæn ˈɛntɚ ðə blˈʌd.",
+        "seconds": 7.861,
+        "bytes": 63360,
+        "sha256": "b183a39e00f42363ff4371c1ac01003bb671f3823f9637c1dc57fdec45f18bb4"
+      },
+      "body-bright": {
+        "text": "See a breath. Air moves in. The diaphragm moves down and the lungs expand. Oxygen from the air can enter the blood.",
+        "phonemes": "sˈiː ɐ bɹˈɛθ. ˈɛɹ mˈuːvz ˈɪn. ðə dˈaɪəfɹˌæm mˈuːvz dˌaʊn ænd ðə lˈʌŋz ɛkspˈænd. ˈɑːksɪdʒən fɹʌmðɪ ˈɛɹ kæn ˈɛntɚ ðə blˈʌd.",
+        "seconds": 8.375,
+        "bytes": 67392,
+        "sha256": "a62e540c0024700d2f63c7e4be6e0f215066c1bba4fecf35d8a5730923188b3d"
+      }
+    },
+    "see a breath air moves out the diaphragm relaxes upward and the lungs get smaller carbon dioxide leaves with the air": {
+      "body-warm": {
+        "text": "See a breath. Air moves out. The diaphragm relaxes upward and the lungs get smaller. Carbon dioxide leaves with the air.",
+        "phonemes": "sˈiː ɐ bɹˈɛθ. ˈɛɹ mˈuːvz ˈaʊt. ðə dˈaɪəfɹˌæm ɹᵻlˈæksᵻz ˈʌpwɚd ænd ðə lˈʌŋz ɡɛt smˈɔːlɚ. kˈɑːɹbən daɪˈɑːksaɪd lˈiːvz wɪððɪ ˈɛɹ.",
+        "seconds": 8.223,
+        "bytes": 66240,
+        "sha256": "a3d34a2734dfe80e1df45bf4139210327d520a36528e3a17e1070a419ac418c6"
+      },
+      "body-bright": {
+        "text": "See a breath. Air moves out. The diaphragm relaxes upward and the lungs get smaller. Carbon dioxide leaves with the air.",
+        "phonemes": "sˈiː ɐ bɹˈɛθ. ˈɛɹ mˈuːvz ˈaʊt. ðə dˈaɪəfɹˌæm ɹᵻlˈæksᵻz ˈʌpwɚd ænd ðə lˈʌŋz ɡɛt smˈɔːlɚ. kˈɑːɹbən daɪˈɑːksaɪd lˈiːvz wɪððɪ ˈɛɹ.",
+        "seconds": 8.745,
+        "bytes": 70464,
+        "sha256": "8743b0cb850d890c0cf774e0f6b0d4870d6a5edf642fa6dd83c2bdec007b6a31"
+      }
+    },
+    "follow a bite mouth teeth break food into smaller pieces saliva begins digestion": {
+      "body-warm": {
+        "text": "Follow a bite. Mouth. Teeth break food into smaller pieces. Saliva begins digestion.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. mˈaʊθ. tˈiːθ bɹˈeɪk fˈuːd ˌɪntʊ smˈɔːlɚ pˈiːsᵻz. səlˈaɪvə bɪɡˈɪnz daɪdʒˈɛstʃən.",
+        "seconds": 6.452,
+        "bytes": 52032,
+        "sha256": "0e85df39fdd3f292a20ea5196527aeac210ef4b155e23a95cd699146f66529e5"
+      },
+      "body-bright": {
+        "text": "Follow a bite. Mouth. Teeth break food into smaller pieces. Saliva begins digestion.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. mˈaʊθ. tˈiːθ bɹˈeɪk fˈuːd ˌɪntʊ smˈɔːlɚ pˈiːsᵻz. səlˈaɪvə bɪɡˈɪnz daɪdʒˈɛstʃən.",
+        "seconds": 6.664,
+        "bytes": 53760,
+        "sha256": "7bfe6065edf823aeb65b0e5fc09de74bfd8a52d01a39d20004bd22c8384cfd1f"
+      }
+    },
+    "follow a bite esophagus muscles push swallowed food down to the stomach": {
+      "body-warm": {
+        "text": "Follow a bite. Esophagus. Muscles push swallowed food down to the stomach.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. ɪsˈɑːfəɡəs. mˈʌsəlz pˈʊʃ swˈɔloʊd fˈuːd dˌaʊn tə ðə stˈʌmək.",
+        "seconds": 5.065,
+        "bytes": 41088,
+        "sha256": "21848f941e61ee39a8b928c2059013371b625c11b1c45abf5ae500961d41b18f"
+      },
+      "body-bright": {
+        "text": "Follow a bite. Esophagus. Muscles push swallowed food down to the stomach.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. ɪsˈɑːfəɡəs. mˈʌsəlz pˈʊʃ swˈɔloʊd fˈuːd dˌaʊn tə ðə stˈʌmək.",
+        "seconds": 5.289,
+        "bytes": 42816,
+        "sha256": "5423fa7f903f3f222031749e9e01c910098aed293be4f1d152b10dd365d351c5"
+      }
+    },
+    "follow a bite stomach muscles mix the food with digestive juices": {
+      "body-warm": {
+        "text": "Follow a bite. Stomach. Muscles mix the food with digestive juices.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. stˈʌmək. mˈʌsəlz mˈɪks ðə fˈuːd wɪð daɪdʒˈɛstɪv dʒˈuːsᵻz.",
+        "seconds": 5.011,
+        "bytes": 40512,
+        "sha256": "0d220a653fd29071dd90658e5263d6a7f38410ebbc1d13700af4902bc99db921"
+      },
+      "body-bright": {
+        "text": "Follow a bite. Stomach. Muscles mix the food with digestive juices.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. stˈʌmək. mˈʌsəlz mˈɪks ðə fˈuːd wɪð daɪdʒˈɛstɪv dʒˈuːsᵻz.",
+        "seconds": 5.235,
+        "bytes": 42432,
+        "sha256": "56ba96ed5509910fa03457c26edfc3ea2b3cebeddd4f40625840ad21b9d241e6"
+      }
+    },
+    "follow a bite small intestine more digestion happens here nutrients move into the blood": {
+      "body-warm": {
+        "text": "Follow a bite. Small intestine. More digestion happens here. Nutrients move into the blood.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. smˈɔːl ɪntˈɛstɪn. mˈɔːɹ daɪdʒˈɛstʃən hˈæpənz hˈɪɹ. njˈuːtɹiənts mˈuːv ˌɪntʊ ðə blˈʌd.",
+        "seconds": 6.26,
+        "bytes": 50496,
+        "sha256": "7737b4de035fe438bdb8d969b74fe06332998c76f107270ef9541196aac6f9bc"
+      },
+      "body-bright": {
+        "text": "Follow a bite. Small intestine. More digestion happens here. Nutrients move into the blood.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. smˈɔːl ɪntˈɛstɪn. mˈɔːɹ daɪdʒˈɛstʃən hˈæpənz hˈɪɹ. njˈuːtɹiənts mˈuːv ˌɪntʊ ðə blˈʌd.",
+        "seconds": 6.631,
+        "bytes": 53568,
+        "sha256": "8817b55c4e518122ec5fc26c955343d7149258bee7065c8a74e8102939822071"
+      }
+    },
+    "follow a bite large intestine water is absorbed what is left becomes waste": {
+      "body-warm": {
+        "text": "Follow a bite. Large intestine. Water is absorbed. What is left becomes waste.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. lˈɑːɹdʒ ɪntˈɛstɪn. wˈɔːɾɚɹ ɪz ɐbsˈɔːɹbd. wˌʌt ɪz lˈɛft bɪkˌʌmz wˈeɪst.",
+        "seconds": 5.802,
+        "bytes": 46848,
+        "sha256": "d7728ba3ddf5466e9e387c8d49b9e9801220f21a554984e14a20a26457cc4c03"
+      },
+      "body-bright": {
+        "text": "Follow a bite. Large intestine. Water is absorbed. What is left becomes waste.",
+        "phonemes": "fˈɑːloʊ ɐ bˈaɪt. lˈɑːɹdʒ ɪntˈɛstɪn. wˈɔːɾɚɹ ɪz ɐbsˈɔːɹbd. wˌʌt ɪz lˈɛft bɪkˌʌmz wˈeɪst.",
+        "seconds": 6.013,
+        "bytes": 48576,
+        "sha256": "1de0099bec30062a82da8391b5a0f0c9c6c389f51d1f1f6f8742a8a6b990835b"
+      }
+    },
+    "send a message brain → nerves → muscles a message helps the arm move": {
+      "body-warm": {
+        "text": "Send a message. Brain to nerves to muscles. A message helps the arm move.",
+        "phonemes": "sˈɛnd ɐ mˈɛsɪdʒ. bɹˈeɪn tə nˈɜːvz tə mˈʌsəlz. ɐ mˈɛsɪdʒ hˈɛlps ðɪ ˈɑːɹm mˈuːv.",
+        "seconds": 5.087,
+        "bytes": 41088,
+        "sha256": "80d6864f063cc52f8e8ddcf47a8c74737799995776d69ae77939040d97477705"
+      },
+      "body-bright": {
+        "text": "Send a message. Brain to nerves to muscles. A message helps the arm move.",
+        "phonemes": "sˈɛnd ɐ mˈɛsɪdʒ. bɹˈeɪn tə nˈɜːvz tə mˈʌsəlz. ɐ mˈɛsɪdʒ hˈɛlps ðɪ ˈɑːɹm mˈuːv.",
+        "seconds": 5.192,
+        "bytes": 42048,
+        "sha256": "90b7e2228add9c9e1e9f5dbdf9aa64a2f62de4166a63c35d7cdee2257ef44bb5"
+      }
+    },
+    "meet a digestion helper liver → small intestine bile helps break fats into smaller droplets so they can be digested": {
+      "body-warm": {
+        "text": "Meet a digestion helper. Liver to small intestine. Bile helps break fats into smaller droplets so they can be digested.",
+        "phonemes": "mˈiːt ɐ daɪdʒˈɛstʃən hˈɛlpɚ. lˈɪvɚ tə smˈɔːl ɪntˈɛstɪn. bˈaɪl hˈɛlps bɹˈeɪk fˈæts ˌɪntʊ smˈɔːlɚ dɹˈɑːplɪts sˌoʊ ðeɪ kæn biː daɪdʒˈɛstᵻd.",
+        "seconds": 8.543,
+        "bytes": 68736,
+        "sha256": "2fc9e8f081f808b64943ea36990c6f0dbe572ccb9bdabf03042fd0a78d3dda24"
+      },
+      "body-bright": {
+        "text": "Meet a digestion helper. Liver to small intestine. Bile helps break fats into smaller droplets so they can be digested.",
+        "phonemes": "mˈiːt ɐ daɪdʒˈɛstʃən hˈɛlpɚ. lˈɪvɚ tə smˈɔːl ɪntˈɛstɪn. bˈaɪl hˈɛlps bɹˈeɪk fˈæts ˌɪntʊ smˈɔːlɚ dɹˈɑːplɪts sˌoʊ ðeɪ kæn biː daɪdʒˈɛstᵻd.",
+        "seconds": 8.691,
+        "bytes": 70080,
+        "sha256": "fd81e96a53eb9a659686ac121029066382ca3f055facdc42c6c7a01fccccbf28"
+      }
+    },
+    "try a moving joint the elbow joint bends the bones stay straight as they change position": {
+      "body-warm": {
+        "text": "Try a moving joint. The elbow joint bends. The bones stay straight as they change position.",
+        "phonemes": "tɹˈaɪ ɐ mˈuːvɪŋ dʒˈɔɪnt. ðɪ ˈɛlboʊ dʒˈɔɪnt bˈɛndz. ðə bˈoʊnz stˈeɪ stɹˈeɪt æz ðeɪ tʃˈeɪndʒ pəzˈɪʃən.",
+        "seconds": 5.961,
+        "bytes": 48192,
+        "sha256": "92313b2952e2c8137e0673a7d7f616a0c148a3eb49735996187ecf7e415386bd"
+      },
+      "body-bright": {
+        "text": "Try a moving joint. The elbow joint bends. The bones stay straight as they change position.",
+        "phonemes": "tɹˈaɪ ɐ mˈuːvɪŋ dʒˈɔɪnt. ðɪ ˈɛlboʊ dʒˈɔɪnt bˈɛndz. ðə bˈoʊnz stˈeɪ stɹˈeɪt æz ðeɪ tʃˈeɪndʒ pəzˈɪʃən.",
+        "seconds": 6.323,
+        "bytes": 51072,
+        "sha256": "3b352285cc33cf3ad5a79a537f9bf4364e1afb3dc21a4a68d8168c18695abd70"
+      }
+    },
+    "try a moving joint the elbow straightens joints make many body movements possible": {
+      "body-warm": {
+        "text": "Try a moving joint. The elbow straightens. Joints make many body movements possible.",
+        "phonemes": "tɹˈaɪ ɐ mˈuːvɪŋ dʒˈɔɪnt. ðɪ ˈɛlboʊ stɹˈeɪtənz. dʒˈɔɪnts mˌeɪk mˈɛni bˈɑːdi mˈuːvmənts pˈɑːsᵻbəl.",
+        "seconds": 5.822,
+        "bytes": 47040,
+        "sha256": "fc01c4f47fa3d6e9e61390d9c0916c83af5197e00a4a22817a96059ce5359417"
+      },
+      "body-bright": {
+        "text": "Try a moving joint. The elbow straightens. Joints make many body movements possible.",
+        "phonemes": "tɹˈaɪ ɐ mˈuːvɪŋ dʒˈɔɪnt. ðɪ ˈɛlboʊ stɹˈeɪtənz. dʒˈɔɪnts mˌeɪk mˈɛni bˈɑːdi mˈuːvmənts pˈɑːsᵻbəl.",
+        "seconds": 6.088,
+        "bytes": 49152,
+        "sha256": "d37ff9ab0aac32aed431cdc2c122fa4a668acf6fee47269d930dae68ea988cfd"
+      }
+    },
+    "give the arm a lift the front muscle contracts and pulls the lower arm moves at the elbow": {
+      "body-warm": {
+        "text": "Give the arm a lift. The front muscle contracts and pulls. The lower arm moves at the elbow.",
+        "phonemes": "ɡˈɪv ðɪ ˈɑːɹm ɐ lˈɪft. ðə fɹˈʌnt mˈʌsəl kˈɑːntɹækts ænd pˈʊlz. ðə lˈoʊɚɹ ˈɑːɹm mˈuːvz æt ðɪ ˈɛlboʊ.",
+        "seconds": 6.111,
+        "bytes": 49344,
+        "sha256": "c76caeeeb9feda8826f40dcfc25d1ef00b12865366845ed1d492f9e32f2f14f6"
+      },
+      "body-bright": {
+        "text": "Give the arm a lift. The front muscle contracts and pulls. The lower arm moves at the elbow.",
+        "phonemes": "ɡˈɪv ðɪ ˈɑːɹm ɐ lˈɪft. ðə fɹˈʌnt mˈʌsəl kˈɑːntɹækts ænd pˈʊlz. ðə lˈoʊɚɹ ˈɑːɹm mˈuːvz æt ðɪ ˈɛlboʊ.",
+        "seconds": 6.365,
+        "bytes": 51456,
+        "sha256": "2eb1bb7d4d4c23e7d91363a6b4912f2b1345a55ff025fd77a77fd59dcd8d5f46"
+      }
+    },
+    "give the arm a lift the arm straightens as the muscles change their jobs": {
+      "body-warm": {
+        "text": "Give the arm a lift. The arm straightens as the muscles change their jobs.",
+        "phonemes": "ɡˈɪv ðɪ ˈɑːɹm ɐ lˈɪft. ðɪ ˈɑːɹm stɹˈeɪtənz æz ðə mˈʌsəlz tʃˈeɪndʒ ðɛɹ dʒˈɑːbz.",
+        "seconds": 4.809,
+        "bytes": 38976,
+        "sha256": "3a0a7c05617ee0fd03fbccfd0a9006e780b0cc68d39b14be37e656946043d7c7"
+      },
+      "body-bright": {
+        "text": "Give the arm a lift. The arm straightens as the muscles change their jobs.",
+        "phonemes": "ɡˈɪv ðɪ ˈɑːɹm ɐ lˈɪft. ðɪ ˈɑːɹm stɹˈeɪtənz æz ðə mˈʌsəlz tʃˈeɪndʒ ðɛɹ dʒˈɑːbz.",
+        "seconds": 5.017,
+        "bytes": 40704,
+        "sha256": "8cc1944faf97f0767b8fffb6387a9e7465424a6e2f7b0c4484b84cf0d67bea37"
+      }
+    },
+    "follow the pee kidneys filter waste and extra water from blood this becomes pee": {
+      "body-warm": {
+        "text": "Follow the pee. Kidneys filter waste and extra water from blood. This becomes pee.",
+        "phonemes": "fˈɑːloʊ ðə pˈiː. kˈɪdniz fˈɪltɚ wˈeɪst ænd ˈɛkstɹə wˈɔːɾɚ fɹʌm blˈʌd. ðɪs bɪkˌʌmz pˈiː.",
+        "seconds": 5.651,
+        "bytes": 45696,
+        "sha256": "047013429a10c302e9cc0c79aa477a8b979b3cd51a65ab664c0aeea5528873ea"
+      },
+      "body-bright": {
+        "text": "Follow the pee. Kidneys filter waste and extra water from blood. This becomes pee.",
+        "phonemes": "fˈɑːloʊ ðə pˈiː. kˈɪdniz fˈɪltɚ wˈeɪst ænd ˈɛkstɹə wˈɔːɾɚ fɹʌm blˈʌd. ðɪs bɪkˌʌmz pˈiː.",
+        "seconds": 5.811,
+        "bytes": 47040,
+        "sha256": "c01812bf9525dda1f8e725e60f3d90d892fb5482913964c806af380aaeacdf4e"
+      }
+    },
+    "follow the pee pee travels down two tubes called ureters": {
+      "body-warm": {
+        "text": "Follow the pee. Pee travels down two tubes called ureters.",
+        "phonemes": "fˈɑːloʊ ðə pˈiː. pˈiː tɹˈævəlz dˌaʊn tˈuː tˈuːbz kˈɔːld jˈʊɹɹɛɾɚz.",
+        "seconds": 3.838,
+        "bytes": 31104,
+        "sha256": "ef12ff6987a88e899cd6c064f7e487005eff1fce8d1e38a73961c1ff6b541d52"
+      },
+      "body-bright": {
+        "text": "Follow the pee. Pee travels down two tubes called ureters.",
+        "phonemes": "fˈɑːloʊ ðə pˈiː. pˈiː tɹˈævəlz dˌaʊn tˈuː tˈuːbz kˈɔːld jˈʊɹɹɛɾɚz.",
+        "seconds": 3.973,
+        "bytes": 32256,
+        "sha256": "fb901b2197be1fde98e59ea61d74e93c9b6f2b55b696f72816c167a9ed84fc2a"
+      }
+    },
+    "follow the pee the bladder holds the pee until it is time to go": {
+      "body-warm": {
+        "text": "Follow the pee. The bladder holds the pee until it is time to go.",
+        "phonemes": "fˈɑːloʊ ðə pˈiː. ðə blˈædɚ hˈoʊldz ðə pˈiː ʌntˈɪl ɪɾ ɪz tˈaɪm tə ɡˈoʊ.",
+        "seconds": 4.074,
+        "bytes": 33024,
+        "sha256": "66b5c938d7b2583a7dbc337e862766f2f2d0c3fb30af3864ed586d5f5ebae624"
+      },
+      "body-bright": {
+        "text": "Follow the pee. The bladder holds the pee until it is time to go.",
+        "phonemes": "fˈɑːloʊ ðə pˈiː. ðə blˈædɚ hˈoʊldz ðə pˈiː ʌntˈɪl ɪɾ ɪz tˈaɪm tə ɡˈoʊ.",
+        "seconds": 4.183,
+        "bytes": 33984,
+        "sha256": "c2aa96ddb8732ba376b82ac199c4ec786574ba9536d88eafd0f3c8b541852af7"
+      }
+    },
+    "fill and empty pee arrives from the kidneys the bladder gently stretches": {
+      "body-warm": {
+        "text": "Fill and empty. Pee arrives from the kidneys. The bladder gently stretches.",
+        "phonemes": "fˈɪl ænd ˈɛmpti. pˈiː ɚɹˈaɪvz fɹʌmðə kˈɪdniz. ðə blˈædɚ dʒˈɛntli stɹˈɛtʃᵻz.",
+        "seconds": 5.033,
+        "bytes": 40704,
+        "sha256": "41f6d6f3fc62a986e28daf3de1efada3d22635bf6a66432f125b4e141c95fd5f"
+      },
+      "body-bright": {
+        "text": "Fill and empty. Pee arrives from the kidneys. The bladder gently stretches.",
+        "phonemes": "fˈɪl ænd ˈɛmpti. pˈiː ɚɹˈaɪvz fɹʌmðə kˈɪdniz. ðə blˈædɚ dʒˈɛntli stɹˈɛtʃᵻz.",
+        "seconds": 5.192,
+        "bytes": 42048,
+        "sha256": "0eb2b79c96e79833e5132db146b23ae917f3cf0599aa30637bb2959c5b216bf1"
+      }
+    },
+    "fill and empty when you pee the bladder empties and gets smaller": {
+      "body-warm": {
+        "text": "Fill and empty. When you pee, the bladder empties and gets smaller.",
+        "phonemes": "fˈɪl ænd ˈɛmpti. wˌɛn juː pˈiː, ðə blˈædɚɹ ˈɛmptiz ænd ɡˈɛts smˈɔːlɚ.",
+        "seconds": 4.316,
+        "bytes": 34944,
+        "sha256": "5f88b246f9696b82a9199aebf56c193e9c929f574b01098d5f6ef47dc1ffbe9e"
+      },
+      "body-bright": {
+        "text": "Fill and empty. When you pee, the bladder empties and gets smaller.",
+        "phonemes": "fˈɪl ænd ˈɛmpti. wˌɛn juː pˈiː, ðə blˈædɚɹ ˈɛmptiz ænd ɡˈɛts smˈɔːlɚ.",
+        "seconds": 4.327,
+        "bytes": 35136,
+        "sha256": "841d634f2803a14ed89b5f4804967f0b0b2a6e1fb83bb45733f4119ae3d892ce"
+      }
+    },
+    "help with a bite juices from the pancreas help break down food in the small intestine": {
+      "body-warm": {
+        "text": "Help with a bite. Juices from the pancreas help break down food in the small intestine.",
+        "phonemes": "hˈɛlp wɪð ɐ bˈaɪt. dʒˈuːsᵻz fɹʌmðə pˈæŋkɹiəs hˈɛlp bɹˈeɪk dˌaʊn fˈuːd ɪnðə smˈɔːl ɪntˈɛstɪn.",
+        "seconds": 5.737,
+        "bytes": 46464,
+        "sha256": "b51c2823cdef4227048d9ca967ef2f2116d3081a75b56faa5b90cf55142ccd6c"
+      },
+      "body-bright": {
+        "text": "Help with a bite. Juices from the pancreas help break down food in the small intestine.",
+        "phonemes": "hˈɛlp wɪð ɐ bˈaɪt. dʒˈuːsᵻz fɹʌmðə pˈæŋkɹiəs hˈɛlp bɹˈeɪk dˌaʊn fˈuːd ɪnðə smˈɔːl ɪntˈɛstɪn.",
+        "seconds": 5.827,
+        "bytes": 47040,
+        "sha256": "62c45a43fb58c4e4b5849699b499e7bfe4aff8b181b79f69532debe12f652528"
+      }
+    },
+    "meet a blood helper the spleen filters blood and helps remove old or damaged blood cells": {
+      "body-warm": {
+        "text": "Meet a blood helper. The spleen filters blood and helps remove old or damaged blood cells.",
+        "phonemes": "mˈiːt ɐ blˈʌd hˈɛlpɚ. ðə splˈiːn fˈɪltɚz blˈʌd ænd hˈɛlps ɹᵻmˈuːv ˈoʊld ɔːɹ dˈæmɪdʒd blˈʌd sˈɛlz.",
+        "seconds": 5.993,
+        "bytes": 48384,
+        "sha256": "4291010e3eb3a6936711df8a14b77a888c48e0ecce716a90f5529c6574b833dd"
+      },
+      "body-bright": {
+        "text": "Meet a blood helper. The spleen filters blood and helps remove old or damaged blood cells.",
+        "phonemes": "mˈiːt ɐ blˈʌd hˈɛlpɚ. ðə splˈiːn fˈɪltɚz blˈʌd ænd hˈɛlps ɹᵻmˈuːv ˈoʊld ɔːɹ dˈæmɪdʒd blˈʌd sˈɛlz.",
+        "seconds": 6.152,
+        "bytes": 49728,
+        "sha256": "2e0872f4d82d9b2d2b520489d6a7d3ebe27509bb6be5c78bc72c120381df8f81"
+      }
+    },
+    "follow the light light enters the eye and reaches the retina at the back": {
+      "body-warm": {
+        "text": "Follow the light. Light enters the eye and reaches the retina at the back.",
+        "phonemes": "fˈɑːloʊ ðə lˈaɪt. lˈaɪt ˈɛntɚz ðɪ ˈaɪ ænd ɹˈiːtʃᵻz ðə ɹˈɛtɪnə æt ðə bˈæk.",
+        "seconds": 4.65,
+        "bytes": 37632,
+        "sha256": "493d26331bfa6231732d9d5349d20f8aac9a17948ba166418e7cf4ba73b7c6c5"
+      },
+      "body-bright": {
+        "text": "Follow the light. Light enters the eye and reaches the retina at the back.",
+        "phonemes": "fˈɑːloʊ ðə lˈaɪt. lˈaɪt ˈɛntɚz ðɪ ˈaɪ ænd ɹˈiːtʃᵻz ðə ɹˈɛtɪnə æt ðə bˈæk.",
+        "seconds": 4.647,
+        "bytes": 37632,
+        "sha256": "7ea27efc4595acfc10c675e13e6855090bf43f01ddb5828ff6e84d2975ae5546"
+      }
+    },
+    "follow the light the optic nerve carries a message to the brain you see": {
+      "body-warm": {
+        "text": "Follow the light. The optic nerve carries a message to the brain. You see!",
+        "phonemes": "fˈɑːloʊ ðə lˈaɪt. ðɪ ˈɑːptɪk nˈɜːv kˈæɹiz ɐ mˈɛsɪdʒ tə ðə bɹˈeɪn. juː sˈiː!",
+        "seconds": 4.629,
+        "bytes": 37440,
+        "sha256": "0010e4cab0b59bde684476a1ffa183981328777c40f34d9a34f0e499ed807d6e"
+      },
+      "body-bright": {
+        "text": "Follow the light. The optic nerve carries a message to the brain. You see!",
+        "phonemes": "fˈɑːloʊ ðə lˈaɪt. ðɪ ˈɑːptɪk nˈɜːv kˈæɹiz ɐ mˈɛsɪdʒ tə ðə bɹˈeɪn. juː sˈiː!",
+        "seconds": 4.989,
+        "bytes": 40320,
+        "sha256": "17197a430c24d6c7a946affcb5d5b49054b07730eb7491a85accfd5966090393"
+      }
+    },
+    "air meets blood visit a tiny air sac and the blood vessels around it": {
+      "body-warm": {
+        "text": "Air meets blood. Visit a tiny air sac and the blood vessels around it.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. vˈɪzɪt ɐ tˈaɪni ˈɛɹ sˈæk ænd ðə blˈʌd vˈɛsəlz ɚɹˈaʊnd ɪt.",
+        "seconds": 4.704,
+        "bytes": 38016,
+        "sha256": "f7fa58d188565fb72d460c825b774968513b4ecc8518d1de9ce947733e371999"
+      },
+      "body-bright": {
+        "text": "Air meets blood. Visit a tiny air sac and the blood vessels around it.",
+        "phonemes": "ˈɛɹ mˈiːts blˈʌd. vˈɪzɪt ɐ tˈaɪni ˈɛɹ sˈæk ænd ðə blˈʌd vˈɛsəlz ɚɹˈaʊnd ɪt.",
+        "seconds": 4.808,
+        "bytes": 38976,
+        "sha256": "8a7d06f60b3546d7fb8f1f63b1f860309915a1f4e216c3bc975454db9441cf96"
+      }
+    },
+    "right atrium blood from your body fills this upper room": {
+      "body-warm": {
+        "text": "Right atrium. Blood from your body fills this upper room.",
+        "phonemes": "ɹˈaɪt ˈeɪtɹiəm. blˈʌd fɹʌm jʊɹ bˈɑːdi fˈɪlz ðɪs ˌʌpɚ ɹˈuːm.",
+        "seconds": 3.595,
+        "bytes": 29184,
+        "sha256": "3b64249628a3fd05047f0fe8f8d19a45d09d1d2778a0a9c4224668a2f6117c32"
+      },
+      "body-bright": {
+        "text": "Right atrium. Blood from your body fills this upper room.",
+        "phonemes": "ɹˈaɪt ˈeɪtɹiəm. blˈʌd fɹʌm jʊɹ bˈɑːdi fˈɪlz ðɪs ˌʌpɚ ɹˈuːm.",
+        "seconds": 3.773,
+        "bytes": 30720,
+        "sha256": "58fd10c0903e75485a4d8ab061340085ebb97e25f5f91dd27c3e964221dd4a3e"
+      }
+    },
+    "right ventricle this lower room pumps blood to your lungs to collect oxygen": {
+      "body-warm": {
+        "text": "Right ventricle. This lower room pumps blood to your lungs to collect oxygen.",
+        "phonemes": "ɹˈaɪt vˈɛntɹɪkəl. ðɪs lˈoʊɚ ɹˈuːm pˈʌmps blˈʌd tə jʊɹ lˈʌŋz tə kəlˈɛkt ˈɑːksɪdʒən.",
+        "seconds": 4.96,
+        "bytes": 40128,
+        "sha256": "d6b71411be957f6bd40f575c423adeded8886363d143b5b6f60debfe7f12f093"
+      },
+      "body-bright": {
+        "text": "Right ventricle. This lower room pumps blood to your lungs to collect oxygen.",
+        "phonemes": "ɹˈaɪt vˈɛntɹɪkəl. ðɪs lˈoʊɚ ɹˈuːm pˈʌmps blˈʌd tə jʊɹ lˈʌŋz tə kəlˈɛkt ˈɑːksɪdʒən.",
+        "seconds": 5.177,
+        "bytes": 41856,
+        "sha256": "2fb3850848a52fe10c66b72c20156bf1db4ca80bb47d14d4b835fa18625992f1"
+      }
+    },
+    "left atrium blood from your lungs brings oxygen into this upper room": {
+      "body-warm": {
+        "text": "Left atrium. Blood from your lungs brings oxygen into this upper room.",
+        "phonemes": "lˈɛft ˈeɪtɹiəm. blˈʌd fɹʌm jʊɹ lˈʌŋz bɹˈɪŋz ˈɑːksɪdʒən ˌɪntʊ ðɪs ˌʌpɚ ɹˈuːm.",
+        "seconds": 4.617,
+        "bytes": 37440,
+        "sha256": "f8a61485b309c55e38a023cd169ba51a67d98b5ec2fe8c92ace1345a7e8a35f0"
+      },
+      "body-bright": {
+        "text": "Left atrium. Blood from your lungs brings oxygen into this upper room.",
+        "phonemes": "lˈɛft ˈeɪtɹiəm. blˈʌd fɹʌm jʊɹ lˈʌŋz bɹˈɪŋz ˈɑːksɪdʒən ˌɪntʊ ðɪs ˌʌpɚ ɹˈuːm.",
+        "seconds": 4.845,
+        "bytes": 39168,
+        "sha256": "9a9ccec5fedb6ba3f2f5071bf9f0604bbe5eaf204a0fadbf3f31770acfab00e1"
+      }
+    },
+    "left ventricle this strong lower room pumps oxygen-rich blood to your body": {
+      "body-warm": {
+        "text": "Left ventricle. This strong lower room pumps oxygen-rich blood to your body.",
+        "phonemes": "lˈɛft vˈɛntɹɪkəl. ðɪs stɹˈɔŋ lˈoʊɚ ɹˈuːm pˈʌmps ˈɑːksɪdʒənɹˈɪtʃ blˈʌd tə jʊɹ bˈɑːdi.",
+        "seconds": 5.078,
+        "bytes": 41088,
+        "sha256": "f8327611de94d328f1406a790e89d85fa636ebf7c16d2ea101a8aa01be26d22d"
+      },
+      "body-bright": {
+        "text": "Left ventricle. This strong lower room pumps oxygen-rich blood to your body.",
+        "phonemes": "lˈɛft vˈɛntɹɪkəl. ðɪs stɹˈɔŋ lˈoʊɚ ɹˈuːm pˈʌmps ˈɑːksɪdʒənɹˈɪtʃ blˈʌd tə jʊɹ bˈɑːdi.",
+        "seconds": 5.253,
+        "bytes": 42432,
+        "sha256": "ee90898473789f6e54de3a75a14dcc7dd9669dba92b1dbda660ec6fb3ca49cc8"
+      }
+    }
+  }
+}

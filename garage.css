@@ -1,0 +1,38 @@
+/* The play field (garage.html), on top of lesson.css and run.css. */
+body { --k: min(25vw, 18vh, 116px); --t: min(19vw, 15vh, 88px); }
+header { grid-template-columns: 1fr auto; }
+.doors { display: flex; gap: 10px; }
+#count { justify-self: center; display: flex; align-items: center; gap: 8px; padding: 6px 22px 8px 14px; border-radius: 30px; background: var(--paper); box-shadow: 0 4px 0 #dcc49c; font-size: 34px; line-height: 1; pointer-events: none; }
+#count svg { width: 38px; height: 38px; fill: var(--gold); stroke: #c98a12; stroke-width: 1.4; }
+#count.up { animation: pop .45s var(--ease); }
+#box { position: fixed; left: max(14px, env(safe-area-inset-left)); right: calc(var(--k) + 40px + env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; gap: 12px; pointer-events: none; }
+#box button { pointer-events: auto; }
+#toys { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+.toy { width: min(17vw, 14vh, 84px); }
+/* More colours than fit: the row slides under his finger. */
+#paints { display: flex; gap: 8px; margin: -6px; padding: 6px 6px 10px; overflow-x: auto; scrollbar-width: none; }
+#paints::-webkit-scrollbar { display: none; }
+#paints button { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 5px solid var(--paper); box-shadow: 0 4px 0 #dcc49c; }
+#paints button[aria-pressed="true"] { border-color: var(--gold); }
+#hands { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 18px; }
+#hands .go { padding: 0; animation: none; transition: transform .15s; }
+#hands .go:active { transform: translateY(6px); }
+#trick { width: var(--t); background: var(--gold); color: var(--ink); box-shadow: 0 7px 0 #c98a12; }
+#trick svg { fill: currentColor; stroke-width: 1; }
+/* The lever: down he drives, up he stands. --m is how far the toy has changed; the knob goes with it. */
+#lever { position: relative; width: var(--k); height: calc(var(--k) * 1.95); border-radius: 99px; background: #17324d59; box-shadow: inset 0 5px 12px #17324d80, 0 0 0 5px #fff7e6b3; touch-action: none; }
+#lever > svg { position: absolute; left: 25%; top: calc(9% + 47% * var(--m, 0)); width: 50%; fill: none; stroke: #fff7e6; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: .85; transform: rotate(calc(180deg * var(--m, 0))); }
+#hands #change { position: absolute; left: 0; bottom: calc((100% - var(--k) - 8px) * var(--m, 0) + 8px); width: var(--k); background: var(--red); box-shadow: 0 8px 0 #9c2a22; transition: none; touch-action: none; }
+#hands #change:active { transform: none; box-shadow: 0 8px 0 #9c2a22, 0 0 0 6px var(--gold); }
+#change svg { transform: rotate(calc(var(--m, 0) * 360deg)); }
+@media (max-width: 380px) {
+  header { gap: 6px; padding-left: 78px; }
+  .round { width: 54px; height: 54px; }
+  .doors { gap: 6px; }
+  #count { gap: 4px; padding: 4px 12px 6px 8px; font-size: 26px; }
+  #count svg { width: 26px; height: 26px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #hands { grid-template-columns: auto auto; align-items: end; }
+  #box { right: calc(var(--k) + var(--t) + 60px + env(safe-area-inset-right)); }
+}

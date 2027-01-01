@@ -1,0 +1,187 @@
+/* The races (run.html), on top of the look of the lessons (lesson.css). */
+html, body { background: #9cc7e6; }
+header { z-index: 1; grid-template-columns: auto 1fr auto; gap: 10px; min-height: 72px; padding-left: 84px; } /* The house stands there: way-home.css. */
+header > :last-child { grid-column: -2; }
+#flags { display: flex; justify-content: center; gap: min(9px, 1.2vw); pointer-events: none; }
+#flags i { width: min(24px, 4.4vw); aspect-ratio: 1; border-radius: 50%; background: #fffaf088; border: 3px solid #fffaf0; transition: background .3s; }
+#flags i.done { background: #e08a2e; }
+#flags i.alone { background: var(--gold); animation: pop .6s var(--ease); }
+#flags i.now { box-shadow: 0 0 0 5px #fffaf077; }
+#bank { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 10px; padding: 7px 16px 9px 8px; border-radius: 30px; background: var(--paper); box-shadow: 0 4px 0 #dcc49c; }
+#level { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; font-size: 24px; }
+#bar { display: block; width: min(110px, 20vw); height: 11px; border-radius: 8px; background: #e6d6b6; overflow: hidden; }
+#bar b { display: block; height: 100%; width: 100%; border-radius: 8px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); transition: transform .8s ease-out; }
+#points { font-size: 19px; line-height: 1; }
+#bank.up { animation: pop .5s var(--ease); }
+/* Clear windows over the walls, for keys and screen readers: a finger goes through them to the picture, so a drag may begin anywhere (run.js: a tap there means that wall). */
+#walls button { position: fixed; padding: 0; border-radius: 26px; background: none; pointer-events: none; }
+#walls button.near { background: #ffd23c33; box-shadow: 0 0 0 5px #ffd23caa, 0 0 26px 6px #ffd23c77; transition: box-shadow .15s, background .15s; }
+/* Under his dragging finger nothing scrolls, selects or lies in the way (next/engine/pull.js keeps the page still). */
+#scene, header { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+header { pointer-events: none; }
+header button { pointer-events: auto; }
+body.drag #hand svg { animation: none; }
+body.drag #hand::before { display: none; }
+#walls button:active { background: #fffaf033; }
+#walls button.only { animation: glow 1s ease-in-out infinite alternate; }
+#walls button.look { box-shadow: 0 0 0 9px var(--gold), 0 0 34px 10px #ffd23caa; transition: box-shadow .2s; }
+@keyframes glow { from { box-shadow: 0 0 0 6px #ffc93c; } to { box-shadow: 0 0 0 14px #ffc93c88; } }
+#hear { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); width: 78px; height: 78px; }
+#hear svg { width: 42px; height: 42px; }
+/* What he can load: a cube, a rod of ten, a plate of a hundred, a big cube of a thousand. */
+#load { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: flex-end; gap: min(10px, 1.6vw); }
+#load button { flex: none; }
+#load .piece { display: grid; justify-items: center; align-content: end; gap: 5px; min-width: 66px; height: 104px; padding: 8px 6px 6px; border-radius: 24px; background: var(--paper); box-shadow: 0 6px 0 #dcc49c; font-size: 20px; line-height: 1; }
+#load .piece i { --u: 5.8px; width: var(--w); height: var(--h); border-radius: 5px; background: repeating-linear-gradient(#1b3a5c66 0 1px, #0000 1px var(--u)), repeating-linear-gradient(90deg, #1b3a5c66 0 1px, #0000 1px var(--u)), var(--c); }
+#load .w1 i { --w: 17px; --h: 17px; --u: 17px; --c: #ffcb2e; }
+#load .ball i, #load .star i { --w: 44px; --h: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8, #fff0 45%), var(--c); }
+#load .star i { border-radius: 0; clip-path: polygon(50% 0, 63% 34%, 100% 36%, 71% 59%, 81% 95%, 50% 75%, 19% 95%, 29% 59%, 0 36%, 37% 34%); }
+#load .w10 i { --w: 11px; --h: 58px; --c: #4aa8ff; }
+#load .w100 i { --w: 58px; --h: 58px; --c: #ff7a45; }
+#load .w1000 i { --w: 52px; --h: 52px; --c: #5cc46a; box-shadow: 3px -3px 0 #3f9d4e, 6px -6px 0 #3f9d4e, 8px -8px 0 #2f7f3d; }
+#load .undo { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--paper); box-shadow: 0 5px 0 #dcc49c; }
+#load .undo svg { width: 32px; height: 32px; }
+#load .go { width: 78px; animation: none; }
+#load .go.off { opacity: .45; }
+#load button:active { transform: translateY(4px); }
+.plus { position: fixed; z-index: 3; translate: -50% -50%; padding: 4px 16px 8px; border-radius: 26px; background: var(--gold); box-shadow: 0 5px 0 #c98a12; font-size: 34px; pointer-events: none; }
+#veil { position: fixed; inset: 0; z-index: 5; background: #fffaf0; opacity: 1; pointer-events: none; transition: opacity .35s; }
+#veil.off { opacity: 0; }
+
+/* The map: three roads, the toy above them. */
+#map { position: fixed; inset: auto 0 0; padding: 0 max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); display: grid; justify-items: center; gap: 12px; }
+#roads { display: flex; justify-content: center; gap: min(2.2vw, 22px); width: 100%; }
+.road { display: grid; justify-items: center; align-content: space-between; gap: 6px; width: min(22.4vw, 264px); padding: 12px 10px 14px; border-radius: 34px; background: var(--paper); box-shadow: 0 8px 0 #dcc49c, 0 18px 34px #33221c33; animation: rise .5s var(--ease) backwards; transition: transform .16s; }
+.road:nth-child(2) { animation-delay: .07s; }
+.road:nth-child(3) { animation-delay: .14s; }
+.road:nth-child(4) { animation-delay: .21s; }
+.road:active { transform: translateY(6px); }
+.road .art { display: flex; align-items: center; justify-content: center; gap: .1em; height: min(17vh, 15vw, 120px); font-size: min(12vh, 8.4vw, 84px); line-height: 1; }
+.road .art img { height: 100%; }
+.road .art span:nth-child(3n + 1) { color: var(--red); }
+.road .art span:nth-child(3n + 2) { color: var(--blue); }
+.road .art span:nth-child(3n) { color: #e08a2e; }
+.trail { display: flex; align-items: center; gap: min(8px, 1vw); }
+.trail b { padding: 0 .5em; border-radius: 1em; background: var(--gold); font-size: min(4.6vw, 24px); line-height: 1.25; }
+.trail i { width: min(17px, 2.6vw); aspect-ratio: 1; border-radius: 50%; background: #e6d6b6; }
+.trail i.done { background: var(--gold); }
+.trail i.now { width: min(28px, 4vw); background: var(--teal); box-shadow: 0 0 0 5px #2f7f7933; animation: glowing 1s ease-in-out infinite alternate; }
+@keyframes glowing { to { transform: scale(1.18); } }
+.side { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+#toys { display: flex; justify-content: center; gap: min(12px, 2.4vw); }
+.toy { position: relative; width: min(15.5vw, 12vh, 92px); aspect-ratio: 1; padding: 0; border-radius: 28%; overflow: hidden; background: #cfe3ee; border: 5px solid var(--paper); box-shadow: 0 5px 0 #dcc49c; }
+.toy img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.toy[aria-pressed="true"] { border-color: var(--gold); }
+.toy.shut img { filter: brightness(0) opacity(.28); }
+.toy.shut b { position: absolute; inset: 0; display: grid; place-items: center; font-size: min(7vw, 34px); color: #fff; }
+.pill { display: inline-grid; place-items: center; min-width: 74px; height: min(13vh, 74px); padding: 0 16px; border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 #dcc49c; text-decoration: none; }
+.pill svg { width: 38px; height: 38px; }
+.pill.star { background: var(--gold); box-shadow: 0 5px 0 #c98a12; animation: glowing 1s ease-in-out infinite alternate; }
+.pill.star svg { width: 46px; height: 46px; fill: #fffaf0; stroke: #a8601f; stroke-width: 1.4; }
+
+/* The worlds: a ring round each cover shows how much of it he has found. In the album what is missing stands as a shadow. */
+#map.full { inset: 0; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); padding-top: 86px; background: #fffaf0d9; }
+.grid { display: grid; place-content: center; width: 100%; height: 100%; }
+.world, .thing { position: relative; display: grid; place-items: center; margin: 5%; padding: 0; border-radius: 26%; background: var(--paper); box-shadow: 0 5px 0 #dcc49c; }
+.world { background: conic-gradient(var(--gold) var(--part), #e6d6b6 0); }
+.world::before { content: ""; position: absolute; inset: 8%; border-radius: 22%; background: var(--paper); }
+.world.all::before { background: #ffe9a8; }
+.world img, .thing img { position: relative; width: 78%; height: 78%; object-fit: contain; }
+.world img { width: 66%; height: 66%; }
+.world:active, .thing:active { transform: translateY(4px); }
+.thing.shut { background: #fffaf066; box-shadow: none; }
+.thing.shut img { filter: brightness(0) opacity(.2); }
+.thing.new { animation: star .7s var(--ease); }
+.thing.read { box-shadow: 0 0 0 4px var(--gold), 0 8px 0 #c98a12; }
+.thing.spelled::after { content: ""; position: absolute; right: -6%; top: -6%; width: 34%; aspect-ratio: 1; background: var(--red); clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 79% 91%, 50% 70%, 21% 91%, 31% 57%, 2% 35%, 38% 35%); }
+#map.full .go { width: min(20vw, 14vh, 104px); }
+
+/* The end of a run. */
+#done { position: fixed; inset: auto 0 max(3vh, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 12px; pointer-events: none; }
+#done > * { pointer-events: auto; }
+.stars { display: flex; gap: 10px; }
+.stars svg { width: min(17vw, 13vh, 96px); height: auto; stroke: #fffaf0; stroke-width: 1.4; fill: #33221c44; animation: rise .5s var(--ease) backwards; }
+.stars svg.on { fill: var(--gold); stroke: #a8601f; animation: star .6s var(--ease) backwards; }
+@keyframes star { 0% { transform: scale(0) rotate(-90deg); } 70% { transform: scale(1.3); } }
+.won { padding: 6px 26px 10px; border-radius: 34px; background: var(--paper); box-shadow: 0 6px 0 #dcc49c; font-size: min(9vw, 46px); line-height: 1.1; }
+.ways { display: flex; align-items: center; gap: 18px; }
+/* At the finish: one big arrow bottom right, the four squares smaller bottom left; the stars stand above them. */
+#done { bottom: calc(146px + env(safe-area-inset-bottom)); }
+#done .ways .go { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); width: 104px; }
+#done .ways .less { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); min-width: 76px; height: 76px; }
+.go { display: grid; place-items: center; width: min(25vw, 112px); aspect-ratio: 1; border-radius: 50%; background: var(--teal); color: var(--paper); box-shadow: 0 8px 0 #1f5b56; animation: glowing 1s ease-in-out infinite alternate; }
+.go svg { width: 58%; height: auto; }
+
+/* Every run, for a grown-up or a boy who knows where he wants to go. */
+dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); padding: 20px; border: 0; border-radius: 30px; background: var(--paper); color: var(--ink); overflow: auto; }
+dialog::backdrop { background: #17324d99; }
+dialog h2 { margin: 18px 0 8px; font-size: 24px; }
+dialog h2:first-of-type { margin-top: 0; }
+dialog .shutit { float: right; }
+dialog p { margin: 0 0 14px; font-size: 15px; }
+.runs { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; }
+.runs button { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 8px; min-height: 52px; padding: 6px 12px; border-radius: 16px; background: #f1e3c6; font-size: 15px; text-align: left; }
+.runs button:disabled { opacity: .45; cursor: default; }
+.runs button.shut { opacity: .55; background: linear-gradient(#ffcb2e, #ffcb2e) no-repeat 0 0 / 0 100%, #f1e3c6; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.runs button.held { opacity: 1; background-size: 100% 100%, auto; transition: background-size 1.5s linear; }
+.runs button b { color: var(--teal); font-size: 18px; }
+.runs button em { font-style: normal; color: #b36a10; letter-spacing: -1px; }
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #flags { gap: 6px; }
+  #flags i { width: 18px; }
+  #map { grid-template-columns: 1fr auto; align-items: end; }
+  .road { padding: 8px; border-radius: 24px; width: 14.4vw; }
+  .road .art { height: 20vh; font-size: min(17vh, 5.4vw); }
+  .trail { gap: .6vw; }
+  .trail i { width: 1.5vw; }
+  .trail i.now { width: 2.4vw; box-shadow: 0 0 0 .5vw #2f7f7933; }
+  #map.full { grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto; padding-top: 76px; align-items: center; }
+  #map.full .ways { flex-direction: column; }
+  #map.full .go { width: 24vh; }
+  #load .piece { height: 78px; font-size: 16px; }
+  #load .w10 i, #load .w100 i { --h: 40px; --u: 4px; }
+  #load .w100 i { --w: 40px; }
+  #load .w1000 i { --w: 34px; --h: 34px; --u: 3.4px; }
+  #load .go { width: 64px; }
+  .side, .side #toys { width: calc(45vh + 28px); }
+  .side #toys { flex-wrap: wrap; }
+  .toy { width: 15vh; }
+  .stars svg { width: 15vh; }
+  #done { grid-template-columns: auto auto; align-items: center; justify-content: center; bottom: max(24px, env(safe-area-inset-bottom)); }
+  .stars { grid-column: span 2; }
+}
+@media (orientation: portrait) {
+  .side #toys { width: 100%; }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  main:has(#load:not([hidden])) #hear { bottom: 138px; }
+  #load .piece { min-width: 14vw; padding-inline: 2px; }
+  #load .w10 i, #load .w100 i { --h: 42px; --u: 4.2px; }
+  #load .w100 i { --w: 42px; }
+  #load .w1000 i { --w: 34px; --h: 34px; --u: 3.4px; }
+  #load .undo { width: max(44px, 12vw); height: max(44px, 12vw); }
+  #load .go { width: 16vw; }
+  .road { width: 20.8vw; padding: 10px 3px 12px; border-radius: 24px; }
+  .road .art { height: 14vw; font-size: 8.6vw; }
+  #flags i { width: 3.6vw; border-width: 2px; }
+  #bank { padding: 5px 12px 7px 6px; }
+  .pill { height: 54px; min-width: 66px; border-radius: 22px; }
+}
+/* The start line: a touch anywhere near him. */
+#begin { pointer-events: none; position: fixed; inset: 110px 0 calc(max(16px, env(safe-area-inset-bottom)) + 84px); background: none; border-radius: 40px; }
+#more { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); }
+.runs button.here { box-shadow: 0 0 0 4px var(--gold); }
+
+/* The hand (hand.js): its finger tip is the place to touch. */
+#hand { position: fixed; z-index: 4; left: 0; top: 0; width: 0; height: 0; pointer-events: none; filter: none; }
+#hand svg { position: absolute; left: -38px; top: -9px; width: 84px; filter: drop-shadow(0 7px 5px #17324d55); transform-origin: 45% 8%; animation: tapping 1.3s ease-in-out infinite; }
+#hand::before { content: ""; position: absolute; inset: -46px auto auto -46px; width: 92px; height: 92px; border-radius: 50%; border: 8px solid var(--gold); opacity: 0; animation: ring 1.3s ease-out infinite; }
+@keyframes tapping { 0%, 100% { transform: translateY(20px) rotate(-7deg); } 42%, 52% { transform: scale(.93); } }
+@keyframes ring { 0%, 42% { transform: scale(.25); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #hand svg, #hand::before { animation: none; } #hand::before { opacity: 1; } }
+/* A phone upright: the dots stand under the house and the points. */
+@media (max-width: 560px) and (orientation: portrait) {
+  header { row-gap: 14px; }
+  #flags { grid-area: 2 / 1 / 3 / -1; margin-left: -84px; }
+}

@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta
+      name="description"
+      content="Explore a friendly 3D human body. Discover organs, try breathing and movement experiments, and solve untimed body challenges."
+    />
+    <title>Body · Aury's Space</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧠%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="body.css" />
+    <script src="vendor/three-r128.min.js" defer></script>
+    <script src="vendor/OrbitControls-r128.js" defer></script>
+    <script src="vendor/GLTFLoader-r128.js" defer></script>
+    <script src="data/body-voice-manifest.js" defer></script>
+    <script src="words-voice.js" defer></script>
+    <script src="body-voice.js" defer></script>
+    <script src="body-lungs.js" defer></script>
+    <script src="hand.js" defer></script>
+    <script src="body.js" defer></script>
+    <link rel="stylesheet" href="adventures.css" />
+    <script src="adventures.js" defer></script>
+  <link rel="stylesheet" href="way-home.css">
+</head>
+  <body data-adventure-page="body">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <header class="app-header adventure-header">
+<a class="wallet" href="report.html" aria-label="Your stars and progress"
+        ><span aria-hidden="true">⭐</span> <span id="stars">0</span
+        ><span class="sr-only"> stars</span></a
+      >
+    </header>
+    <main>
+      <div class="page-heading">
+        <div>
+          <h1>A whole world inside you</h1>
+          <p>Pick a picture. See what your body can do.</p>
+        </div>
+        <button class="challenge-button" id="startChallenge">
+          <span aria-hidden="true">✦</span>
+          <span class="challenge-label">Take a challenge</span
+          ><span class="challenge-label-mobile">Challenge</span>
+        </button>
+      </div>
+      <nav class="system-picker" aria-label="Show a body system">
+        <button data-system="all" aria-pressed="true">
+          <span aria-hidden="true">✳</span> Inside
+        </button>
+        <button data-system="nervous" aria-pressed="false">
+          <span aria-hidden="true">⚡</span> Messages
+        </button>
+        <button data-system="breathing" aria-pressed="false">
+          <span aria-hidden="true">◌</span> Breathing
+        </button>
+        <button data-system="circulation" aria-pressed="false">
+          <span aria-hidden="true">♥</span> Blood
+        </button>
+        <button data-system="digestion" aria-pressed="false">
+          <span aria-hidden="true">◒</span> Food
+        </button>
+        <button data-system="movement" aria-pressed="false">
+          <span aria-hidden="true">↗</span> Movement
+        </button>
+        <button data-system="urinary" aria-pressed="false">
+          <span aria-hidden="true">◑</span> Pee
+        </button>
+      </nav>
+      <nav
+        id="organRibbon"
+        class="organ-ribbon"
+        aria-label="Choose a body part"
+      ></nav>
+      <div class="workspace">
+        <section class="body-stage" aria-label="Interactive body model">
+          <div class="stage-heading">
+            <span id="viewLabel">Inside the body</span
+            ><button id="openParts">
+              <span aria-hidden="true">▦</span> All parts
+            </button>
+          </div>
+          <div id="modelArea">
+            <div id="modelLoading" class="model-loading" role="status">
+              <span class="loading-orbit" aria-hidden="true"></span
+              ><b>Opening your body atlas…</b
+              ><span id="loadProgress"
+                >You can choose a part while we load.</span
+              ><button id="retryModel" hidden>Try 3D again</button>
+            </div>
+            <canvas
+              id="bodyCanvas"
+              tabindex="0"
+              aria-label="3D body. Drag to turn and pinch to zoom. Use the labeled buttons to discover parts."
+            ></canvas>
+            <svg
+              id="bodyIllustration"
+              viewBox="0 0 400 580"
+              role="img"
+              aria-label="Illustrated human body"
+              hidden
+            >
+              <defs>
+                <linearGradient id="skin" x2="1" y2="1">
+                  <stop stop-color="#a2e4d2" stop-opacity=".3" />
+                  <stop offset="1" stop-color="#89bde5" stop-opacity=".12" />
+                </linearGradient>
+              </defs>
+              <g fill="url(#skin)" stroke="#b0e7db" stroke-width="2">
+                <ellipse cx="200" cy="76" rx="46" ry="54" />
+                <rect x="183" y="126" width="34" height="28" rx="10" />
+                <path
+                  d="M146 150 Q200 137 254 150 L246 320 Q200 352 154 320Z"
+                />
+                <path
+                  d="M149 154 Q130 143 123 164 L100 260 86 311 Q82 330 96 335 Q111 338 116 318 L134 264 160 183Z"
+                />
+                <path
+                  d="M251 154 Q270 143 277 164 L300 260 314 311 Q318 330 304 335 Q289 338 284 318 L266 264 240 183Z"
+                />
+                <path
+                  d="M155 325 L157 421 150 523 Q146 543 170 543 L187 541 199 356 213 541 230 543 Q254 543 250 523 L243 421 245 325Z"
+                />
+              </g>
+              <g
+                data-illustration="bones"
+                fill="none"
+                stroke="#fff0cd"
+                stroke-width="8"
+                stroke-linecap="round"
+              >
+                <ellipse cx="200" cy="76" rx="36" ry="44" />
+                <path
+                  d="M200 127V335 M157 162H243 M160 183Q200 218 240 183 M158 203Q200 235 242 203 M158 223Q200 250 242 223 M161 243Q200 264 239 243 M175 316Q200 299 225 316L217 350H183Z M151 172L127 263 103 318 M249 172L273 263 297 318 M178 347L175 429 169 522 M222 347L225 429 231 522"
+                />
+              </g>
+              <g data-illustration="muscles" fill="#f78993">
+                <ellipse
+                  cx="137"
+                  cy="210"
+                  rx="11"
+                  ry="38"
+                  transform="rotate(14 137 210)"
+                />
+                <ellipse
+                  cx="263"
+                  cy="210"
+                  rx="11"
+                  ry="38"
+                  transform="rotate(-14 263 210)"
+                />
+                <ellipse cx="176" cy="387" rx="12" ry="36" />
+                <ellipse cx="224" cy="387" rx="12" ry="36" />
+              </g>
+              <g
+                data-illustration="brain"
+                fill="#d5acff"
+                stroke="#8d68c0"
+                stroke-width="2"
+              >
+                <path
+                  d="M200 49C183 38 166 50 168 67 156 78 169 95 184 92 190 101 200 93 200 83 200 93 210 101 216 92 231 95 244 78 232 67 234 50 217 38 200 49Z"
+                />
+                <path
+                  fill="none"
+                  d="M200 49V87 M177 58Q194 58 182 73 M170 78Q187 78 189 89 M223 58Q206 58 218 73 M230 78Q213 78 211 89"
+                />
+              </g>
+              <g
+                data-illustration="nerves"
+                fill="none"
+                stroke="#f8dd71"
+                stroke-width="3"
+              >
+                <path
+                  d="M200 93V315 M200 164L150 174 126 263 104 318 M200 164L250 174 274 263 296 318 M200 308L179 351 172 513 M200 308L221 351 228 513"
+                />
+              </g>
+              <g
+                data-illustration="lungs"
+                fill="#7cd9e7"
+                stroke="#368e9c"
+                stroke-width="2"
+              >
+                <path
+                  d="M190 174Q169 166 160 209L160 244Q185 257 191 235Z M210 174Q231 166 240 209L240 244Q215 257 209 235Z"
+                />
+                <path
+                  fill="none"
+                  stroke="#d3ffff"
+                  stroke-width="5"
+                  d="M200 142V192 M200 192L175 218 M200 192L225 218"
+                />
+              </g>
+              <g
+                data-illustration="heart"
+                fill="#ff798a"
+                stroke="#b43757"
+                stroke-width="2"
+              >
+                <path
+                  d="M206 209Q218 196 228 211 239 229 216 252 202 244 196 229 191 213 206 209Z"
+                />
+                <path
+                  fill="none"
+                  stroke="#ffa8b4"
+                  stroke-width="5"
+                  d="M211 212V197Q228 188 227 207"
+                />
+              </g>
+              <g
+                data-illustration="liver"
+                fill="#d6a45f"
+                stroke="#97672e"
+                stroke-width="2"
+              >
+                <path d="M158 258Q180 247 218 261L210 280 160 279Z" />
+              </g>
+              <g
+                data-illustration="stomach"
+                fill="#ffb478"
+                stroke="#b97745"
+                stroke-width="2"
+              >
+                <path
+                  d="M210 250L215 271Q241 259 238 288 233 308 212 299L201 287Q196 281 213 283Z"
+                />
+              </g>
+              <g
+                data-illustration="intestines"
+                fill="none"
+                stroke-linecap="round"
+              >
+                <path
+                  stroke="#ea9fa7"
+                  stroke-width="7"
+                  d="M174 300H222Q230 306 222 310H177Q169 316 177 320H222Q230 326 222 330H178"
+                />
+                <path
+                  stroke="#da817f"
+                  stroke-width="9"
+                  d="M168 340V296Q168 290 175 290H226Q233 290 233 298V341Q233 347 211 345L205 355"
+                />
+              </g>
+              <g
+                data-illustration="kidneys"
+                fill="#bd786f"
+                stroke="#f1b5a0"
+                stroke-width="2"
+              >
+                <path
+                  d="M175 272c-17-8-23 23-7 28 7 2 12-5 8-12-5-3-1-9-1-16m50 0c17-8 23 23 7 28-7 2-12-5-8-12 5-3 1-9 1-16"
+                />
+                <path fill="none" d="M176 290l13 55m35-55-13 55" />
+              </g>
+              <g
+                data-illustration="bladder"
+                fill="#ddb284"
+                stroke="#eacf9f"
+                stroke-width="2"
+              >
+                <path d="M185 345q15-9 30 0 8 20-15 26-23-6-15-26Z" />
+              </g>
+              <g
+                data-illustration="pancreas"
+                fill="#d7a677"
+                stroke="#f2cea7"
+                stroke-width="2"
+              >
+                <path d="M194 285q12-10 40 0l7 5q-30 5-47-5Z" />
+              </g>
+              <g data-illustration="spleen" fill="#b07897">
+                <ellipse
+                  cx="244"
+                  cy="268"
+                  rx="7"
+                  ry="15"
+                  transform="rotate(20 244 268)"
+                />
+              </g>
+              <g
+                data-illustration="eyes"
+                fill="#faf2e4"
+                stroke="#98c4de"
+                stroke-width="3"
+              >
+                <circle cx="182" cy="74" r="7" />
+                <circle cx="218" cy="74" r="7" />
+              </g>
+            </svg>
+            <svg id="callouts" aria-hidden="true"></svg>
+            <div id="partLabels" aria-label="Body parts"></div>
+            <p id="heartRoomLabel" class="heart-room-label" hidden></p>
+            <p id="lungDetailLabel" class="heart-room-label" hidden>
+              Tiny air sacs
+            </p>
+            <div class="inside-tools">
+              <button id="insideView" aria-pressed="false" hidden>
+                Peek inside
+              </button>
+              <button id="airSacs" hidden>Explore air sacs</button>
+              <p id="anatomyNote" hidden></p>
+            </div>
+          </div>
+          <div
+            id="heartRooms"
+            class="heart-rooms"
+            aria-label="Explore the four heart rooms"
+            hidden
+          ></div>
+          <div
+            id="lungLegend"
+            class="lung-legend"
+            aria-label="Model colors"
+            hidden
+          >
+            <span class="oxygen">Oxygen</span
+            ><span class="carbon">Carbon dioxide</span
+            ><span class="blood">Blood vessel</span>
+          </div>
+          <div
+            id="lungSteps"
+            class="heart-rooms lung-steps"
+            aria-label="Explore breathing"
+            hidden
+          >
+            <button
+              data-lung-step="0"
+              aria-pressed="false"
+              style="--room-color: #7edce5"
+            >
+              <span aria-hidden="true">1</span><b>Air in</b>
+            </button>
+            <button
+              data-lung-step="1"
+              aria-pressed="false"
+              style="--room-color: #c5d3ee"
+            >
+              <span aria-hidden="true">2</span><b>Swap gases</b>
+            </button>
+            <button
+              data-lung-step="2"
+              aria-pressed="false"
+              style="--room-color: #ffcb78"
+            >
+              <span aria-hidden="true">3</span><b>Air out</b>
+            </button>
+          </div>
+          <div class="view-options" aria-label="Anatomy view">
+            <button id="isolatePart" aria-pressed="false">
+              ◎ Just this part
+            </button>
+            <button id="autoRotate" aria-pressed="false">↻ Turn slowly</button>
+          </div>
+          <details id="bodyLayers" class="body-layers">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span>Show / hide</span>
+              <span class="layer-pictures" aria-hidden="true"
+                ><img src="models/previews/heart.png" alt="" /><img
+                  src="models/previews/lungs.png"
+                  alt="" /><img src="models/previews/brain.png" alt=""
+              /></span>
+            </summary>
+            <div
+              id="layerChoices"
+              class="layer-choices"
+              role="group"
+              aria-label="Parts visible in the body"
+            ></div>
+          </details>
+          <div class="stage-footer">
+            <span id="sceneHint">Drag to turn · pinch to zoom</span>
+            <div class="camera-controls" aria-label="Model controls">
+              <button id="turnLeft" aria-label="Turn body left">↶</button
+              ><button
+                id="resetView"
+                aria-label="Show the whole body"
+                aria-pressed="true"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="4" r="2" />
+                  <path d="M8 8h8l3 6M8 8l-3 6m7-6v6m0 0-4 7m4-7 4 7" /></svg
+                ><span>In the body</span></button
+              ><button id="turnRight" aria-label="Turn body right">↷</button
+              ><button
+                id="focusPart"
+                aria-label="Look closer at the selected part"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m15 15 6 6M10 7v6m-3-3h6" /></svg
+                ><span>Close-up</span></button
+              ><button id="zoomIn" aria-label="Zoom in">＋</button
+              ><button id="zoomOut" aria-label="Zoom out">−</button
+              ><button
+                id="pauseMotion"
+                aria-label="Pause model motion"
+                aria-pressed="false"
+              >
+                Pause
+              </button>
+            </div>
+          </div>
+        </section>
+        <aside class="discovery" aria-label="Learn and experiment">
+          <section
+            class="quest-card"
+            id="questCard"
+            aria-labelledby="questTitle"
+            hidden
+          >
+            <div class="quest-head">
+              <span id="questCount">Discovery 1 of 3</span
+              ><button id="endChallenge" aria-label="End challenge">×</button>
+            </div>
+            <h2 id="questTitle"></h2>
+            <button
+              id="hearClue"
+              class="clue-button"
+              aria-label="Hear the clue"
+            >
+              ♫ Hear the clue
+            </button>
+            <p id="questInstruction">Tap a part on the body or choose below.</p>
+            <div id="questAnswers" class="quest-answers"></div>
+            <p id="questFeedback" role="status"></p>
+            <button id="nextQuestion" class="primary" hidden>
+              Next discovery <span aria-hidden="true">→</span>
+            </button>
+          </section>
+          <section class="guide" aria-labelledby="partTitle">
+            <div class="guide-heading">
+              <div>
+                <p class="eyebrow" id="partSystem">Circulatory system</p>
+                <h2 id="partTitle">Heart</h2>
+              </div>
+              <button
+                class="hear-button"
+                id="hearGuide"
+                aria-label="Hear about the heart"
+              >
+                <span class="play-icon" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 9h4l5-4v14l-5-4H3z" />
+                    <path d="M16 8q5 4 0 8M19 5q8 7 0 14" /></svg></span
+                ><span class="stop-icon" aria-hidden="true">■</span>
+              </button>
+            </div>
+            <p class="part-fact" id="partFact"></p>
+            <div class="experiment">
+              <div class="experiment-heading">
+                <h3 id="experimentTitle">Follow the blood</h3>
+                <span id="experimentProgress" hidden></span>
+              </div>
+              <div class="experiment-display">
+                <span id="experimentIcon" aria-hidden="true">♥</span>
+                <p id="experimentCaption" role="status"></p>
+              </div>
+              <div class="experiment-actions">
+                <img
+                  id="experimentPicture"
+                  class="experiment-picture"
+                  src="models/previews/heart.png"
+                  alt=""
+                />
+                <b id="experimentPart" class="experiment-part">Heart</b>
+                <button id="experimentAction" class="primary">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m8 5 11 7-11 7Z" /></svg
+                  ><span id="experimentActionLabel">Start the loop</span>
+                </button>
+                <button
+                  id="resetExperiment"
+                  class="text-button"
+                  aria-label="Restart this experiment"
+                  title="Start over"
+                  hidden
+                >
+                  ↶
+                </button>
+              </div>
+              <div
+                id="experimentSteps"
+                class="experiment-steps"
+                role="group"
+                aria-label="Choose an experiment step"
+                hidden
+              ></div>
+            </div>
+            <details class="closer">
+              <summary>
+                More to discover <span aria-hidden="true">＋</span>
+              </summary>
+              <div>
+                <p id="partDetail"></p>
+                <p class="notice" id="partNotice"></p>
+                <a
+                  id="partSource"
+                  href="https://www.nhlbi.nih.gov/health/heart"
+                  target="_blank"
+                  rel="noopener"
+                  >Science source: NIH <span aria-hidden="true">↗</span></a
+                >
+                <a
+                  id="partSourceExtra"
+                  href="https://www.cancer.gov"
+                  target="_blank"
+                  rel="noopener"
+                  hidden
+                  >More detail: NIH <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </details>
+            <details class="body-voice-settings">
+              <summary>Voice settings</summary>
+              <div>
+                <label for="bodyVoice">Speaking voice</label>
+                <select id="bodyVoice">
+                  <option value="body-warm">Warm</option>
+                  <option value="body-bright">Bright</option>
+                  <option value="native:auto">Device voice</option>
+                </select>
+                <label class="body-slow-voice" for="bodySlowVoice">
+                  <span>Speak more slowly</span>
+                  <input type="checkbox" id="bodySlowVoice" role="switch" />
+                </label>
+                <p id="bodyVoiceNote">
+                  Warm and Bright work without an installed device voice.
+                </p>
+                <a href="audio/words/credits.html"
+                  >About the included voices ↗</a
+                >
+              </div>
+            </details>
+          </section>
+          <section class="collection">
+            <div>
+              <span aria-hidden="true">✳</span>
+              <p>
+                <b id="discoveredCount">0 of 13 parts explored</b
+                ><small id="saveStatus">Saved on this device</small>
+              </p>
+            </div>
+            <div
+              class="collection-track"
+              id="collectionTrack"
+              aria-label="Explored body parts"
+            ></div>
+          </section>
+          <p class="model-note">
+            Based on real adult anatomy. Colors and movements help explain what
+            happens. Every body is a little different.
+            <a href="models/credits.html">About the 3D atlas ↗</a>
+          </p>
+        </aside>
+      </div>
+      <nav class="next-adventures" aria-label="More adventures">
+        <span>Keep exploring</span><a href="earth.html">🌍 Earth</a
+        ><a href="solar.html">🪐 Planets</a
+        ><a href="words.html#trace">✍️ Letter tracing</a>
+      </nav>
+    </main>
+    <p id="bodyAudioNotice" class="body-audio-notice" role="status" hidden></p>
+    <dialog id="partsDialog" aria-labelledby="partsTitle">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Your body works as a team</p>
+          <h2 id="partsTitle">Pick a part</h2>
+        </div>
+        <button data-close aria-label="Close body parts">×</button>
+      </div>
+      <div id="partsGrid" class="parts-grid"></div>
+    </dialog>
+    <div id="announcement" class="sr-only" aria-live="polite"></div>
+    <noscript
+      ><p class="noscript">
+        Turn on JavaScript to explore the model and try the experiments.
+      </p></noscript
+    >
+  </body>
+</html>

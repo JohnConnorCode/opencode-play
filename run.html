@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3f8fd6" />
+    <title>Races</title>
+    <link rel="icon" href="learn-art/trophy.webp" />
+    <link rel="stylesheet" href="lesson.css" />
+    <link rel="stylesheet" href="run.css" />
+    <link rel="stylesheet" href="way-home.css" />
+    <script src="vendor/three-r128.min.js" defer></script>
+    <script src="data/letter-shapes.js" defer></script>
+    <script src="data/learn-words.js" defer></script>
+    <script src="data/learn-lines.js" defer></script>
+    <script src="data/learn-facts.js" defer></script>
+    <script src="data/learn-worlds.js" defer></script>
+    <script src="data/learn-voice-manifest.js" defer></script>
+    <script src="learn-logic.js" defer></script>
+    <script src="next/engine/grow.js" defer></script>
+    <script src="learn-back.js" defer></script>
+    <script src="learn-path.js" defer></script>
+    <script src="own-sounds.js" defer></script>
+    <script src="sound-play.js" defer></script>
+    <script src="learn-core.js" defer></script>
+    <script src="learn-flow.js" defer></script>
+    <script src="learn-know.js" defer></script>
+    <script src="learn-run.js" defer></script>
+    <script src="lesson-scene.js" defer></script>
+    <script src="lesson-gift.js" defer></script>
+    <script src="lesson-base.js" defer></script>
+    <script src="toy-kit.js" defer></script>
+    <script src="toy-max.js" defer></script>
+    <script src="toy-dragon.js" defer></script>
+    <script src="toy-jet.js" defer></script>
+    <script src="toy-rex.js" defer></script>
+    <script src="toy-scoop.js" defer></script>
+    <script src="big-stage.js" defer></script>
+    <script src="run-world.js" defer></script>
+    <script src="run-drive.js" defer></script>
+    <script src="hand.js" defer></script>
+    <script src="next/engine/pull.js" defer></script>
+    <script src="run.js" defer></script>
+  </head>
+  <body>
+    <a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <header>
+      <button class="round" id="back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <div id="flags" role="img"></div>
+      <div id="bank" role="img"><span id="level"></span><i id="bar"><b></b></i><span id="points"></span></div>
+    </header>
+    <main>
+      <h1 class="sr">Races</h1>
+      <div id="walls" role="group" aria-label="Which one is it?" hidden></div>
+      <div id="load" role="group" aria-label="Build the number" hidden></div>
+      <button class="round" id="hear" type="button" aria-label="Say it again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8.500 8.500 0 0 1 0 11" /></svg></button>
+      <button id="begin" class="begin" type="button" aria-label="Go" hidden></button>
+      <button class="pill" id="more" type="button" aria-label="All races" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z" /></svg></button>
+      <section id="map" aria-label="Pick a race" hidden></section>
+      <section id="done" aria-live="polite" hidden></section>
+      <p id="sorry" hidden>This game needs a newer browser.</p>
+      <div id="veil"></div>
+    </main>
+  </body>
+</html>

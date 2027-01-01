@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a06">
+<meta name="description" content="Survival Field Series — 04 Food. A calm, step-by-step field manual with an annotated 3D diagram.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍄</text></svg>">
+<meta property="og:title" content="Survival Field Series — 04 Food">
+<meta property="og:description" content="Eat without poisoning yourself. Six steps, annotated 3D diagram, printable checklist.">
+<meta property="og:type" content="article">
+<title>Survival Field Series — 04 Food</title>
+<style>
+  :root{
+    --accent:#d9a441; --bg:#0b0a06; --panel:#12100a; --card:#141109;
+    --line:rgba(255,255,255,.11); --text:#f4ecdb; --body:#d8cbae; --dim:#a2977c;
+    --amber-bg:rgba(255,176,58,.09); --amber-line:rgba(255,176,58,.4);
+    --red-bg:rgba(255,90,70,.09); --red-line:rgba(255,90,70,.42);
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    color:var(--text);
+    font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    background:radial-gradient(1000px 600px at 50% -80px,#241b0c 0%,var(--bg) 60%);
+    min-height:100dvh;
+  }
+  /* Only header is sticky. Only loader/err are fixed. Nothing else overlaps by construction. */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,10,6,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+  .brand h1{font-size:15px;letter-spacing:.14em;font-weight:800}
+  .brand h1 span{color:var(--accent)}
+  .brand p{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-top:2px}
+  nav.series{display:flex;gap:6px;flex-wrap:wrap}
+  nav.series a{
+    color:var(--dim);font-size:12px;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  nav.series a:hover{color:var(--text);border-color:var(--accent)}
+  nav.series a.active{color:#1c1204;background:var(--accent);border-color:var(--accent);font-weight:800}
+  main.wrap{display:block;padding-bottom:56px}
+  .lede{padding:26px 0 18px;max-width:72ch}
+  .lede .kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:800}
+  .lede h2{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.01em}
+  .lede p{color:var(--body);font-size:16.5px;max-width:68ch}
+  .safety-top{
+    margin:16px 0 0;padding:11px 14px;border-radius:12px;font-size:13.5px;
+    background:var(--red-bg);border:1px solid var(--red-line);color:#ffd9cd;max-width:72ch;
+  }
+  .layout{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:22px;
+    margin-top:20px;align-items:start;
+  }
+  /* Diagram */
+  .diagram{position:sticky;top:76px}
+  .viewport{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:radial-gradient(600px 380px at 50% 30%,#2a2111 0%,#14100a 65%,#0a0805 100%);
+    height:66vh;min-height:420px;
+  }
+  .viewport canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .viewport canvas:active{cursor:grabbing}
+  .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .tag{
+    position:absolute;transform:translate(-50%,-130%);white-space:nowrap;
+    font-size:12px;font-weight:600;color:#f7ecd4;background:rgba(10,8,4,.85);
+    border:1px solid rgba(217,164,65,.55);border-radius:999px;padding:4px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .tag::after{
+    content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;
+    background:rgba(217,164,65,.65);
+  }
+  .tag.bad{border-color:rgba(255,110,90,.6);color:#ffd9cd}
+  .tag.bad::after{background:rgba(255,110,90,.6)}
+  .viewbar{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;
+  }
+  .viewbar button,.stepnav button,.gb-toggle button{
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;
+  }
+  .viewbar button:hover,.stepnav button:hover,.gb-toggle button:hover{border-color:var(--accent)}
+  .viewbar button.on{background:var(--accent);border-color:var(--accent);color:#1c1204;font-weight:800}
+  .viewbar .note{font-size:12px;color:var(--dim)}
+  .gb-toggle{display:none;gap:8px;margin-top:10px}
+  .gb-toggle.show{display:flex}
+  .gb-toggle button.on{border-color:var(--accent);background:rgba(217,164,65,.14)}
+  /* Lesson */
+  .lesson{min-width:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--accent);color:#0b0b0b}
+  .viewbar button,.stepnav button,.gb-toggle button{transition:border-color .18s,background .18s,transform .12s}
+  .viewbar button:active,.stepnav button:active,.gb-toggle button:active{transform:scale(.97)}
+  button:disabled{opacity:.38;cursor:default}
+  ol.steps{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  ol.steps li button{
+    width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    color:var(--text);cursor:pointer;min-height:56px;font-size:14.5px;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  ol.steps li button:hover{border-color:var(--accent)}
+  ol.steps li.current button{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 24px rgba(217,164,65,.12)}
+  ol.steps .n{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:13px;font-weight:800;border:1px solid var(--line);color:var(--dim);margin-top:1px;
+  }
+  ol.steps li.current .n{background:var(--accent);border-color:var(--accent);color:#1c1204}
+  ol.steps b{display:block;font-size:14.5px}
+  ol.steps small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+  .progress{height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;width:16.6%;background:var(--accent);border-radius:2px;transition:width .35s cubic-bezier(.2,0,0,1)}
+  article.card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+  }
+  article.card .kicker{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+  article.card h3{font-size:22px;margin:6px 0 8px;line-height:1.25}
+  article.card p{color:var(--body);font-size:15.5px}
+  article.card h4{font-size:12px;letter-spacing:.16em;color:var(--dim);margin:16px 0 8px}
+  article.card ol.how{margin-left:20px;color:var(--body);font-size:15px;display:flex;flex-direction:column;gap:6px}
+  article.card ul.look{margin:8px 0 0 18px;color:var(--body);font-size:14.5px;display:flex;flex-direction:column;gap:5px}
+  .mistake{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffe3b8}
+  .danger{margin-top:10px;background:var(--red-bg);border:1px solid var(--red-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffd9cd}
+  .stepnav{display:flex;gap:8px;margin-top:16px}
+  .stepnav button{flex:1}
+  .stepnav #prevBtn{opacity:.85}
+  .checklist{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .chead h3{font-size:17px}
+  .chead .count{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .checklist p{font-size:13.5px;color:var(--dim);margin:6px 0 10px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:14.5px;color:var(--body);cursor:pointer}
+  .checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+  .mini{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:5px 10px;cursor:pointer;min-height:32px}
+  .mini:hover{color:var(--text);border-color:var(--accent)}
+  footer.page{margin-top:22px;color:var(--dim);font-size:13px;max-width:72ch}
+  footer.page a{color:var(--accent)}
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .pager a{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:rgba(255,255,255,.02);transition:border-color .18s}
+  .pager a:hover{border-color:var(--accent)}
+  .pager small{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim)}
+  .pager b{font-size:14px}
+  .print-all{display:none}
+  .figcap{position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.32) 100%)}
+  .tag{backdrop-filter:blur(6px)}
+  #loader{position:fixed;inset:0;z-index:60;background:#0b0a06;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .4s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .bar{width:200px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #loader .bar i{display:block;height:100%;width:40%;background:var(--accent);animation:load 1.1s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+  #loader p{font-size:10px;letter-spacing:.4em;color:var(--dim)}
+  #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
+  @media(max-width:899px){
+    .layout{grid-template-columns:1fr}
+    .diagram{position:static}
+    .viewport{height:38vh;min-height:300px}
+    .lede{padding:20px 0 12px}
+    .wrap{padding:0 14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  @media print{
+    header.site,.diagram,.viewbar,.gb-toggle,.stepnav,.pager,.progress,.figcap,#loader{display:none}
+    body{background:#fff;color:#111}
+    article.card,.checklist{border:1px solid #999;background:#fff}
+    .print-all{display:block}
+    .print-all ol{margin:8px 0 0 20px;font-size:12px;color:#111}
+    .print-all li{margin-bottom:6px}
+    .print-all h3{font-size:15px;margin-bottom:4px}
+  }
+</style>
+<link rel="stylesheet" href="adventures.css">
+<script src="adventures.js" defer></script>
+<link rel="stylesheet" href="way-home.css">
+</head>
+<body data-adventure-page="survival-food">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+<div id="loader" role="status" aria-label="Loading"><div class="bar"><i></i></div><p>PREPARING FIELD GUIDE</p></div>
+
+<header class="site adventure-header"><div class="wrap hbar"><h1 class="adventure-sr-only">Survival field series</h1></div></header>
+
+<main class="wrap">
+  <section class="lede">
+    <div class="kicker">04 · FOOD — EAT WITHOUT POISONING YOURSELF</div>
+    <h2>Food is a day-three problem. Poisoning is a day-one problem.</h2>
+    <p>Read top to bottom. A healthy adult runs days on body fat — but one wrong mushroom ends the trip in hours. Rule foods out first, test what remains, cook everything. Each step's diagram shows exactly what the text describes.</p>
+    <div class="safety-top"><strong>First:</strong> never eat wild mushrooms, and never eat a plant you cannot rule out. Hunger will not kill you this week; the wrong bite can kill you tonight.</div>
+  </section>
+
+  <div class="layout">
+    <section class="diagram" aria-label="Annotated 3D diagram">
+      <div class="viewport" id="viewport">
+        <div class="labels" id="labels"></div>
+        <div class="figcap" id="figcap"></div>
+      </div>
+      <div class="viewbar">
+        <button id="labelsBtn" class="on" aria-pressed="true">Labels on</button>
+        <button id="rotateBtn" class="on" aria-pressed="true">Rotate on</button>
+        <button id="resetBtn">Reset view</button>
+        <span class="note">Drag to look · scroll to zoom</span>
+      </div>
+      <div class="gb-toggle" id="gbToggle" role="group" aria-label="Compare cooked versus raw">
+        <button id="goodBtn" class="on">Good: boiled through</button>
+        <button id="badBtn">Bad: raw and pink</button>
+      </div>
+    </section>
+
+    <section class="lesson" aria-label="Lesson">
+      <div class="progress" aria-hidden="true"><i id="progfill"></i></div>
+      <ol class="steps" id="stepList"></ol>
+      <article class="card" id="lesson" aria-live="polite"></article>
+      <div class="stepnav">
+        <button id="prevBtn">← Back</button>
+        <button id="nextBtn">Next step →</button>
+      </div>
+
+      <section class="checklist" aria-label="Field checklist">
+        <div class="chead"><h3>Field checklist</h3><span class="count" id="checkCount"></span></div>
+        <p>Tick each item when true on the ground, not on screen. <button class="mini" id="checkReset" type="button">Reset ticks</button></p>
+        <label><input type="checkbox" data-c="c0"> Resting and rationed — no calorie-chasing expeditions</label>
+        <label><input type="checkbox" data-c="c1"> Rule-outs applied: no mushrooms, umbels, milky sap, bulbs</label>
+        <label><input type="checkbox" data-c="c2"> New plant passed the full contact-to-wait test, one part only</label>
+        <label><input type="checkbox" data-c="c3"> Passive line set at dusk, checked at dawn</label>
+        <label><input type="checkbox" data-c="c4"> Everything animal cooked through — boil beats roast</label>
+        <label><input type="checkbox" data-c="c5"> Small portions often; signaling still the priority</label>
+      </section>
+
+      <footer class="page">
+        Principles, not certification. When in doubt, spit it out — a missed meal is nothing next to organ failure. Part of the <a href="survival.html">Survival Field Series</a>: <a href="survival.html">01 Fire</a> · <a href="survival-shelter.html">02 Shelter</a> · <a href="survival-water.html">03 Water</a>.
+      </footer>
+      <nav class="pager" aria-label="More field guides">
+        <a href="survival-water.html"><small>03 ·</small><b>Water</b><br>Drink safe by tonight</a>
+        <a href="survival-tire.html"><small>NEXT GUIDE →</small><b>05 · Tire</b><br>Change it without drama</a>
+      </nav>
+      <div class="print-all" id="printAll" aria-hidden="true"></div>
+    </section>
+  </div>
+</main>
+
+<div id="err"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var errBox = document.getElementById('err');
+  function fail(m){ errBox.style.display='block'; errBox.textContent=m; }
+  if (typeof THREE === 'undefined'){ fail('3D library failed to load. The written guide below still works — reconnect and reload for the diagram.'); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  var reduceMotion = false;
+  try{ reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  /* ---------- lesson content ---------- */
+  var STEPS = [
+    { title:'Do the calorie math first',
+      sub:'Rest beats foraging. Water beats food.',
+      what:'A healthy adult carries days of fuel as body fat, but dehydration and exposure kill in hours. Burning 500 calories to gain 50 is how people die tired.',
+      how:['Sit, shelter, and drink before you hunt a single calorie.','Estimate honestly: an hour of bushwhacking costs ~300–500 kcal.','Berries and greens give tens of calories per handful, not hundreds.','Spend effort only on passive food: lines and snares that work while you rest.'],
+      look:['Heavy effort pile versus a light handful gained','Bedroll waiting — rest is the move'],
+      mistake:'Foraging all day on day one and sleeping cold, wet, and exhausted.',
+      safety:'Eat nothing yet if unsure — fasting is safe for days; poison is not.' },
+    { title:'Rule foods out before ruling in',
+      sub:'No mushrooms. No umbels. No milky sap. No bulbs.',
+      what:'Elimination is faster and safer than identification. Four families cause most plant poisonings — refuse all of them sight unseen.',
+      how:['Mushrooms: refuse every wild mushroom, no exceptions in the field.','Umbrella-shaped flower clusters (hemlock family): refuse them all.','Milky or colored sap when the stem breaks: refuse it.','Bulbs, beans, and seeds: refuse raw — many are toxic uncooked.'],
+      look:['Three refused specimens, each crossed out','Nothing eaten yet — elimination first'],
+      mistake:'"This mushroom looks like the safe one." Deadly twins exist for nearly every edible.',
+      safety:'One Destroying Angel can kill. There is no field test for mushrooms — only refusal.' },
+    { title:'Test the survivor, one part at a time',
+      sub:'Skin → lips → tongue → chew → wait 8 hours.',
+      what:'The universal edibility test trades a day for certainty. Test one plant part at a time, on an empty stomach, and stop at the first bad sign.',
+      how:['Pick one abundant plant; separate leaf, stem, root, bud — test one part only.','Rub on inner wrist, wait 15 minutes; lips, wait; tongue, wait.','Chew a thumbnail piece, hold 5 minutes, swallow nothing yet.','Swallow a small piece, then eat nothing else for 8 hours.','Any burning, nausea, or numbness: spit, rinse, drink water, stop.'],
+      look:['Single sprig isolated from the rest','Arm patch, then a waiting clock'],
+      mistake:'Testing a mixed salad. If you react, you learn nothing about which part did it.',
+      safety:'Fast before and during the 8-hour wait, or a reaction proves nothing.' },
+    { title:'Fish passively, check at dawn',
+      sub:'A limb line works while you sleep.',
+      what:'Water calories come cheapest through a set line: baited hook on cord, tied to a springy branch over the water, checked morning and evening.',
+      how:['Tie strong cord to a living springy branch overhanging the water.','Bait with worm, grub, or a strip of shiny cloth or foil.','Set the hook below the surface near cover or current seams.','Check at dawn and dusk; rebait, repair, and leave it fishing.'],
+      look:['Branch bent over the water, line hanging straight','Hook below the surface near cover'],
+      mistake:'Holding a hand line all afternoon for one bite. Set it and go rest.',
+      safety:'Barbs and knives cut cold stiff hands — handle hooks with cloth or pliers.' },
+    { title:'Cook everything animal through',
+      sub:'Boil beats roast. Pink means parasites.',
+      what:'Wild fish, frogs, birds, and mammals carry parasites heat destroys. A rolling boil through the meat is the only doneness test that matters.',
+      how:['Gut and clean catch immediately; keep meat cool and off the dirt.','Boil pieces until the meat is uniformly opaque and juices run clear.','Stews stretch small catches and cannot be underdone in the middle.','Eat the broth too — the calories leached into it.'],
+      look:['Pot at a full boil over flame','No pink anywhere, juices clear'],
+      mistake:'Seared outside, raw inside. Compare Good vs Bad in the diagram.',
+      safety:'Never eat wild meat raw — not fish, not frogs, nothing. No exceptions.' },
+    { title:'Ration small, signal big',
+      sub:'Small portions often. Rescue beats supper.',
+      what:'A starving gut rebels at a feast, and foraging all day burns rescue energy. Eat little and often — and never let food work outrank signal work.',
+      how:['Eat small portions through the day, not one big meal.','Reintroduce food gradually after any fast longer than a day.','Keep one high-visibility signal task per day: mirror, smoke, or ground marks.','Protect sleep and warmth first; hunger is uncomfortable, not urgent.'],
+      look:['Three small portions, not one pile','Mirror flashing beside the rations'],
+      mistake:'Gorging on the first real meal, then cramping through the night.',
+      safety:'Confusion, apathy, or collapse is beyond food — signal for rescue now.' }
+  ];
+
+  /* ---------- step state (resume only, no scores) ---------- */
+  var step = 0, showBad = false, labelsOn = true, rotateOn = !reduceMotion;
+  try{ step = clamp(parseInt(localStorage.getItem('surv-food-step')||'0',10)||0, 0, STEPS.length-1); }catch(e){ step = 0; }
+  function persistStep(){ try{ localStorage.setItem('surv-food-step', String(step)); }catch(e){} }
+  try{
+    var saved = JSON.parse(localStorage.getItem('surv-food-check')||'[]')||[];
+    saved.forEach(function(k){ var el = document.querySelector('input[data-c="'+k+'"]'); if(el) el.checked = true; });
+  }catch(e){}
+  function updateCount(){
+    try{
+      var boxes = document.querySelectorAll('.checklist input');
+      var n = document.querySelectorAll('.checklist input:checked').length;
+      document.getElementById('checkCount').textContent = n + ' / ' + boxes.length;
+    }catch(e){}
+  }
+  document.querySelectorAll('.checklist input').forEach(function(el){
+    el.addEventListener('change', function(){
+      try{
+        var cur = [];
+        document.querySelectorAll('.checklist input:checked').forEach(function(x){ cur.push(x.getAttribute('data-c')); });
+        localStorage.setItem('surv-food-check', JSON.stringify(cur));
+      }catch(e){}
+      updateCount();
+    });
+  });
+  document.getElementById('checkReset').addEventListener('click', function(){
+    try{
+      document.querySelectorAll('.checklist input').forEach(function(x){ x.checked = false; });
+      localStorage.setItem('surv-food-check', JSON.stringify([]));
+    }catch(e){}
+    updateCount();
+  });
+  updateCount();
+
+  var stepList = document.getElementById('stepList');
+  var lesson = document.getElementById('lesson');
+  var gbToggle = document.getElementById('gbToggle');
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderList(){
+    stepList.innerHTML = '';
+    STEPS.forEach(function(s,i){
+      var li = document.createElement('li');
+      if(i===step) li.className='current';
+      var b = document.createElement('button');
+      b.setAttribute('aria-current', i===step ? 'step' : 'false');
+      b.innerHTML = '<span class="n">'+(i+1)+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span>';
+      b.addEventListener('click', function(){ setStep(i); });
+      li.appendChild(b); stepList.appendChild(li);
+    });
+  }
+  function renderLesson(){
+    var s = STEPS[step];
+    lesson.innerHTML =
+      '<div class="kicker">STEP '+(step+1)+' OF 6</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.what)+'</p>'+
+      '<h4>HOW</h4><ol class="how">'+s.how.map(function(h){return '<li>'+esc(h)+'</li>';}).join('')+'</ol>'+
+      '<h4>WHAT GOOD LOOKS LIKE</h4><ul class="look">'+s.look.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>'+
+      '<div class="mistake"><strong>Common mistake.</strong> '+esc(s.mistake)+'</div>'+
+      '<div class="danger"><strong>Safety.</strong> '+esc(s.safety)+'</div>';
+    gbToggle.classList.toggle('show', step===4);
+    document.getElementById('prevBtn').disabled = (step===0);
+    document.getElementById('nextBtn').textContent = (step===STEPS.length-1) ? 'Back to top ↑' : 'Next step →';
+    document.getElementById('progfill').style.width = ((step+1)/STEPS.length*100)+'%';
+    document.getElementById('figcap').textContent = 'Fig. '+(step+1)+' — '+s.title;
+  }
+  function setStep(i){ step = clamp(i,0,STEPS.length-1); persistStep(); renderList(); renderLesson(); updatePose(); try{ history.replaceState(null,'','#step-'+(step+1)); }catch(e){} }
+
+  document.getElementById('prevBtn').addEventListener('click', function(){ setStep(step-1); scrollLessonTop(); });
+  window.addEventListener('keydown', function(e){
+    if(e.defaultPrevented) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if(e.key==='ArrowRight'){ setStep(Math.min(step+1,STEPS.length-1)); scrollLessonTop(); }
+    else if(e.key==='ArrowLeft'){ setStep(Math.max(step-1,0)); scrollLessonTop(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(step===STEPS.length-1){ setStep(0); } else { setStep(step+1); } scrollLessonTop();
+  });
+  function scrollLessonTop(){
+    try{
+      if(window.innerWidth < 900){ document.getElementById('lesson').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'}); }
+    }catch(e){}
+  }
+  document.getElementById('goodBtn').addEventListener('click', function(){ showBad=false; syncGB(); updatePose(); });
+  document.getElementById('badBtn').addEventListener('click', function(){ showBad=true; syncGB(); updatePose(); });
+  function syncGB(){
+    document.getElementById('goodBtn').classList.toggle('on', !showBad);
+    document.getElementById('badBtn').classList.toggle('on', showBad);
+  }
+  syncGB();
+  try{ var hm = location.hash.match(/#step-(\d)/); if(hm){ setStep(clamp(parseInt(hm[1],10)-1,0,STEPS.length-1)); } }catch(e){}
+
+  var labelsBtn = document.getElementById('labelsBtn');
+  var rotateBtn = document.getElementById('rotateBtn');
+  labelsBtn.classList.toggle('on', labelsOn);
+  rotateBtn.classList.toggle('on', rotateOn);
+  labelsBtn.setAttribute('aria-pressed', labelsOn ? 'true':'false');
+  rotateBtn.setAttribute('aria-pressed', rotateOn ? 'true':'false');
+  labelsBtn.addEventListener('click', function(){ labelsOn=!labelsOn; labelsBtn.classList.toggle('on',labelsOn); labelsBtn.setAttribute('aria-pressed',labelsOn?'true':'false'); document.getElementById('labels').style.display = labelsOn?'block':'none'; });
+  rotateBtn.addEventListener('click', function(){ rotateOn = reduceMotion ? false : !rotateOn; rotateBtn.classList.toggle('on',rotateOn); rotateBtn.setAttribute('aria-pressed',rotateOn?'true':'false'); });
+
+  /* ---------- 3D diagram: posed illustration, not a sim ---------- */
+  var viewport = document.getElementById('viewport');
+  var labelLayer = document.getElementById('labels');
+  var scene, camera, renderer, canvas;
+  var yaw=0.7, pitch=0.42, radius=6.0, tYaw=yaw, tPitch=pitch, tRadius=radius;
+  var target = null, tTarget = null, camInit = false;
+  var groups = {};
+  var clock = null, dragging=false, lx=0, ly=0, first=true;
+  var activeLabels = [];
+  var stewPts=null, stewSeed=null;
+
+  function radialTex(inner){
+    var c=document.createElement('canvas'); c.width=c.height=128;
+    var x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g; x.fillRect(0,0,128,128);
+    return new THREE.CanvasTexture(c);
+  }
+  function V(x,y,z){ return new THREE.Vector3(x,y,z); }
+
+  function initGL(){
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x100d08);
+    scene.fog = new THREE.FogExp2(0x100d08, 0.022);
+    camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
+    target = new THREE.Vector3(0, 0.5, 0);
+    tTarget = new THREE.Vector3(0, 0.5, 0);
+    renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    viewport.insertBefore(renderer.domElement, labelLayer);
+    canvas = renderer.domElement;
+    canvas.setAttribute('aria-label','3D diagram of the current food step');
+    sizeGL();
+
+    scene.add(new THREE.AmbientLight(0x9a8f78, 0.45));
+    scene.add(new THREE.HemisphereLight(0xe8dcc0, 0x141008, 0.4));
+    var sun = new THREE.DirectionalLight(0xffe8c0, 0.9);
+    sun.position.set(7,11,6); sun.castShadow = true;
+    sun.shadow.mapSize.width = 1024; sun.shadow.mapSize.height = 1024;
+    scene.add(sun);
+
+    var woodMat = new THREE.MeshStandardMaterial({color:0x54341c, roughness:.92});
+    var rockMat = new THREE.MeshStandardMaterial({color:0x5a5a61, roughness:.95});
+    var potMat = new THREE.MeshStandardMaterial({color:0x2e3238, roughness:.5, metalness:.6});
+
+    /* terrain */
+    var ground = new THREE.Mesh(
+      new THREE.CircleGeometry(8.5, 64),
+      new THREE.MeshStandardMaterial({color:0x191410, roughness:1})
+    );
+    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+    /* energy balance: tipped scale, heavy effort vs light gain + bedroll */
+    var scale = new THREE.Group();
+    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,2.2,8), woodMat);
+    post.position.y = 1.1; post.castShadow = true; scale.add(post);
+    var bar = new THREE.Group();
+    var beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,3.4,8), woodMat);
+    beam.rotation.z = Math.PI/2; beam.castShadow = true; bar.add(beam);
+    function pan(x){
+      var g = new THREE.Group();
+      var line = new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.015,0.5,5), woodMat);
+      line.position.y = -0.25; g.add(line);
+      var dish = new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.28,0.12,14), potMat);
+      dish.position.y = -0.55; dish.castShadow = true; g.add(dish);
+      g.position.x = x; return g;
+    }
+    var panL = pan(-1.7), panR = pan(1.7);
+    for(var li2=0; li2<3; li2++){
+      var lg0 = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.7,7), woodMat);
+      lg0.rotation.z = Math.PI/2; lg0.rotation.y = li2*0.5;
+      lg0.position.set(-1.7, -0.42+li2*0.09, 0); panL.add(lg0);
+    }
+    for(var bi2=0; bi2<5; bi2++){
+      var berry = new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8),
+        new THREE.MeshStandardMaterial({color:0xa83a3a, roughness:.5}));
+      var ba = bi2/5*Math.PI*2;
+      berry.position.set(1.7+Math.cos(ba)*0.14, -0.42, Math.sin(ba)*0.14);
+      panR.add(berry);
+    }
+    bar.add(panL); bar.add(panR);
+    bar.position.y = 2.1; bar.rotation.z = 0.24;
+    scale.add(bar);
+    var bed0 = new THREE.Mesh(new THREE.BoxGeometry(1.7,0.22,0.8),
+      new THREE.MeshStandardMaterial({color:0x8a7a5a, roughness:1}));
+    bed0.position.set(2.4, 0.11, 1.6); bed0.castShadow = true; scale.add(bed0);
+    groups.scale = scale; scene.add(scale);
+
+    /* rule-outs board: three crossed-out specimens */
+    var rules = new THREE.Group();
+    var redMat = new THREE.MeshBasicMaterial({color:0xe05a4a});
+    function pedestal(x){
+      var p = new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.38,0.5,12), rockMat);
+      p.position.set(x, 0.25, 0); p.castShadow = true; rules.add(p);
+    }
+    function crossMark(x, y){
+      var g = new THREE.Group();
+      var c1 = new THREE.Mesh(new THREE.BoxGeometry(0.7,0.09,0.05), redMat);
+      var c2 = c1.clone();
+      c1.rotation.z = 0.6; c2.rotation.z = -0.6;
+      g.add(c1); g.add(c2); g.position.set(x, y, 0.15);
+      rules.add(g);
+    }
+    pedestal(-1.7); pedestal(0); pedestal(1.7);
+    /* mushroom */
+    var mstem = new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,0.5,8),
+      new THREE.MeshStandardMaterial({color:0xd8d0c0, roughness:.8}));
+    mstem.position.set(-1.7, 0.75, 0); mstem.castShadow = true; rules.add(mstem);
+    var mcap = new THREE.Mesh(new THREE.SphereGeometry(0.24,12,8,0,Math.PI*2,0,Math.PI/2),
+      new THREE.MeshStandardMaterial({color:0x8a3a2a, roughness:.7}));
+    mcap.position.set(-1.7, 0.95, 0); mcap.castShadow = true; rules.add(mcap);
+    crossMark(-1.7, 1.35);
+    /* umbel flower */
+    var ustem = new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.04,0.7,6),
+      new THREE.MeshStandardMaterial({color:0x4a6a35, roughness:1}));
+    ustem.position.set(0, 0.85, 0); rules.add(ustem);
+    for(var ui=0; ui<6; ui++){
+      var uf = new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),
+        new THREE.MeshStandardMaterial({color:0xe8e4da, roughness:.8}));
+      var ua = ui/6*Math.PI*2;
+      uf.position.set(Math.cos(ua)*0.2, 1.22, Math.sin(ua)*0.2);
+      rules.add(uf);
+    }
+    crossMark(0, 1.55);
+    /* milky-sap stem + drops */
+    var sstem = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.05,0.7,6),
+      new THREE.MeshStandardMaterial({color:0x4a6a35, roughness:1}));
+    sstem.position.set(1.7, 0.85, 0); sstem.castShadow = true; rules.add(sstem);
+    for(var di3=0; di3<3; di3++){
+      var sdrop = new THREE.Mesh(new THREE.SphereGeometry(0.055,8,8),
+        new THREE.MeshBasicMaterial({color:0xf2f5ee}));
+      sdrop.position.set(1.7+(di3-1)*0.09, 0.72-di3*0.06, 0.06);
+      rules.add(sdrop);
+    }
+    crossMark(1.7, 1.35);
+    groups.rules = rules; scene.add(rules);
+
+    /* edibility test trio: sprig + arm patch + clock */
+    var test3 = new THREE.Group();
+    var tstem = new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.04,0.9,6),
+      new THREE.MeshStandardMaterial({color:0x4a6a35, roughness:1}));
+    tstem.position.set(-1.9, 0.45, 0); tstem.castShadow = true; test3.add(tstem);
+    for(var lf=0; lf<4; lf++){
+      var leaf = new THREE.Mesh(new THREE.SphereGeometry(0.14,8,6),
+        new THREE.MeshStandardMaterial({color:0x5d8a42, roughness:.9}));
+      leaf.scale.set(1, 0.35, 0.6);
+      leaf.position.set(-1.9+(lf%2?0.14:-0.14), 0.3+lf*0.18, 0);
+      leaf.castShadow = true; test3.add(leaf);
+    }
+    var skinMat = new THREE.MeshStandardMaterial({color:0xc9a186, roughness:.8});
+    var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.14,1.3,10), skinMat);
+    arm.rotation.z = Math.PI/2; arm.position.set(0, 0.16, 0); arm.castShadow = true; test3.add(arm);
+    var patch = new THREE.Mesh(new THREE.SphereGeometry(0.12,8,6),
+      new THREE.MeshStandardMaterial({color:0x5d8a42, roughness:.9}));
+    patch.scale.y = 0.5; patch.position.set(0, 0.32, 0); test3.add(patch);
+    var face = new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.08,24),
+      new THREE.MeshStandardMaterial({color:0xe4ded2, roughness:.6}));
+    face.rotation.x = Math.PI/2 - 0.35; face.position.set(1.9, 0.55, 0); face.castShadow = true; test3.add(face);
+    var hand = new THREE.Mesh(new THREE.BoxGeometry(0.05,0.3,0.04),
+      new THREE.MeshStandardMaterial({color:0x333333, roughness:.6}));
+    hand.position.set(1.9, 0.62, 0.12); hand.rotation.z = -0.5; test3.add(hand);
+    groups.test3 = test3; scene.add(test3);
+
+    /* limb line: bank stick over water, line, hook, waiting fish */
+    var lineg = new THREE.Group();
+    var mound = new THREE.Mesh(new THREE.SphereGeometry(0.9,12,8),
+      new THREE.MeshStandardMaterial({color:0x2c2418, roughness:1}));
+    mound.scale.y = 0.35; mound.position.set(-2.2, 0.05, 0); lineg.add(mound);
+    var stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.07,2.6,7), woodMat);
+    stick.position.set(-1.5, 0.9, 0); stick.rotation.z = -1.0; stick.castShadow = true; lineg.add(stick);
+    var pond = new THREE.Mesh(new THREE.CircleGeometry(1.5,32),
+      new THREE.MeshStandardMaterial({color:0x3f7fae, roughness:.25, transparent:true, opacity:.85}));
+    pond.rotation.x = -Math.PI/2; pond.position.set(0.6, 0.03, 0); lineg.add(pond);
+    var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.015,1.5,5),
+      new THREE.MeshStandardMaterial({color:0xcfc39a, roughness:1}));
+    cord.position.set(-0.35, 1.0, 0); lineg.add(cord);
+    var hook = new THREE.Mesh(new THREE.TorusGeometry(0.09,0.022,8,16,Math.PI*1.4),
+      new THREE.MeshStandardMaterial({color:0x8a8f96, roughness:.35, metalness:.8}));
+    hook.position.set(-0.35, 0.22, 0); hook.rotation.z = Math.PI; lineg.add(hook);
+    var fishMat = new THREE.MeshStandardMaterial({color:0x5a7a8a, roughness:.6});
+    var fbody = new THREE.Mesh(new THREE.SphereGeometry(0.3,12,8), fishMat);
+    fbody.scale.set(1.4, 0.55, 0.45); fbody.position.set(1.3, 0.18, 0.5); fbody.castShadow = true; lineg.add(fbody);
+    var ftail = new THREE.Mesh(new THREE.ConeGeometry(0.14,0.3,8), fishMat);
+    ftail.rotation.z = -Math.PI/2; ftail.position.set(1.82, 0.18, 0.5); lineg.add(ftail);
+    groups.lineg = lineg; scene.add(lineg);
+
+    /* cook fire: stones + logs + flame + stew pot */
+    var cook = new THREE.Group();
+    for(var csi=0; csi<3; csi++){
+      var cst = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2), rockMat);
+      var csa = csi/3*Math.PI*2;
+      cst.position.set(Math.cos(csa)*0.75, 0.15, Math.sin(csa)*0.75); cst.castShadow = true; cook.add(cst);
+    }
+    for(var cli=0; cli<3; cli++){
+      var clg = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,1.0,7), woodMat);
+      clg.rotation.z = Math.PI/2; clg.rotation.y = cli/3*Math.PI;
+      clg.position.set(0, 0.08+cli*0.05, 0); cook.add(clg);
+    }
+    var cpot = new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.48,0.6,16), potMat);
+    cpot.position.y = 0.75; cpot.castShadow = true; cook.add(cpot);
+    var cfl = new THREE.PointLight(0xff8a2a, 1.2, 8);
+    cfl.position.set(0, 0.4, 0); cook.add(cfl);
+    var glowTex = radialTex('rgba(255,150,60,0.9)');
+    var cglow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, opacity:.45, blending:THREE.AdditiveBlending, depthWrite:false}));
+    cglow.scale.set(1.8,1.3,1); cglow.position.y = 0.3; cook.add(cglow);
+    var SN=36, sgeo=new THREE.BufferGeometry(), spos=new Float32Array(SN*3);
+    stewSeed = [];
+    for(var spi=0; spi<SN; spi++){ spos[spi*3]=(Math.random()-0.5)*0.5; spos[spi*3+1]=0.3+Math.random()*0.6; spos[spi*3+2]=(Math.random()-0.5)*0.5; stewSeed.push(0.5+Math.random()); }
+    sgeo.setAttribute('position', new THREE.BufferAttribute(spos,3));
+    stewPts = new THREE.Points(sgeo, new THREE.PointsMaterial({color:0xffa63a, size:0.22, map:glowTex, transparent:true, opacity:.85, depthWrite:false, blending:THREE.AdditiveBlending}));
+    stewPts.frustumCulled = false; cook.add(stewPts);
+    groups.cook = cook; scene.add(cook);
+
+    /* raw chunk (bad toggle): pink meat on a rock, crossed out */
+    var raw = new THREE.Group();
+    var flat = new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.6,0.14,14), rockMat);
+    flat.position.set(1.7, 0.07, 0.9); flat.castShadow = true; raw.add(flat);
+    var meat = new THREE.Mesh(new THREE.BoxGeometry(0.55,0.3,0.38),
+      new THREE.MeshStandardMaterial({color:0xb06a6a, roughness:.7}));
+    meat.position.set(1.7, 0.3, 0.9); meat.rotation.y = 0.4; meat.castShadow = true; raw.add(meat);
+    var rx1 = new THREE.Mesh(new THREE.BoxGeometry(0.9,0.08,0.05), new THREE.MeshBasicMaterial({color:0xe05a4a}));
+    var rx2 = rx1.clone();
+    rx1.rotation.z = 0.5; rx2.rotation.z = -0.5;
+    rx1.position.set(1.7, 0.55, 1.05); rx2.position.set(1.7, 0.55, 1.05);
+    raw.add(rx1); raw.add(rx2);
+    groups.raw = raw; scene.add(raw);
+
+    /* ration: three small portions + signal mirror */
+    var ration = new THREE.Group();
+    for(var ci4=0; ci4<3; ci4++){
+      var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.14,0.26,12), potMat);
+      cup.position.set(-1.0+ci4*0.7, 0.13, 0); cup.castShadow = true; ration.add(cup);
+    }
+    var mstand = new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.9,6), woodMat);
+    mstand.position.set(1.5, 0.45, -0.3); mstand.rotation.x = 0.25; ration.add(mstand);
+    var mirror = new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.5),
+      new THREE.MeshStandardMaterial({color:0xdfe8ee, roughness:.1, metalness:.9, side:THREE.DoubleSide}));
+    mirror.position.set(1.5, 0.95, -0.42); mirror.rotation.x = -0.3; ration.add(mirror);
+    var glint = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,255,255,0.95)'), transparent:true, opacity:.55, blending:THREE.AdditiveBlending, depthWrite:false}));
+    glint.scale.set(0.9,0.9,1); glint.position.set(1.5, 0.95, -0.35); ration.add(glint);
+    groups.ration = ration; scene.add(ration);
+
+    var ptrs = {}, pinchD0 = 0, pinchR0 = 0;
+    canvas.addEventListener('pointerdown', function(e){
+      ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(ptrs);
+      if(ids.length >= 2){
+        var pa = ptrs[ids[0]], pb = ptrs[ids[1]];
+        pinchD0 = Math.max(24, Math.hypot(pa.x-pb.x, pa.y-pb.y));
+        pinchR0 = tRadius;
+        dragging = false;
+      } else {
+        dragging=true; lx=e.clientX; ly=e.clientY;
+      }
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    function ptrEnd(e){
+      delete ptrs[e.pointerId];
+      if(Object.keys(ptrs).length < 2) pinchD0 = 0;
+      if(Object.keys(ptrs).length === 0) dragging = false;
+    }
+    canvas.addEventListener('pointerup', ptrEnd);
+    canvas.addEventListener('pointercancel', ptrEnd);
+    window.addEventListener('pointermove', function(e){
+      if(ptrs[e.pointerId]) ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var kk = Object.keys(ptrs);
+      if(kk.length >= 2 && pinchD0 > 0){
+        var qa = ptrs[kk[0]], qb = ptrs[kk[1]];
+        var dd = Math.max(24, Math.hypot(qa.x-qb.x, qa.y-qb.y));
+        tRadius = clamp(pinchR0 * pinchD0 / dd, 3.2, 26);
+        lx=e.clientX; ly=e.clientY;
+        return;
+      }
+      if(!dragging) return;
+      var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+      tYaw -= dx*0.0055; tPitch = clamp(tPitch + dy*0.004, 0.14, 1.3);
+    });
+    window.addEventListener('pointerup', function(){ dragging=false; });
+    canvas.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var wd = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1));
+      wd = clamp(wd, -160, 160);
+      tRadius = clamp(tRadius * Math.exp(wd * 0.0016), 3.2, 26);
+    }, {passive:false});
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      tYaw=0.7; tPitch=0.42; applyPoseCam(false);
+    });
+
+    clock = new THREE.Clock();
+    if(!reduceMotion){ radius = tRadius + 3.5; }
+    updatePose();
+    animate();
+  }
+
+  var POSES = [
+    {scale:1, rules:0, test3:0, lineg:0, cook:0, raw:0, ration:0,
+     cam:{t:[0,0.5,0.3], r:6.6},
+     labels:[{p:[-1.9,1.1,0], t:'Big effort, tiny return'},{p:[2.4,0.5,1.6], t:'Rest + water first'},{p:[1.9,1.3,0], t:'Set lines, skip chases'}]},
+    {scale:0, rules:1, test3:0, lineg:0, cook:0, raw:0, ration:0,
+     cam:{t:[0,0.9,0], r:5.4},
+     labels:[{p:[-1.7,1.6,0], t:'No mushrooms — ever', bad:0},{p:[0,1.8,0], t:'No umbrella flowers'},{p:[1.7,1.6,0], t:'No milky sap'}]},
+    {scale:0, rules:0, test3:1, lineg:0, cook:0, raw:0, ration:0,
+     cam:{t:[0,0.6,0], r:5.8},
+     labels:[{p:[-1.9,1.0,0], t:'One part at a time'},{p:[0,0.55,0], t:'Skin 15 min → lips → chew'},{p:[1.9,1.2,0], t:'Wait 8 h, eat nothing else'}]},
+    {scale:0, rules:0, test3:0, lineg:1, cook:0, raw:0, ration:0,
+     cam:{t:[0,0.6,0], r:5.8},
+     labels:[{p:[-1.2,1.6,0], t:'Limb line fishes overnight'},{p:[-0.35,0.5,0], t:'Hook below the surface'},{p:[1.4,0.5,0.5], t:'Check dawn + dusk'}]},
+    {scale:0, rules:0, test3:0, lineg:0, cook:1, raw:0, ration:0,
+     cam:{t:[0,0.8,0], r:5.2},
+     labels:[{p:[0,1.35,0], t:'Boil — stretches food'},{p:[0,1.9,0], t:'Heat all the way through'},{p:[0.9,0.4,0.5], t:'Eat the broth too'}],
+     badLabels:[{p:[1.7,0.8,1.0], t:'Raw wild meat — never', bad:1},{p:[1.7,0.4,0.9], t:'Pink hides parasites', bad:1},{p:[0,1.35,0], t:'Boil it first'}]},
+    {scale:0, rules:0, test3:0, lineg:0, cook:0, raw:0, ration:1,
+     cam:{t:[0,0.5,0], r:5.4},
+     labels:[{p:[-0.3,0.5,0], t:'Small portions, often'},{p:[1.5,1.2,-0.4], t:'Signal beats supper'},{p:[0.9,0.3,0.4], t:'No sudden gorge'}]}
+  ];
+
+  function setVis(obj, v){ if(obj) obj.visible = !!v; }
+  function applyPoseCam(snap){
+    var pz = POSES[step], c = pz.cam;
+    if(!c || !tTarget) return;
+    var narrow = viewport.clientWidth < viewport.clientHeight;
+    var rr = c.r * (narrow ? 1.32 : 1);
+    tTarget.set(c.t[0], c.t[1], c.t[2]);
+    tRadius = rr;
+    if(snap){ target.copy(tTarget); radius = rr + 2.5; }
+  }
+  function updatePose(){
+    if(!scene) return;
+    var pz = POSES[step];
+    applyPoseCam(!camInit); camInit = true;
+    var useBad = (step===4 && showBad);
+    setVis(groups.scale, pz.scale); setVis(groups.rules, pz.rules);
+    setVis(groups.test3, pz.test3); setVis(groups.lineg, pz.lineg);
+    setVis(groups.cook, pz.cook && !useBad); setVis(groups.raw, useBad);
+    setVis(groups.ration, pz.ration);
+    rebuildLabels();
+  }
+
+  function rebuildLabels(){
+    labelLayer.innerHTML = '';
+    activeLabels = [];
+    if(!labelsOn || !scene) return;
+    var pz = POSES[step];
+    var list = (step===4 && showBad && pz.badLabels) ? pz.badLabels : pz.labels;
+    list.slice(0,3).forEach(function(L){
+      var el = document.createElement('div');
+      el.className = 'tag' + (L.bad ? ' bad' : ''); el.textContent = L.t;
+      labelLayer.appendChild(el);
+      activeLabels.push({el:el, v:new THREE.Vector3(L.p[0], L.p[1], L.p[2])});
+    });
+  }
+
+  var projV = null;
+  function projectLabels(){
+    if(!activeLabels.length || !renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var placed = [];
+    activeLabels.forEach(function(L){
+      if(!projV) projV = new THREE.Vector3();
+      projV.copy(L.v).project(camera);
+      L._x = (projV.x*0.5+0.5)*w; L._y = (-projV.y*0.5+0.5)*h;
+      L._behind = projV.z > 1;
+      placed.push(L);
+    });
+    /* de-collide: sort top-to-bottom, enforce min vertical gap so pills never stack */
+    placed.sort(function(a,b){ return a._y - b._y; });
+    var GAP = 30;
+    for(var i=1;i<placed.length;i++){
+      if(placed[i]._y < placed[i-1]._y + GAP) placed[i]._y = placed[i-1]._y + GAP;
+    }
+    placed.forEach(function(L){
+      L.el.style.display = L._behind ? 'none' : 'block';
+      L.el.style.left = L._x+'px'; L.el.style.top = L._y+'px';
+    });
+  }
+
+  function sizeGL(){
+    if(!renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  if('ResizeObserver' in window){ try{ new ResizeObserver(sizeGL).observe(viewport); }catch(e){ window.addEventListener('resize', sizeGL); } }
+  else { window.addEventListener('resize', sizeGL); }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    if(document.hidden){ try{ clock.getDelta(); }catch(e){} return; }
+    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    if(rotateOn && !reduceMotion && !dragging){ tYaw += dt*0.1; }
+    yaw += (tYaw-yaw)*0.12; pitch += (tPitch-pitch)*0.12; radius += (tRadius-radius)*0.18;
+    if(tTarget) target.lerp(tTarget, 0.12);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    camera.position.set(target.x + radius*cp*Math.sin(yaw), target.y + radius*sp, target.z + radius*cp*Math.cos(yaw));
+    camera.lookAt(target);
+    /* stew flame flicker while the cook pose is live */
+    if(stewPts && groups.cook.visible){
+      var arr = stewPts.geometry.attributes.position.array;
+      for(var i=0;i<stewSeed.length;i++){
+        arr[i*3+1] += dt*(0.9+stewSeed[i]*0.7);
+        arr[i*3] += Math.sin(t*6+i)*dt*0.1;
+        if(arr[i*3+1] > 1.4){ arr[i*3]=(Math.random()-0.5)*0.5; arr[i*3+1]=0.3; arr[i*3+2]=(Math.random()-0.5)*0.5; }
+      }
+      stewPts.geometry.attributes.position.needsUpdate = true;
+    }
+    renderer.render(scene, camera);
+    projectLabels();
+    if(first){ first=false; document.getElementById('loader').classList.add('done'); }
+  }
+
+  renderList(); renderLesson();
+  try{
+    document.getElementById('printAll').innerHTML = '<h3>All six steps — print reference</h3><ol>' + STEPS.map(function(s){
+      return '<li><b>'+esc(s.title)+'.</b> '+esc(s.sub)+' ' + s.how.map(function(h){ return esc(h); }).join(' ');
+    }).join('') + '</ol>';
+  }catch(e){}
+  if(typeof THREE !== 'undefined'){ try{ initGL(); }catch(e){ fail('3D diagram failed to start: '+e.message+'. The written guide above is complete without it.'); } }
+  else { try{ document.getElementById('loader').classList.add('done'); }catch(e){} }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Spell a word and it comes to life. 320 words across eight living worlds." />
+    <meta name="theme-color" content="#3fb2f0" />
+    <link rel="icon" href="learn-art/wand.webp" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-180.png" />
+    <title>Spell · Aury's Space</title>
+    <link rel="preload" href="fonts/andika-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="learn.css" />
+    <script src="data/learn-words.js" defer></script>
+    <script src="data/learn-read.js" defer></script>
+    <script src="data/learn-lines.js" defer></script>
+    <script src="data/learn-facts.js" defer></script>
+    <script src="data/learn-voice-manifest.js" defer></script>
+    <script src="learn-logic.js" defer></script>
+    <script src="next/engine/grow.js" defer></script>
+    <script src="next/engine/pull.js" defer></script>
+    <script src="vendor/three-r128.min.js" defer></script>
+    <script src="learn-light.js" defer></script>
+    <script src="learn-3d.js" defer></script>
+    <script src="learn-stage.js" defer></script>
+    <script src="learn-path.js" defer></script>
+    <script src="own-sounds.js" defer></script>
+    <script src="learn-core.js" defer></script>
+    <script src="learn-know.js" defer></script>
+    <script src="learn-back.js" defer></script>
+    <script src="learn-flow.js" defer></script>
+    <script src="offline.js" defer></script>
+    <script src="letter-play.js" defer></script>
+    <script src="words-tracing.js" defer></script>
+    <script src="road-play.js" defer></script>
+    <script src="spell.js" defer></script>
+  <link rel="stylesheet" href="way-home.css">
+</head>
+  <body data-page="spell">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <main id="menu" class="menu" hidden>
+      <h1>Spell it. Make it real.</h1>
+      <div id="trip"></div>
+      <a class="big sunny" id="openBuild" href="lesson.html?build"><img src="learn-art/dog.webp" alt="" />Spell with Pip</a>
+      <button class="big sunny" id="openCatch" type="button"><img src="learn-art/train.webp" alt="" />Letter catch</button>
+      <div class="cards" id="worlds"></div>
+      <div class="row">
+        <button class="big sunny" id="openRoad" type="button"><img src="learn-art/car.webp" alt="" />Letter road</button>
+        <button class="big" id="openName" type="button"><img src="learn-art/rocket.webp" alt="" />My name</button>
+        <button class="big blue" id="openFriends" type="button" hidden><img src="learn-art/teddy.webp" alt="" />Old friends</button>
+        <button class="big teal" id="openSwitch" type="button"><img src="learn-art/hat.webp" alt="" />Switch</button>
+        <button class="big" id="openMagic" type="button"><img src="learn-art/wand.webp" alt="" />Free magic</button>
+        <button class="big plain" id="openBook" type="button"><img src="learn-art/book.webp" alt="" />Word book</button>
+      </div>
+    </main>
+    <section class="tray" id="quest" aria-label="Build the word" hidden>
+      <div class="pips" id="pips" role="img"></div>
+      <div class="slots" id="slots" aria-live="polite"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="tools">
+        <button class="tool" id="hear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear</button>
+        <button class="tool" id="slow" type="button"><img src="learn-art/turtle.webp" width="256" height="256" alt="" draggable="false" /><span class="sr">Slow</span></button>
+        <button class="tool" id="peek" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg> Peek</button>
+      </div>
+    </section>
+    <section class="tray bare" id="catch" aria-label="Catch the letters" hidden>
+      <div class="pips" id="catchPips" role="img"></div>
+      <p class="say" id="catchPrompt" aria-live="polite"></p>
+      <button class="tool" id="catchHear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear</button>
+    </section>
+    <section class="tray bare" id="road" aria-label="Drive along the letter" hidden>
+      <div class="pips" id="roadPips" role="img"></div>
+      <p class="say" id="roadPrompt" aria-live="polite"></p>
+      <button class="tool" id="roadHear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear</button>
+    </section>
+    <section class="tray" id="swap" aria-label="Change one letter" hidden>
+      <div class="pips" id="swapPips" role="img"></div>
+      <div class="swap-row">
+        <div class="slots" id="swapWord" role="group" aria-label="The word"></div>
+        <svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h36M29 5l12 11-12 11"/></svg>
+        <button id="swapGoal" type="button"></button>
+      </div>
+      <div class="tiles" id="swapTiles"></div>
+      <div class="tools"><button class="tool" id="swapHear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Hear</button></div>
+    </section>
+    <section class="tray" id="magic" aria-label="Type any word" hidden>
+      <div class="ideas" id="ideas"></div>
+      <div class="line">
+        <div class="typed" id="typed" role="status"></div>
+        <button class="big" id="cast" type="button"><img src="learn-art/wand.webp" alt="" />Make it</button>
+      </div>
+      <div class="keys" id="keys"></div>
+      <div class="tools">
+        <button class="tool" id="place" type="button">Change place</button>
+        <button class="tool" id="sweep" type="button">Clear all</button>
+        <button class="tool" id="magicBook" type="button">Word book</button>
+      </div>
+    </section>
+    <section class="party" id="party" hidden></section>
+    <dialog class="sheet" id="book" aria-label="Word book"></dialog>
+    <noscript>Turn on JavaScript to play.</noscript>
+  </body>
+</html>

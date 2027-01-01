@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0705">
+<meta name="description" content="Survival Field Series — 02 Shelter. A calm, step-by-step field manual with an annotated 3D diagram.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛺</text></svg>">
+<meta property="og:title" content="Survival Field Series — 02 Shelter">
+<meta property="og:description" content="Build a shelter that sheds rain and saves heat. Six steps, annotated 3D diagram, printable checklist.">
+<meta property="og:type" content="article">
+<title>Survival Field Series — 02 Shelter</title>
+<style>
+  :root{
+    --accent:#7fb069; --bg:#090b07; --panel:#10130c; --card:#131710;
+    --line:rgba(255,255,255,.11); --text:#eef2e4; --body:#cfd6bf; --dim:#98a183;
+    --amber-bg:rgba(255,176,58,.09); --amber-line:rgba(255,176,58,.4);
+    --red-bg:rgba(255,90,70,.09); --red-line:rgba(255,90,70,.42);
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    color:var(--text);
+    font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    background:radial-gradient(1000px 600px at 50% -80px,#16210f 0%,var(--bg) 60%);
+    min-height:100dvh;
+  }
+  /* Only header is sticky. Only loader/err are fixed. Nothing else overlaps by construction. */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(9,11,7,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+  .brand h1{font-size:15px;letter-spacing:.14em;font-weight:800}
+  .brand h1 span{color:var(--accent)}
+  .brand p{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-top:2px}
+  nav.series{display:flex;gap:6px;flex-wrap:wrap}
+  nav.series a{
+    color:var(--dim);font-size:12px;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  nav.series a:hover{color:var(--text);border-color:var(--accent)}
+  nav.series a.active{color:#0c140a;background:var(--accent);border-color:var(--accent);font-weight:800}
+  main.wrap{display:block;padding-bottom:56px}
+  .lede{padding:26px 0 18px;max-width:72ch}
+  .lede .kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:800}
+  .lede h2{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.01em}
+  .lede p{color:var(--body);font-size:16.5px;max-width:68ch}
+  .safety-top{
+    margin:16px 0 0;padding:11px 14px;border-radius:12px;font-size:13.5px;
+    background:var(--red-bg);border:1px solid var(--red-line);color:#ffd9cd;max-width:72ch;
+  }
+  .layout{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:22px;
+    margin-top:20px;align-items:start;
+  }
+  /* Diagram */
+  .diagram{position:sticky;top:76px}
+  .viewport{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:radial-gradient(600px 380px at 50% 30%,#1d2a14 0%,#0e140a 65%,#070a05 100%);
+    height:66vh;min-height:420px;
+  }
+  .viewport canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .viewport canvas:active{cursor:grabbing}
+  .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .tag{
+    position:absolute;transform:translate(-50%,-130%);white-space:nowrap;
+    font-size:12px;font-weight:600;color:#eef5e0;background:rgba(8,10,6,.85);
+    border:1px solid rgba(127,176,105,.55);border-radius:999px;padding:4px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .tag::after{
+    content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;
+    background:rgba(127,176,105,.65);
+  }
+  .tag.bad{border-color:rgba(255,110,90,.6);color:#ffd9cd}
+  .tag.bad::after{background:rgba(255,110,90,.6)}
+  .viewbar{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;
+  }
+  .viewbar button,.stepnav button,.gb-toggle button{
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;
+  }
+  .viewbar button:hover,.stepnav button:hover,.gb-toggle button:hover{border-color:var(--accent)}
+  .viewbar button.on{background:var(--accent);border-color:var(--accent);color:#0c140a;font-weight:800}
+  .viewbar .note{font-size:12px;color:var(--dim)}
+  .gb-toggle{display:none;gap:8px;margin-top:10px}
+  .gb-toggle.show{display:flex}
+  .gb-toggle button.on{border-color:var(--accent);background:rgba(127,176,105,.14)}
+  /* Lesson */
+  .lesson{min-width:0}
+  ol.steps{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  ol.steps li button{
+    width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    color:var(--text);cursor:pointer;min-height:56px;font-size:14.5px;
+  }
+  ol.steps li button:hover{border-color:var(--accent)}
+  ol.steps li.current button{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 24px rgba(127,176,105,.12)}
+  ol.steps .n{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:13px;font-weight:800;border:1px solid var(--line);color:var(--dim);margin-top:1px;
+  }
+  ol.steps li.current .n{background:var(--accent);border-color:var(--accent);color:#0c140a}
+  ol.steps b{display:block;font-size:14.5px}
+  ol.steps small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+  article.card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+  }
+  article.card .kicker{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+  article.card h3{font-size:22px;margin:6px 0 8px;line-height:1.25}
+  article.card p{color:var(--body);font-size:15.5px}
+  article.card h4{font-size:12px;letter-spacing:.16em;color:var(--dim);margin:16px 0 8px}
+  article.card ol.how{margin-left:20px;color:var(--body);font-size:15px;display:flex;flex-direction:column;gap:6px}
+  article.card ul.look{margin:8px 0 0 18px;color:var(--body);font-size:14.5px;display:flex;flex-direction:column;gap:5px}
+  .mistake{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffe3b8}
+  .danger{margin-top:10px;background:var(--red-bg);border:1px solid var(--red-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffd9cd}
+  .stepnav{display:flex;gap:8px;margin-top:16px}
+  .stepnav button{flex:1}
+  .stepnav #prevBtn{opacity:.85}
+  .checklist{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .checklist h3{font-size:17px;margin-bottom:4px}
+  .checklist p{font-size:13.5px;color:var(--dim);margin-bottom:10px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:14.5px;color:var(--body);cursor:pointer}
+  .checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+  footer.page{margin-top:22px;color:var(--dim);font-size:13px;max-width:72ch}
+  footer.page a{color:var(--accent)}
+  #loader{position:fixed;inset:0;z-index:60;background:#090b07;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .4s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .bar{width:200px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #loader .bar i{display:block;height:100%;width:40%;background:var(--accent);animation:load 1.1s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+  #loader p{font-size:10px;letter-spacing:.4em;color:var(--dim)}
+  #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
+  @media(max-width:899px){
+    .layout{grid-template-columns:1fr}
+    .diagram{position:static}
+    .viewport{height:38vh;min-height:300px}
+    .lede{padding:20px 0 12px}
+    .wrap{padding:0 14px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--accent);color:#0b0b0b}
+  .viewbar button,.stepnav button,.gb-toggle button{transition:border-color .18s,background .18s,transform .12s}
+  .viewbar button:active,.stepnav button:active,.gb-toggle button:active{transform:scale(.97)}
+  button:disabled{opacity:.38;cursor:default}
+  ol.steps li button{transition:border-color .18s,box-shadow .18s}
+  .progress{height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;width:16.6%;background:var(--accent);border-radius:2px;transition:width .35s cubic-bezier(.2,0,0,1)}
+  .figcap{position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.32) 100%)}
+  .tag{backdrop-filter:blur(6px)}
+  .chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .chead .count{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mini{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:5px 10px;cursor:pointer;min-height:32px}
+  .mini:hover{color:var(--text);border-color:var(--accent)}
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .pager a{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:rgba(255,255,255,.02);transition:border-color .18s}
+  .pager a:hover{border-color:var(--accent)}
+  .pager small{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim)}
+  .pager b{font-size:14px}
+  .print-all{display:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  @media print{
+    header.site,.diagram,.viewbar,.gb-toggle,.stepnav,.pager,.progress,.figcap,#loader{display:none}
+    body{background:#fff;color:#111}
+    article.card,.checklist{border:1px solid #999;background:#fff}
+    .print-all{display:block}
+    .print-all ol{margin:8px 0 0 20px;font-size:12px;color:#111}
+    .print-all li{margin-bottom:6px}
+    .print-all h3{font-size:15px;margin-bottom:4px}
+  }
+</style>
+<link rel="stylesheet" href="adventures.css">
+<script src="adventures.js" defer></script>
+<link rel="stylesheet" href="way-home.css">
+</head>
+<body data-adventure-page="survival-shelter">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+<div id="loader" role="status" aria-label="Loading"><div class="bar"><i></i></div><p>PREPARING FIELD GUIDE</p></div>
+
+<header class="site adventure-header"><div class="wrap hbar"><h1 class="adventure-sr-only">Survival field series</h1></div></header>
+
+<main class="wrap">
+  <section class="lede">
+    <div class="kicker">02 · SHELTER — STAY DRY, GET OFF THE GROUND</div>
+    <h2>Build a shelter that sheds rain and saves heat.</h2>
+    <p>Read top to bottom. Exposure kills faster than hunger — a good shelter is windproof, waterproof, and insulated underneath you. Each step's diagram shows exactly what the text describes.</p>
+    <div class="safety-top"><strong>First:</strong> site kills or saves you before you build anything. High flat bench, no dead limbs above, never in a drainage or dry wash. If you only do one step, do step 1.</div>
+  </section>
+
+  <div class="layout">
+    <section class="diagram" aria-label="Annotated 3D diagram">
+      <div class="viewport" id="viewport">
+        <div class="labels" id="labels"></div>
+        <div class="figcap" id="figcap"></div>
+      </div>
+      <div class="viewbar">
+        <button id="labelsBtn" class="on" aria-pressed="true">Labels on</button>
+        <button id="rotateBtn" class="on" aria-pressed="true">Rotate on</button>
+        <button id="resetBtn">Reset view</button>
+        <span class="note">Drag to look · scroll to zoom</span>
+      </div>
+      <div class="gb-toggle" id="gbToggle" role="group" aria-label="Compare good versus bad site">
+        <button id="goodBtn" class="on">Good: high bench</button>
+        <button id="badBtn">Bad: gully floor</button>
+      </div>
+    </section>
+
+    <section class="lesson" aria-label="Lesson">
+      <div class="progress" aria-hidden="true"><i id="progfill"></i></div>
+      <ol class="steps" id="stepList"></ol>
+      <article class="card" id="lesson" aria-live="polite"></article>
+      <div class="stepnav">
+        <button id="prevBtn">← Back</button>
+        <button id="nextBtn">Next step →</button>
+      </div>
+
+      <section class="checklist" aria-label="Field checklist">
+        <div class="chead"><h3>Field checklist</h3><span class="count" id="checkCount"></span></div>
+        <p>Tick each item when true on the ground, not on screen. <button class="mini" id="checkReset" type="button">Reset ticks</button></p>
+        <label><input type="checkbox" data-c="c0"> High flat bench, no dead limbs above, out of drainages</label>
+        <label><input type="checkbox" data-c="c1"> Ridge set hip-to-chest high, supports stout and lashed</label>
+        <label><input type="checkbox" data-c="c2"> Ribs every ~20 cm, thick ends down, tight</label>
+        <label><input type="checkbox" data-c="c3"> Cover sheds water: tarp at 45°+ or 60 cm packed thatch</label>
+        <label><input type="checkbox" data-c="c4"> Small door facing away from prevailing wind</label>
+        <label><input type="checkbox" data-c="c5"> 10 cm+ dry debris under me, dry clothes for sleep</label>
+      </section>
+
+      <footer class="page">
+        Principles, not certification. Cold plus wet plus wind is the killer combination — if you are shivering uncontrollably, stop building and get into anything dry while you rewarm.
+      </footer>
+      <nav class="pager" aria-label="More field guides">
+        <a href="survival.html"><small>01 ·</small><b>Fire</b><br>A fire you can fully put out</a>
+        <a href="survival-water.html"><small>NEXT GUIDE →</small><b>03 · Water</b><br>Drink safe by tonight</a>
+      </nav>
+      <div class="print-all" id="printAll" aria-hidden="true"></div>
+    </section>
+  </div>
+</main>
+
+<div id="err"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var errBox = document.getElementById('err');
+  function fail(m){ errBox.style.display='block'; errBox.textContent=m; }
+  if (typeof THREE === 'undefined'){ fail('3D library failed to load. The written guide below still works — reconnect and reload for the diagram.'); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  var reduceMotion = false;
+  try{ reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  /* ---------- lesson content ---------- */
+  var STEPS = [
+    { title:'Pick high, dry ground',
+      sub:'Bench, not gully. Widowmakers kill.',
+      what:'Water and cold air both flow downhill and pool in the same places. A high flat bench keeps you dry and a few degrees warmer than the gully floor.',
+      how:['Take the high flat bench within sight of water, not beside it.','Look up: no dead limbs or loose rock above (widowmakers).','Stay out of drainages and dry washes — flash floods do not care that it is dry now.','Face your build so the door will end up away from the prevailing wind.'],
+      look:['Flat bench with room to lie full-length plus gear','Open sky above — no dead limbs','Ground rising or flat behind, never a channel'],
+      mistake:'The inviting sandy wash floor. Compare Good vs Bad in the diagram.',
+      safety:'If storms are building, gullies and lone tall trees are lightning and flood risks — move.' },
+    { title:'Set the ridge, hip to chest high',
+      sub:'One strong spine carries the whole shelter.',
+      what:'A ridge pole between two stout supports is the spine everything leans on. Hip-to-chest height leaves room to crawl in but keeps the airspace small enough to warm.',
+      how:['Span a strong pole between two trees, or lash two A-frame legs at each end.','Set the ridge about 1 meter off the ground — hip to chest.','Lash each joint; shake it hard before trusting it.','Run the long axis so the door end points downwind.'],
+      look:['Straight ridge, roughly waist-high, no sag','Legs splayed and lashed, feet on firm ground'],
+      mistake:'Ridge at head height or higher. You will never heat that barn — keep it low.',
+      safety:'Test-load the ridge with your full hanging weight before crawling under.' },
+    { title:'Lean the ribs close together',
+      sub:'Every ~20 cm. Thick ends down.',
+      what:'Ribs turn the ridge into a frame that holds cover off your body. Close spacing carries thatch; wider spacing works under a tarp.',
+      how:['Lean poles on both sides of the ridge, thick ends down.','Space ribs about 20 cm apart — a handspan.','Lash the top course or wedge butts firmly into the ground.','Leave one end open as the door; close the other end fully.'],
+      look:['Even ribs both sides, butts planted','Door end open, far end closed tight'],
+      mistake:'Four chunky ribs with dinner-plate gaps. Cover sags through and touches you — wet follows.',
+      safety:'Green poles bend without snapping; dead-dry poles snap — test each before leaning.' },
+    { title:'Cover to shed water',
+      sub:'Tarp at 45°+, or 60 cm of packed thatch.',
+      what:'Water runs off steep smooth surfaces and soaks through shallow loose ones. A tarp staked steep, or a very thick packed debris layer, is what keeps you dry at 3 a.m.',
+      how:['Tarp: drape symmetric, ridge centered, slopes at 45 degrees or steeper.','Stake and tuck every edge — wind finds the loose corner first.','No tarp: pile debris 60 cm thick, shingle-style from the bottom up.','Thatch test: pour water on top — none should drip inside.'],
+      look:['Steep smooth slopes, no sagging pockets','Edges pinned down all around'],
+      mistake:'A shallow tarp like a sunshade, or a thin sprinkle of leaves. Both funnel water onto you.',
+      safety:'Keep flame and stoves outside — tarps melt and thatch burns fast.' },
+    { title:'Make the door small, face it away',
+      sub:'A fist of opening is plenty.',
+      what:'The door is a heat valve and a wind scoop. Small and turned away from the prevailing wind keeps warmth in and weather out.',
+      how:['Leave an opening just big enough to crawl through.','Face it 90 to 180 degrees away from the prevailing wind.','Close the far end completely — no back door for drafts.','Optional: a small fire with a reflector log outside, never inside.'],
+      look:['Single small crawl opening','Wind arrow passing by, not in'],
+      mistake:'A tall open front facing the sunset view — which is also facing the weather.',
+      safety:'Any fire stays outside with a reflector; carbon monoxide and sparks kill inside shelters.' },
+    { title:'Insulate underneath you',
+      sub:'The ground steals more heat than the air.',
+      what:'Conduction into cold ground drains you all night. Ten centimeters of dry debris under you matters more than another layer on top.',
+      how:['Pile dry leaves, grass, or boughs 10 cm thick where you will lie.','Compress, then add half again — it settles.','Change into the driest clothes you have for sleep; damp layers stay outside the bag.','Plug gaps around neck and feet; sleep curled, not sprawled.'],
+      look:['Thick springy mattress layer, body fully off dirt','Dry sleep clothes staged, wet gear outside'],
+      mistake:'A palace of thatch overhead and bare dirt under. You will shiver on a mattress of cold.',
+      safety:'Shivering you cannot stop means get dry and rewarm now — shelter can wait.' }
+  ];
+
+  /* ---------- step state (resume only, no scores) ---------- */
+  var step = 0, showBad = false, labelsOn = true, rotateOn = !reduceMotion;
+  try{ step = clamp(parseInt(localStorage.getItem('surv-shelter-step')||'0',10)||0, 0, STEPS.length-1); }catch(e){ step = 0; }
+  function persistStep(){ try{ localStorage.setItem('surv-shelter-step', String(step)); }catch(e){} }
+  try{
+    var saved = JSON.parse(localStorage.getItem('surv-shelter-check')||'[]')||[];
+    saved.forEach(function(k){ var el = document.querySelector('input[data-c="'+k+'"]'); if(el) el.checked = true; });
+  }catch(e){}
+  function updateCount(){
+    try{
+      var boxes = document.querySelectorAll('.checklist input');
+      var n = document.querySelectorAll('.checklist input:checked').length;
+      document.getElementById('checkCount').textContent = n + ' / ' + boxes.length;
+    }catch(e){}
+  }
+  document.querySelectorAll('.checklist input').forEach(function(el){
+    el.addEventListener('change', function(){
+      try{
+        var cur = [];
+        document.querySelectorAll('.checklist input:checked').forEach(function(x){ cur.push(x.getAttribute('data-c')); });
+        localStorage.setItem('surv-shelter-check', JSON.stringify(cur));
+      }catch(e){}
+      updateCount();
+    });
+  });
+  document.getElementById('checkReset').addEventListener('click', function(){
+    try{
+      document.querySelectorAll('.checklist input').forEach(function(x){ x.checked = false; });
+      localStorage.setItem('surv-shelter-check', JSON.stringify([]));
+    }catch(e){}
+    updateCount();
+  });
+  updateCount();
+
+  var stepList = document.getElementById('stepList');
+  var lesson = document.getElementById('lesson');
+  var gbToggle = document.getElementById('gbToggle');
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderList(){
+    stepList.innerHTML = '';
+    STEPS.forEach(function(s,i){
+      var li = document.createElement('li');
+      if(i===step) li.className='current';
+      var b = document.createElement('button');
+      b.setAttribute('aria-current', i===step ? 'step' : 'false');
+      b.innerHTML = '<span class="n">'+(i+1)+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span>';
+      b.addEventListener('click', function(){ setStep(i); });
+      li.appendChild(b); stepList.appendChild(li);
+    });
+  }
+  function renderLesson(){
+    var s = STEPS[step];
+    lesson.innerHTML =
+      '<div class="kicker">STEP '+(step+1)+' OF 6</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.what)+'</p>'+
+      '<h4>HOW</h4><ol class="how">'+s.how.map(function(h){return '<li>'+esc(h)+'</li>';}).join('')+'</ol>'+
+      '<h4>WHAT GOOD LOOKS LIKE</h4><ul class="look">'+s.look.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>'+
+      '<div class="mistake"><strong>Common mistake.</strong> '+esc(s.mistake)+'</div>'+
+      '<div class="danger"><strong>Safety.</strong> '+esc(s.safety)+'</div>';
+    gbToggle.classList.toggle('show', step===0);
+    document.getElementById('prevBtn').disabled = (step===0);
+    document.getElementById('nextBtn').textContent = (step===STEPS.length-1) ? 'Back to top ↑' : 'Next step →';
+    document.getElementById('progfill').style.width = ((step+1)/STEPS.length*100)+'%';
+    document.getElementById('figcap').textContent = 'Fig. '+(step+1)+' — '+s.title;
+  }
+  function setStep(i){ step = clamp(i,0,STEPS.length-1); persistStep(); renderList(); renderLesson(); updatePose(); try{ history.replaceState(null,'','#step-'+(step+1)); }catch(e){} }
+
+  document.getElementById('prevBtn').addEventListener('click', function(){ setStep(step-1); scrollLessonTop(); });
+  window.addEventListener('keydown', function(e){
+    if(e.defaultPrevented) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if(e.key==='ArrowRight'){ setStep(Math.min(step+1,STEPS.length-1)); scrollLessonTop(); }
+    else if(e.key==='ArrowLeft'){ setStep(Math.max(step-1,0)); scrollLessonTop(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(step===STEPS.length-1){ setStep(0); } else { setStep(step+1); } scrollLessonTop();
+  });
+  function scrollLessonTop(){
+    try{
+      if(window.innerWidth < 900){ document.getElementById('lesson').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'}); }
+    }catch(e){}
+  }
+  document.getElementById('goodBtn').addEventListener('click', function(){ showBad=false; syncGB(); updatePose(); });
+  document.getElementById('badBtn').addEventListener('click', function(){ showBad=true; syncGB(); updatePose(); });
+  function syncGB(){
+    document.getElementById('goodBtn').classList.toggle('on', !showBad);
+    document.getElementById('badBtn').classList.toggle('on', showBad);
+  }
+  syncGB();
+  try{ var hm = location.hash.match(/#step-(\d)/); if(hm){ setStep(clamp(parseInt(hm[1],10)-1,0,STEPS.length-1)); } }catch(e){}
+
+  var labelsBtn = document.getElementById('labelsBtn');
+  var rotateBtn = document.getElementById('rotateBtn');
+  labelsBtn.classList.toggle('on', labelsOn);
+  rotateBtn.classList.toggle('on', rotateOn);
+  labelsBtn.setAttribute('aria-pressed', labelsOn ? 'true':'false');
+  rotateBtn.setAttribute('aria-pressed', rotateOn ? 'true':'false');
+  labelsBtn.addEventListener('click', function(){ labelsOn=!labelsOn; labelsBtn.classList.toggle('on',labelsOn); labelsBtn.setAttribute('aria-pressed',labelsOn?'true':'false'); document.getElementById('labels').style.display = labelsOn?'block':'none'; });
+  rotateBtn.addEventListener('click', function(){ rotateOn = reduceMotion ? false : !rotateOn; rotateBtn.classList.toggle('on',rotateOn); rotateBtn.setAttribute('aria-pressed',rotateOn?'true':'false'); });
+
+  /* ---------- 3D diagram: posed illustration, not a sim ---------- */
+  var viewport = document.getElementById('viewport');
+  var labelLayer = document.getElementById('labels');
+  var scene, camera, renderer, canvas;
+  var yaw=0.7, pitch=0.42, radius=6.2, tYaw=yaw, tPitch=pitch, tRadius=radius;
+  var target = null, tTarget = null, camInit = false;
+  var groups = {};
+  var clock = null, dragging=false, lx=0, ly=0, first=true;
+  var activeLabels = [];
+
+  function pole(a, b, r, mat){
+    var d = new THREE.Vector3().subVectors(b, a);
+    var len = d.length();
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r*1.15, len, 7), mat);
+    m.position.copy(a).addScaledVector(d, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize());
+    m.castShadow = true;
+    return m;
+  }
+  function V(x,y,z){ return new THREE.Vector3(x,y,z); }
+
+  function initGL(){
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d120a);
+    scene.fog = new THREE.FogExp2(0x0d120a, 0.022);
+    camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
+    target = new THREE.Vector3(0, 0.5, 0);
+    tTarget = new THREE.Vector3(0, 0.5, 0);
+    renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    viewport.insertBefore(renderer.domElement, labelLayer);
+    canvas = renderer.domElement;
+    canvas.setAttribute('aria-label','3D diagram of the current shelter-building step');
+    sizeGL();
+
+    scene.add(new THREE.AmbientLight(0x8a9078, 0.45));
+    scene.add(new THREE.HemisphereLight(0xd8e2c0, 0x141a0c, 0.4));
+    var sun = new THREE.DirectionalLight(0xffe8c0, 0.9);
+    sun.position.set(7,11,6); sun.castShadow = true;
+    sun.shadow.mapSize.width = 1024; sun.shadow.mapSize.height = 1024;
+    scene.add(sun);
+
+    var woodMat = new THREE.MeshStandardMaterial({color:0x54341c, roughness:.92});
+    var woodDark = new THREE.MeshStandardMaterial({color:0x3d2716, roughness:.95});
+
+    /* terrain */
+    var ground = new THREE.Mesh(
+      new THREE.CircleGeometry(8.5, 64),
+      new THREE.MeshStandardMaterial({color:0x1a1510, roughness:1})
+    );
+    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+    /* GOOD site: bench mound + marker ring + grass tufts */
+    var good = new THREE.Group();
+    var bench = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.4, 3.9, 0.3, 40),
+      new THREE.MeshStandardMaterial({color:0x2c2a18, roughness:1})
+    );
+    bench.position.y = 0.15; bench.receiveShadow = true; good.add(bench);
+    var ringM = new THREE.Mesh(
+      new THREE.TorusGeometry(1.7, 0.07, 8, 40),
+      new THREE.MeshStandardMaterial({color:0x7fb069, roughness:.7})
+    );
+    ringM.rotation.x = Math.PI/2; ringM.position.y = 0.32; good.add(ringM);
+    for(var g=0; g<12; g++){
+      var tuft = new THREE.Mesh(
+        new THREE.ConeGeometry(0.07+Math.random()*0.06, 0.35+Math.random()*0.3, 5),
+        new THREE.MeshStandardMaterial({color:0x44542e, roughness:1})
+      );
+      var ga = Math.random()*Math.PI*2, gr = 2.2+Math.random()*4.5;
+      tuft.position.set(Math.cos(ga)*gr, 0.35, Math.sin(ga)*gr);
+      good.add(tuft);
+    }
+    groups.good = good; scene.add(good);
+
+    /* BAD site: dark gully + water + dead snag */
+    var bad = new THREE.Group();
+    var gully = new THREE.Mesh(
+      new THREE.CircleGeometry(3.2, 40),
+      new THREE.MeshStandardMaterial({color:0x0e0c09, roughness:1})
+    );
+    gully.rotation.x = -Math.PI/2; gully.position.y = 0.02; gully.scale.set(1.25, 1, 1);
+    bad.add(gully);
+    var water = new THREE.Mesh(
+      new THREE.CircleGeometry(1.5, 32),
+      new THREE.MeshStandardMaterial({color:0x3f6f9e, roughness:.25, transparent:true, opacity:.75})
+    );
+    water.rotation.x = -Math.PI/2; water.position.y = 0.035; water.scale.set(1.3, 1, 1);
+    bad.add(water);
+    var snagMat = new THREE.MeshStandardMaterial({color:0x6a625a, roughness:1});
+    var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 3.4, 8), snagMat);
+    trunk.position.set(1.8, 1.7, -1.2); trunk.rotation.z = 0.08; trunk.castShadow = true; bad.add(trunk);
+    bad.add(pole(V(1.8,2.4,-1.2), V(1.0,3.1,-0.9), 0.05, snagMat));
+    bad.add(pole(V(1.8,2.0,-1.2), V(2.7,2.6,-1.4), 0.05, snagMat));
+    var drop = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16), snagMat);
+    drop.position.set(0.4, 0.16, 0.2); drop.castShadow = true; bad.add(drop);
+    groups.bad = bad; scene.add(bad);
+
+    /* frame: two A-legs + ridge pole */
+    var frame = new THREE.Group();
+    [-1.8, 1.8].forEach(function(x){
+      frame.add(pole(V(x,-0,0.75), V(x,1.15,0), 0.07, woodMat));
+      frame.add(pole(V(x,-0,-0.75), V(x,1.15,0), 0.07, woodMat));
+    });
+    frame.add(pole(V(-2.1,1.15,0), V(2.1,1.15,0), 0.08, woodMat));
+    groups.frame = frame; scene.add(frame);
+
+    /* ribs leaning on the ridge, both sides */
+    var ribs = new THREE.Group();
+    for(var r=-1.5; r<=1.5; r+=0.3){
+      ribs.add(pole(V(r,0.05,1.35), V(r,1.12,0.02), 0.045, woodDark));
+      if(r < 1.2) ribs.add(pole(V(r+0.15,0.05,-1.35), V(r+0.15,1.12,-0.02), 0.045, woodDark));
+    }
+    groups.ribs = ribs; scene.add(ribs);
+
+    /* tarp cover: two steep planes */
+    var cover = new THREE.Group();
+    var tarpMat = new THREE.MeshStandardMaterial({color:0x5c5c38, roughness:.85, side:THREE.DoubleSide});
+    var slope = Math.atan2(1.1, 1.35);
+    var pr = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 1.9), tarpMat);
+    pr.rotation.x = -Math.PI/2 + slope; pr.position.set(0, 0.62, 0.68); pr.castShadow = true; cover.add(pr);
+    var pl = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 1.9), tarpMat);
+    pl.rotation.x = -Math.PI/2 - slope; pl.position.set(0, 0.62, -0.68); pl.castShadow = true; cover.add(pl);
+    groups.cover = cover; scene.add(cover);
+
+    /* door: dark crawl opening at +x end + wind arrow passing by */
+    var door = new THREE.Group();
+    var mouth = new THREE.Mesh(
+      new THREE.CircleGeometry(0.42, 20),
+      new THREE.MeshBasicMaterial({color:0x050403})
+    );
+    mouth.position.set(1.95, 0.45, 0); mouth.rotation.y = Math.PI/2; door.add(mouth);
+    var arrow = new THREE.ArrowHelper(V(0,0,1).normalize(), V(-3.4,1.7,2.2), 2.2, 0x9fc8ff, 0.4, 0.22);
+    door.add(arrow);
+    groups.door = door; scene.add(door);
+
+    /* bed: three stacked insulation layers in front of the shelter */
+    var bed = new THREE.Group();
+    var layers = [
+      {c:0x4a3a22, y:0.08, h:0.14},
+      {c:0x5d6631, y:0.2, h:0.12},
+      {c:0x8a7a5a, y:0.3, h:0.1}
+    ];
+    layers.forEach(function(L){
+      var m = new THREE.Mesh(
+        new THREE.BoxGeometry(1.9, L.h, 0.8),
+        new THREE.MeshStandardMaterial({color:L.c, roughness:1})
+      );
+      m.position.set(0, L.y, 3.1); m.castShadow = true; bed.add(m);
+    });
+    groups.bed = bed; scene.add(bed);
+
+    var ptrs = {}, pinchD0 = 0, pinchR0 = 0;
+    canvas.addEventListener('pointerdown', function(e){
+      ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(ptrs);
+      if(ids.length >= 2){
+        var pa = ptrs[ids[0]], pb = ptrs[ids[1]];
+        pinchD0 = Math.max(24, Math.hypot(pa.x-pb.x, pa.y-pb.y));
+        pinchR0 = tRadius;
+        dragging = false;
+      } else {
+        dragging=true; lx=e.clientX; ly=e.clientY;
+      }
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    function ptrEnd(e){
+      delete ptrs[e.pointerId];
+      if(Object.keys(ptrs).length < 2) pinchD0 = 0;
+      if(Object.keys(ptrs).length === 0) dragging = false;
+    }
+    canvas.addEventListener('pointerup', ptrEnd);
+    canvas.addEventListener('pointercancel', ptrEnd);
+    window.addEventListener('pointermove', function(e){
+      if(ptrs[e.pointerId]) ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var kk = Object.keys(ptrs);
+      if(kk.length >= 2 && pinchD0 > 0){
+        var qa = ptrs[kk[0]], qb = ptrs[kk[1]];
+        var dd = Math.max(24, Math.hypot(qa.x-qb.x, qa.y-qb.y));
+        tRadius = clamp(pinchR0 * pinchD0 / dd, 3.2, 26);
+        lx=e.clientX; ly=e.clientY;
+        return;
+      }
+      if(!dragging) return;
+      var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+      tYaw -= dx*0.0055; tPitch = clamp(tPitch + dy*0.004, 0.14, 1.3);
+    });
+    window.addEventListener('pointerup', function(){ dragging=false; });
+    canvas.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var wd = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1));
+      wd = clamp(wd, -160, 160);
+      tRadius = clamp(tRadius * Math.exp(wd * 0.0016), 3.2, 26);
+    }, {passive:false});
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      tYaw=0.7; tPitch=0.42; applyPoseCam(false);
+    });
+
+    clock = new THREE.Clock();
+    if(!reduceMotion){ radius = tRadius + 3.5; }
+    updatePose();
+    animate();
+  }
+
+  var POSES = [
+    {good:1, bad:0, frame:0, ribs:0, cover:0, door:0, bed:0,
+     cam:{t:[0,0.5,0.3], r:6.6},
+     labels:[{p:[0,0.7,0], t:'High flat bench'},{p:[0,1.4,1.4], t:'Open sky — no dead limbs'},{p:[-1.9,0.5,1.6], t:'Water runs off, never pools'}],
+     badLabels:[{p:[0,0.4,0.4], t:'Water pools here', bad:1},{p:[1.8,3.2,-1.2], t:'Widowmaker — dead limbs', bad:1},{p:[-1.8,0.4,1.2], t:'Cold sink, damp, bugs', bad:1}]},
+    {good:1, bad:0, frame:1, ribs:0, cover:0, door:0, bed:0,
+     cam:{t:[0,0.8,0], r:6.0},
+     labels:[{p:[0,1.35,0], t:'Ridge ~1 m — hip to chest'},{p:[-1.8,1.0,0.4], t:'Stout lashed supports'},{p:[1.9,1.2,0], t:'Door end points downwind'}]},
+    {good:1, bad:0, frame:1, ribs:1, cover:0, door:0, bed:0,
+     cam:{t:[0,0.7,0], r:5.6},
+     labels:[{p:[0.3,1.0,0.9], t:'Ribs every ~20 cm'},{p:[-0.9,0.4,1.3], t:'Thick ends down'},{p:[1.5,1.0,-0.7], t:'Far end closed tight'}]},
+    {good:0, bad:0, frame:1, ribs:1, cover:1, door:0, bed:0,
+     cam:{t:[0,0.8,0], r:5.6},
+     labels:[{p:[0,1.2,0.7], t:'Slopes 45°+ shed rain'},{p:[-1.6,0.4,1.2], t:'Edges staked + tucked'},{p:[0.9,1.1,-0.7], t:'No sag pockets'}]},
+    {good:0, bad:0, frame:1, ribs:1, cover:1, door:1, bed:0,
+     cam:{t:[0.6,0.6,0.3], r:5.6},
+     labels:[{p:[1.95,0.6,0], t:'Crawl-size opening'},{p:[-2.6,1.9,2.2], t:'Wind passes by, not in'},{p:[0,0.35,0], t:'Far end fully closed'}]},
+    {good:0, bad:0, frame:1, ribs:1, cover:1, door:1, bed:1,
+     cam:{t:[0,0.5,1.2], r:6.4},
+     labels:[{p:[0,0.5,3.1], t:'10 cm+ dry debris under you'},{p:[0,0.9,3.1], t:'Build this stack inside'},{p:[1.2,0.3,3.1], t:'Ground steals most heat'}]}
+  ];
+
+  function setVis(obj, v){ if(obj) obj.visible = !!v; }
+  function applyPoseCam(snap){
+    var pz = POSES[step], c = pz.cam;
+    if(!c || !tTarget) return;
+    var narrow = viewport.clientWidth < viewport.clientHeight;
+    var rr = c.r * (narrow ? 1.32 : 1);
+    tTarget.set(c.t[0], c.t[1], c.t[2]);
+    tRadius = rr;
+    if(snap){ target.copy(tTarget); radius = rr + 2.5; }
+  }
+  function updatePose(){
+    if(!scene) return;
+    var pz = POSES[step];
+    applyPoseCam(!camInit); camInit = true;
+    var useBad = (step===0 && showBad);
+    setVis(groups.good, pz.good && !useBad);
+    setVis(groups.bad, useBad);
+    setVis(groups.frame, pz.frame); setVis(groups.ribs, pz.ribs);
+    setVis(groups.cover, pz.cover); setVis(groups.door, pz.door); setVis(groups.bed, pz.bed);
+    rebuildLabels();
+  }
+
+  function rebuildLabels(){
+    labelLayer.innerHTML = '';
+    activeLabels = [];
+    if(!labelsOn || !scene) return;
+    var pz = POSES[step];
+    var list = (step===0 && showBad && pz.badLabels) ? pz.badLabels : pz.labels;
+    list.slice(0,3).forEach(function(L){
+      var el = document.createElement('div');
+      el.className = 'tag' + (L.bad ? ' bad' : ''); el.textContent = L.t;
+      labelLayer.appendChild(el);
+      activeLabels.push({el:el, v:new THREE.Vector3(L.p[0], L.p[1], L.p[2])});
+    });
+  }
+
+  var projV = null;
+  function projectLabels(){
+    if(!activeLabels.length || !renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var placed = [];
+    activeLabels.forEach(function(L){
+      if(!projV) projV = new THREE.Vector3();
+      projV.copy(L.v).project(camera);
+      L._x = (projV.x*0.5+0.5)*w; L._y = (-projV.y*0.5+0.5)*h;
+      L._behind = projV.z > 1;
+      placed.push(L);
+    });
+    /* de-collide: sort top-to-bottom, enforce min vertical gap so pills never stack */
+    placed.sort(function(a,b){ return a._y - b._y; });
+    var GAP = 30;
+    for(var i=1;i<placed.length;i++){
+      if(placed[i]._y < placed[i-1]._y + GAP) placed[i]._y = placed[i-1]._y + GAP;
+    }
+    placed.forEach(function(L){
+      L.el.style.display = L._behind ? 'none' : 'block';
+      L.el.style.left = L._x+'px'; L.el.style.top = L._y+'px';
+    });
+  }
+
+  function sizeGL(){
+    if(!renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  if('ResizeObserver' in window){ try{ new ResizeObserver(sizeGL).observe(viewport); }catch(e){ window.addEventListener('resize', sizeGL); } }
+  else { window.addEventListener('resize', sizeGL); }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    if(document.hidden){ try{ clock.getDelta(); }catch(e){} return; }
+    var dt = Math.min(clock.getDelta(), 0.05);
+    if(rotateOn && !reduceMotion && !dragging){ tYaw += dt*0.1; }
+    yaw += (tYaw-yaw)*0.12; pitch += (tPitch-pitch)*0.12; radius += (tRadius-radius)*0.18;
+    if(tTarget) target.lerp(tTarget, 0.12);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    camera.position.set(target.x + radius*cp*Math.sin(yaw), target.y + radius*sp, target.z + radius*cp*Math.cos(yaw));
+    camera.lookAt(target);
+    renderer.render(scene, camera);
+    projectLabels();
+    if(first){ first=false; document.getElementById('loader').classList.add('done'); }
+  }
+
+  renderList(); renderLesson();
+  try{
+    document.getElementById('printAll').innerHTML = '<h3>All six steps — print reference</h3><ol>' + STEPS.map(function(s){
+      return '<li><b>'+esc(s.title)+'.</b> '+esc(s.sub)+' ' + s.how.map(function(h){ return esc(h); }).join(' ');
+    }).join('') + '</ol>';
+  }catch(e){}
+  if(typeof THREE !== 'undefined'){ try{ initGL(); }catch(e){ fail('3D diagram failed to start: '+e.message+'. The written guide above is complete without it.'); } }
+  else { try{ document.getElementById('loader').classList.add('done'); }catch(e){} }
+})();
+</script>
+</body>
+</html>

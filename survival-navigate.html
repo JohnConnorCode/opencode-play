@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0810">
+<meta name="description" content="Survival Field Series — 07 Navigate. A calm, step-by-step field manual with an annotated 3D diagram.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<meta property="og:title" content="Survival Field Series — 07 Navigate">
+<meta property="og:description" content="Find direction with no GPS and no compass. Six steps, annotated 3D diagram, printable checklist.">
+<meta property="og:type" content="article">
+<title>Survival Field Series — 07 Navigate</title>
+<style>
+  :root{
+    --accent:#b08ad9; --bg:#0a0810; --panel:#100d16; --card:#121019;
+    --line:rgba(255,255,255,.11); --text:#f0eaf6; --body:#d2c9de; --dim:#9a90a8;
+    --amber-bg:rgba(255,176,58,.09); --amber-line:rgba(255,176,58,.4);
+    --red-bg:rgba(255,90,70,.09); --red-line:rgba(255,90,70,.42);
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    color:var(--text);
+    font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+    background:radial-gradient(1000px 600px at 50% -80px,#1c1430 0%,var(--bg) 60%);
+    min-height:100dvh;
+  }
+  /* Only header is sticky. Only loader/err are fixed. Nothing else overlaps by construction. */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(10,8,16,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+  .brand h1{font-size:15px;letter-spacing:.14em;font-weight:800}
+  .brand h1 span{color:var(--accent)}
+  .brand p{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-top:2px}
+  nav.series{display:flex;gap:6px;flex-wrap:wrap}
+  nav.series a{
+    color:var(--dim);font-size:12px;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  nav.series a:hover{color:var(--text);border-color:var(--accent)}
+  nav.series a.active{color:#140f1e;background:var(--accent);border-color:var(--accent);font-weight:800}
+  main.wrap{display:block;padding-bottom:56px}
+  .lede{padding:26px 0 18px;max-width:72ch}
+  .lede .kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:800}
+  .lede h2{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.01em}
+  .lede p{color:var(--body);font-size:16.5px;max-width:68ch}
+  .safety-top{
+    margin:16px 0 0;padding:11px 14px;border-radius:12px;font-size:13.5px;
+    background:var(--red-bg);border:1px solid var(--red-line);color:#ffd9cd;max-width:72ch;
+  }
+  .layout{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:22px;
+    margin-top:20px;align-items:start;
+  }
+  /* Diagram */
+  .diagram{position:sticky;top:76px}
+  .viewport{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:radial-gradient(600px 380px at 50% 30%,#221b3a 0%,#100d1c 65%,#080610 100%);
+    height:66vh;min-height:420px;
+  }
+  .viewport canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .viewport canvas:active{cursor:grabbing}
+  .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .tag{
+    position:absolute;transform:translate(-50%,-130%);white-space:nowrap;
+    font-size:12px;font-weight:600;color:#efe8f8;background:rgba(10,7,16,.85);
+    border:1px solid rgba(176,138,217,.55);border-radius:999px;padding:4px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .tag::after{
+    content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;
+    background:rgba(176,138,217,.65);
+  }
+  .tag.bad{border-color:rgba(255,110,90,.6);color:#ffd9cd}
+  .tag.bad::after{background:rgba(255,110,90,.6)}
+  .viewbar{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;
+  }
+  .viewbar button,.stepnav button,.gb-toggle button{
+    border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;
+  }
+  .viewbar button:hover,.stepnav button:hover,.gb-toggle button:hover{border-color:var(--accent)}
+  .viewbar button.on{background:var(--accent);border-color:var(--accent);color:#140f1e;font-weight:800}
+  .viewbar .note{font-size:12px;color:var(--dim)}
+  .gb-toggle{display:none;gap:8px;margin-top:10px}
+  .gb-toggle.show{display:flex}
+  .gb-toggle button.on{border-color:var(--accent);background:rgba(176,138,217,.14)}
+  /* Lesson */
+  .lesson{min-width:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--accent);color:#0b0b0b}
+  .viewbar button,.stepnav button,.gb-toggle button{transition:border-color .18s,background .18s,transform .12s}
+  .viewbar button:active,.stepnav button:active,.gb-toggle button:active{transform:scale(.97)}
+  button:disabled{opacity:.38;cursor:default}
+  ol.steps{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  ol.steps li button{
+    width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    color:var(--text);cursor:pointer;min-height:56px;font-size:14.5px;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  ol.steps li button:hover{border-color:var(--accent)}
+  ol.steps li.current button{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 24px rgba(176,138,217,.12)}
+  ol.steps .n{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:13px;font-weight:800;border:1px solid var(--line);color:var(--dim);margin-top:1px;
+  }
+  ol.steps li.current .n{background:var(--accent);border-color:var(--accent);color:#140f1e}
+  ol.steps b{display:block;font-size:14.5px}
+  ol.steps small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+  .progress{height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;width:16.6%;background:var(--accent);border-radius:2px;transition:width .35s cubic-bezier(.2,0,0,1)}
+  article.card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+  }
+  article.card .kicker{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:800}
+  article.card h3{font-size:22px;margin:6px 0 8px;line-height:1.25}
+  article.card p{color:var(--body);font-size:15.5px}
+  article.card h4{font-size:12px;letter-spacing:.16em;color:var(--dim);margin:16px 0 8px}
+  article.card ol.how{margin-left:20px;color:var(--body);font-size:15px;display:flex;flex-direction:column;gap:6px}
+  article.card ul.look{margin:8px 0 0 18px;color:var(--body);font-size:14.5px;display:flex;flex-direction:column;gap:5px}
+  .mistake{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffe3b8}
+  .danger{margin-top:10px;background:var(--red-bg);border:1px solid var(--red-line);border-radius:12px;padding:10px 13px;font-size:14px;color:#ffd9cd}
+  .stepnav{display:flex;gap:8px;margin-top:16px}
+  .stepnav button{flex:1}
+  .stepnav #prevBtn{opacity:.85}
+  .checklist{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .chead h3{font-size:17px}
+  .chead .count{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .checklist p{font-size:13.5px;color:var(--dim);margin:6px 0 10px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:14.5px;color:var(--body);cursor:pointer}
+  .checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+  .mini{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:5px 10px;cursor:pointer;min-height:32px}
+  .mini:hover{color:var(--text);border-color:var(--accent)}
+  footer.page{margin-top:22px;color:var(--dim);font-size:13px;max-width:72ch}
+  footer.page a{color:var(--accent)}
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .pager a{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:rgba(255,255,255,.02);transition:border-color .18s}
+  .pager a:hover{border-color:var(--accent)}
+  .pager small{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim)}
+  .pager b{font-size:14px}
+  .print-all{display:none}
+  .figcap{position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.32) 100%)}
+  .tag{backdrop-filter:blur(6px)}
+  #loader{position:fixed;inset:0;z-index:60;background:#0a0810;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .4s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .bar{width:200px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #loader .bar i{display:block;height:100%;width:40%;background:var(--accent);animation:load 1.1s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+  #loader p{font-size:10px;letter-spacing:.4em;color:var(--dim)}
+  #err{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#2a0a12;border:1px solid #ff2d78;color:#ffd7e2;padding:11px 14px;border-radius:10px;font-size:13px}
+  @media(max-width:899px){
+    .layout{grid-template-columns:1fr}
+    .diagram{position:static}
+    .viewport{height:38vh;min-height:300px}
+    .lede{padding:20px 0 12px}
+    .wrap{padding:0 14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  @media print{
+    header.site,.diagram,.viewbar,.gb-toggle,.stepnav,.pager,.progress,.figcap,#loader{display:none}
+    body{background:#fff;color:#111}
+    article.card,.checklist{border:1px solid #999;background:#fff}
+    .print-all{display:block}
+    .print-all ol{margin:8px 0 0 20px;font-size:12px;color:#111}
+    .print-all li{margin-bottom:6px}
+    .print-all h3{font-size:15px;margin-bottom:4px}
+  }
+</style>
+<link rel="stylesheet" href="adventures.css">
+<script src="adventures.js" defer></script>
+<link rel="stylesheet" href="way-home.css">
+</head>
+<body data-adventure-page="survival-navigate">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+<div id="loader" role="status" aria-label="Loading"><div class="bar"><i></i></div><p>PREPARING FIELD GUIDE</p></div>
+
+<header class="site adventure-header"><div class="wrap hbar"><h1 class="adventure-sr-only">Survival field series</h1></div></header>
+
+<main class="wrap">
+  <section class="lede">
+    <div class="kicker">07 · NAVIGATE — DIRECTION WITH NO GPS</div>
+    <h2>Lost is a location. Wandering is the danger.</h2>
+    <p>Read top to bottom. Stop first, find one reliable direction by sun or stars, then move on purpose — short legs, counted paces, always able to reverse. Each step's diagram shows exactly what the text describes.</p>
+    <div class="safety-top"><strong>First:</strong> if you are truly lost, staying put beats walking in circles — most search grids start at your last known point. Move only with a direction and a turnaround plan.</div>
+  </section>
+
+  <div class="layout">
+    <section class="diagram" aria-label="Annotated 3D diagram">
+      <div class="viewport" id="viewport">
+        <div class="labels" id="labels"></div>
+        <div class="figcap" id="figcap"></div>
+      </div>
+      <div class="viewbar">
+        <button id="labelsBtn" class="on" aria-pressed="true">Labels on</button>
+        <button id="rotateBtn" class="on" aria-pressed="true">Rotate on</button>
+        <button id="resetBtn">Reset view</button>
+        <span class="note">Drag to look · scroll to zoom</span>
+      </div>
+      <div class="gb-toggle" id="gbToggle" role="group" aria-label="Compare stream-following versus moss-reading">
+        <button id="goodBtn" class="on">Good: follow water down</button>
+        <button id="badBtn">Bad: read the moss</button>
+      </div>
+    </section>
+
+    <section class="lesson" aria-label="Lesson">
+      <div class="progress" aria-hidden="true"><i id="progfill"></i></div>
+      <ol class="steps" id="stepList"></ol>
+      <article class="card" id="lesson" aria-live="polite"></article>
+      <div class="stepnav">
+        <button id="prevBtn">← Back</button>
+        <button id="nextBtn">Next step →</button>
+      </div>
+
+      <section class="checklist" aria-label="Field checklist">
+        <div class="chead"><h3>Field checklist</h3><span class="count" id="checkCount"></span></div>
+        <p>Tick each item when true on the ground, not on screen. <button class="mini" id="checkReset" type="button">Reset ticks</button></p>
+        <label><input type="checkbox" data-c="c0"> Stopped, calmed, and signaled before walking anywhere</label>
+        <label><input type="checkbox" data-c="c1"> East–west line set with two shadow marks, 15 min apart</label>
+        <label><input type="checkbox" data-c="c2"> Compass direction cross-checked two ways, written down</label>
+        <label><input type="checkbox" data-c="c3"> Night backup known: pointers to Polaris (or Southern Cross)</label>
+        <label><input type="checkbox" data-c="c4"> Route follows water downhill or a handrail — not moss</label>
+        <label><input type="checkbox" data-c="c5"> Paces counted, threes signaled, able to reverse course</label>
+      </section>
+
+      <footer class="page">
+        Principles, not certification — practice these on a familiar trail before you need them lost. Southern-hemisphere and polar notes differ; learn your region. Part of the <a href="survival.html">Survival Field Series</a>: <a href="survival.html">01 Fire</a> · <a href="survival-shelter.html">02 Shelter</a> · <a href="survival-water.html">03 Water</a> · <a href="survival-food.html">04 Food</a> · <a href="survival-tire.html">05 Tire</a> · <a href="survival-fracture.html">06 Fracture</a>.
+      </footer>
+      <nav class="pager" aria-label="More field guides">
+        <a href="survival-fracture.html"><small>06 ·</small><b>Fracture</b><br>Stabilize, don't set</a>
+        <a href="survival-knots.html"><small>NEXT GUIDE →</small><b>08 · Knots</b><br>Three knots and a safe split</a>
+      </nav>
+      <div class="print-all" id="printAll" aria-hidden="true"></div>
+    </section>
+  </div>
+</main>
+
+<div id="err"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var errBox = document.getElementById('err');
+  function fail(m){ errBox.style.display='block'; errBox.textContent=m; }
+  if (typeof THREE === 'undefined'){ fail('3D library failed to load. The written guide below still works — reconnect and reload for the diagram.'); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  var reduceMotion = false;
+  try{ reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  /* ---------- lesson content ---------- */
+  var STEPS = [
+    { title:'Stop before you walk',
+      sub:'Sit. Think. Observe. Plan. Signal.',
+      what:'Most lost people are found near where they were last seen — unless they walked away from it. Stop moving, calm down, and make yourself findable before you make yourself farther.',
+      how:['Sit down, drink water, eat something small.','Think: where was I last sure of my position? Retrace mentally.','Observe: sun position, wind, sounds of road or water, phone signal.','Plan + signal: whistle blasts, mirror flashes, bright markers — then decide.'],
+      look:['Pack down, you seated, signals out','A decision made sitting, not striding'],
+      mistake:'Walking faster the more lost you feel. Panic miles count double on the way back.',
+      safety:'If anyone knows your route and return time, staying put is the rescue plan working.' },
+    { title:'Set an east–west line with a stick',
+      sub:'Two shadow marks, 15 minutes apart.',
+      what:'A straight stick in flat ground turns the sun into a compass. Mark the shadow tip, wait, mark it again — the line between the marks runs east–west.',
+      how:['Push a straight stick upright in flat, open ground.','Mark the exact tip of its shadow with a pebble.','Wait at least 15 minutes — longer is more accurate.','Mark the new tip; draw the line. First mark is west, second is east.'],
+      look:['Upright stick, two pebbles, one straight connecting line','First pebble sitting west of the second'],
+      mistake:'Two rushed marks a minute apart. Short waits make crooked lines — give it time.',
+      safety:'Face the line: north is to your left when west is ahead... verify by the sun\u2019s arc, not memory.' },
+    { title:'Read an analog watch as backup',
+      sub:'Hour hand to the sun, halve the angle.',
+      what:'In the northern hemisphere, point the hour hand at the sun: halfway between it and 12 o\u2019clock is due south. A second method confirming the stick is worth more than either alone.',
+      how:['Hold the watch flat, hour hand pointing at the sun.','Find the midpoint between the hour hand and 12 — that line points south.','Morning: the midpoint sits clockwise from 12; afternoon, counter-clockwise.','Southern hemisphere: point 12 at the sun instead — the midpoint is north.'],
+      look:['Hour hand aimed at the sun disc','South arrow splitting the angle to 12'],
+      mistake:'Trusting one method on a cloudy-bright day. Hazy sun bends both tricks — cross-check.',
+      safety:'Near the equator or at high noon the sun is near-overhead and both methods weaken — wait an hour.' },
+    { title:'Keep a night backup: the pointers',
+      sub:'Dipper pointers, five hops to Polaris.',
+      what:'The two front stars of the Big Dipper\u2019s bowl point straight at Polaris, which sits within a degree of true north all night, every night.',
+      how:['Find the Big Dipper\u2019s bowl and its two outer lip stars.','Draw the line through them, extended about five times their gap.','The bright lone star you land on is Polaris.','Face it: you face true north. Pick a ground landmark on that line and walk it.'],
+      look:['Bowl, two pointer stars, a line extended five gaps','Lone bright Polaris at the end of the line'],
+      mistake:'Chasing the brightest star, which is usually Venus or Jupiter — planets wander, Polaris does not.',
+      safety:'Clouded out? Stop and shelter for the night; dawn gives you the sun methods back.' },
+    { title:'Walk water downhill, not moss uphill',
+      sub:'Streams join rivers join people.',
+      what:'Downhill water leads to valleys, valleys hold trails, trails reach roads. Follow the stream down — and ignore the moss, which grows on every damp side.',
+      how:['Find the nearest downhill flow, even a trickle, and follow it down.','Stay on one bank; cross only to avoid cliffs or thickets.','Use ridges and valleys as handrails that catch you if you drift.','Mark your path — broken twigs, stacked stones — so you can reverse it.'],
+      look:['Valley funneling a stream downward','Your marks trailing behind you'],
+      mistake:'Reading moss as a compass. Compare Good vs Bad in the diagram.',
+      safety:'Waterfalls and gorges kill followers — scout drops from the side before committing.' },
+    { title:'Count paces, signal in threes',
+      sub:'Short legs, turnaround points, stay found.',
+      what:'Move in short measured legs between landmarks, count your paces, and signal in threes — three blasts, three flashes, three piles. Three means help.',
+      how:['Count double-paces: roughly 60–70 per 100 m on flat ground.','Walk landmark to landmark, never into blank bush.','Signal in threes at every stop: whistle, mirror, rock piles.','Set a turnaround time and keep it — half your daylight to get back.'],
+      look:['Counted beads or tally for each hundred meters','Triples of signals at every rest stop'],
+      mistake:'One long hopeful march with no notes. If it fails, you cannot even retrace it.',
+      safety:'When energy or daylight halves, you turn around — summits and shortcuts can wait.' }
+  ];
+
+  /* ---------- step state (resume only, no scores) ---------- */
+  var step = 0, showBad = false, labelsOn = true, rotateOn = !reduceMotion;
+  try{ step = clamp(parseInt(localStorage.getItem('surv-navigate-step')||'0',10)||0, 0, STEPS.length-1); }catch(e){ step = 0; }
+  function persistStep(){ try{ localStorage.setItem('surv-navigate-step', String(step)); }catch(e){} }
+  try{
+    var saved = JSON.parse(localStorage.getItem('surv-navigate-check')||'[]')||[];
+    saved.forEach(function(k){ var el = document.querySelector('input[data-c="'+k+'"]'); if(el) el.checked = true; });
+  }catch(e){}
+  function updateCount(){
+    try{
+      var boxes = document.querySelectorAll('.checklist input');
+      var n = document.querySelectorAll('.checklist input:checked').length;
+      document.getElementById('checkCount').textContent = n + ' / ' + boxes.length;
+    }catch(e){}
+  }
+  document.querySelectorAll('.checklist input').forEach(function(el){
+    el.addEventListener('change', function(){
+      try{
+        var cur = [];
+        document.querySelectorAll('.checklist input:checked').forEach(function(x){ cur.push(x.getAttribute('data-c')); });
+        localStorage.setItem('surv-navigate-check', JSON.stringify(cur));
+      }catch(e){}
+      updateCount();
+    });
+  });
+  document.getElementById('checkReset').addEventListener('click', function(){
+    try{
+      document.querySelectorAll('.checklist input').forEach(function(x){ x.checked = false; });
+      localStorage.setItem('surv-navigate-check', JSON.stringify([]));
+    }catch(e){}
+    updateCount();
+  });
+  updateCount();
+
+  var stepList = document.getElementById('stepList');
+  var lesson = document.getElementById('lesson');
+  var gbToggle = document.getElementById('gbToggle');
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderList(){
+    stepList.innerHTML = '';
+    STEPS.forEach(function(s,i){
+      var li = document.createElement('li');
+      if(i===step) li.className='current';
+      var b = document.createElement('button');
+      b.setAttribute('aria-current', i===step ? 'step' : 'false');
+      b.innerHTML = '<span class="n">'+(i+1)+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.sub)+'</small></span>';
+      b.addEventListener('click', function(){ setStep(i); });
+      li.appendChild(b); stepList.appendChild(li);
+    });
+  }
+  function renderLesson(){
+    var s = STEPS[step];
+    lesson.innerHTML =
+      '<div class="kicker">STEP '+(step+1)+' OF 6</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.what)+'</p>'+
+      '<h4>HOW</h4><ol class="how">'+s.how.map(function(h){return '<li>'+esc(h)+'</li>';}).join('')+'</ol>'+
+      '<h4>WHAT GOOD LOOKS LIKE</h4><ul class="look">'+s.look.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>'+
+      '<div class="mistake"><strong>Common mistake.</strong> '+esc(s.mistake)+'</div>'+
+      '<div class="danger"><strong>Safety.</strong> '+esc(s.safety)+'</div>';
+    gbToggle.classList.toggle('show', step===4);
+    document.getElementById('prevBtn').disabled = (step===0);
+    document.getElementById('nextBtn').textContent = (step===STEPS.length-1) ? 'Back to top ↑' : 'Next step →';
+    document.getElementById('progfill').style.width = ((step+1)/STEPS.length*100)+'%';
+    document.getElementById('figcap').textContent = 'Fig. '+(step+1)+' — '+s.title;
+  }
+  function setStep(i){ step = clamp(i,0,STEPS.length-1); persistStep(); renderList(); renderLesson(); updatePose(); try{ history.replaceState(null,'','#step-'+(step+1)); }catch(e){} }
+
+  document.getElementById('prevBtn').addEventListener('click', function(){ setStep(step-1); scrollLessonTop(); });
+  window.addEventListener('keydown', function(e){
+    if(e.defaultPrevented) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if(e.key==='ArrowRight'){ setStep(Math.min(step+1,STEPS.length-1)); scrollLessonTop(); }
+    else if(e.key==='ArrowLeft'){ setStep(Math.max(step-1,0)); scrollLessonTop(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(step===STEPS.length-1){ setStep(0); } else { setStep(step+1); } scrollLessonTop();
+  });
+  function scrollLessonTop(){
+    try{
+      if(window.innerWidth < 900){ document.getElementById('lesson').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'}); }
+    }catch(e){}
+  }
+  document.getElementById('goodBtn').addEventListener('click', function(){ showBad=false; syncGB(); updatePose(); });
+  document.getElementById('badBtn').addEventListener('click', function(){ showBad=true; syncGB(); updatePose(); });
+  function syncGB(){
+    document.getElementById('goodBtn').classList.toggle('on', !showBad);
+    document.getElementById('badBtn').classList.toggle('on', showBad);
+  }
+  syncGB();
+  try{ var hm = location.hash.match(/#step-(\d)/); if(hm){ setStep(clamp(parseInt(hm[1],10)-1,0,STEPS.length-1)); } }catch(e){}
+
+  var labelsBtn = document.getElementById('labelsBtn');
+  var rotateBtn = document.getElementById('rotateBtn');
+  labelsBtn.classList.toggle('on', labelsOn);
+  rotateBtn.classList.toggle('on', rotateOn);
+  labelsBtn.setAttribute('aria-pressed', labelsOn ? 'true':'false');
+  rotateBtn.setAttribute('aria-pressed', rotateOn ? 'true':'false');
+  labelsBtn.addEventListener('click', function(){ labelsOn=!labelsOn; labelsBtn.classList.toggle('on',labelsOn); labelsBtn.setAttribute('aria-pressed',labelsOn?'true':'false'); document.getElementById('labels').style.display = labelsOn?'block':'none'; });
+  rotateBtn.addEventListener('click', function(){ rotateOn = reduceMotion ? false : !rotateOn; rotateBtn.classList.toggle('on',rotateOn); rotateBtn.setAttribute('aria-pressed',rotateOn?'true':'false'); });
+
+  /* ---------- 3D diagram: posed illustration, not a sim ---------- */
+  var viewport = document.getElementById('viewport');
+  var labelLayer = document.getElementById('labels');
+  var scene, camera, renderer, canvas;
+  var yaw=0.6, pitch=0.42, radius=7.0, tYaw=yaw, tPitch=pitch, tRadius=radius;
+  var target = null, tTarget = null, camInit = false;
+  var groups = {};
+  var clock = null, dragging=false, lx=0, ly=0, first=true;
+  var activeLabels = [];
+  var starTw = null;
+
+  function radialTex(inner){
+    var c=document.createElement('canvas'); c.width=c.height=128;
+    var x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,inner); g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g; x.fillRect(0,0,128,128);
+    return new THREE.CanvasTexture(c);
+  }
+  function V(x,y,z){ return new THREE.Vector3(x,y,z); }
+
+  function initGL(){
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c0a16);
+    scene.fog = new THREE.FogExp2(0x0c0a16, 0.022);
+    camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
+    target = new THREE.Vector3(0, 0.6, 0);
+    tTarget = new THREE.Vector3(0, 0.6, 0);
+    renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    viewport.insertBefore(renderer.domElement, labelLayer);
+    canvas = renderer.domElement;
+    canvas.setAttribute('aria-label','3D diagram of the current navigation step');
+    sizeGL();
+
+    scene.add(new THREE.AmbientLight(0x8f8fa5, 0.5));
+    scene.add(new THREE.HemisphereLight(0xd8d4f0, 0x121018, 0.42));
+    var sun = new THREE.DirectionalLight(0xffe8d0, 0.95);
+    sun.position.set(7,11,6); sun.castShadow = true;
+    sun.shadow.mapSize.width = 1024; sun.shadow.mapSize.height = 1024;
+    scene.add(sun);
+
+    var woodMat = new THREE.MeshStandardMaterial({color:0x54341c, roughness:.92});
+    var rockMat = new THREE.MeshStandardMaterial({color:0x5a5a61, roughness:.95});
+    var darkMetal = new THREE.MeshStandardMaterial({color:0x2e3238, roughness:.5, metalness:.6});
+
+    /* ground */
+    var ground = new THREE.Mesh(
+      new THREE.CircleGeometry(8.5, 64),
+      new THREE.MeshStandardMaterial({color:0x16121e, roughness:1})
+    );
+    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+    /* STOP kit: pack down, log seat, signals ready */
+    var stopk = new THREE.Group();
+    var pack = new THREE.Mesh(new THREE.BoxGeometry(0.7,0.9,0.45),
+      new THREE.MeshStandardMaterial({color:0x4a5a35, roughness:1}));
+    pack.position.set(-0.9, 0.45, 0); pack.castShadow = true; stopk.add(pack);
+    var roll = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.7,10),
+      new THREE.MeshStandardMaterial({color:0x8a7a5a, roughness:1}));
+    roll.rotation.z = Math.PI/2; roll.position.set(-0.9, 1.0, 0); roll.castShadow = true; stopk.add(roll);
+    var logseat = new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,1.6,10), woodMat);
+    logseat.rotation.z = Math.PI/2; logseat.position.set(0.7, 0.18, 0.3); logseat.castShadow = true; stopk.add(logseat);
+    var whistle = new THREE.Mesh(new THREE.TorusGeometry(0.09,0.045,8,14),
+      new THREE.MeshStandardMaterial({color:0xc23a2e, roughness:.6}));
+    whistle.rotation.x = Math.PI/2; whistle.position.set(0.2, 0.06, 1.1); stopk.add(whistle);
+    groups.stopk = stopk; scene.add(stopk);
+
+    /* shadow stick: upright stick, two pebbles, connecting line, low sun */
+    var stick = new THREE.Group();
+    var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.05,1.6,8), woodMat);
+    pole.position.set(0, 0.8, 0); pole.castShadow = true; stick.add(pole);
+    var pebMat = new THREE.MeshStandardMaterial({color:0xb8b0a0, roughness:.9});
+    var peb1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11), pebMat);
+    peb1.position.set(-0.85, 0.08, 0.45); peb1.castShadow = true; stick.add(peb1);
+    var peb2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11), pebMat);
+    peb2.position.set(0.15, 0.08, 0.75); peb2.castShadow = true; stick.add(peb2);
+    var ewline = new THREE.Mesh(new THREE.BoxGeometry(1.15,0.03,0.07),
+      new THREE.MeshBasicMaterial({color:0xb08ad9}));
+    ewline.position.set(-0.35, 0.03, 0.6); ewline.rotation.y = -0.28; stick.add(ewline);
+    var sunball = new THREE.Mesh(new THREE.SphereGeometry(0.3,14,12),
+      new THREE.MeshBasicMaterial({color:0xffd98a}));
+    sunball.position.set(-3.2, 1.1, -1.2); stick.add(sunball);
+    var sunglow = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,200,110,0.9)'), transparent:true, opacity:.7, blending:THREE.AdditiveBlending, depthWrite:false}));
+    sunglow.scale.set(1.8,1.8,1); sunglow.position.copy(sunball.position); stick.add(sunglow);
+    groups.stick = stick; scene.add(stick);
+
+    /* watch method: giant face, hour hand to sun, south arrow */
+    var watch = new THREE.Group();
+    var face = new THREE.Mesh(new THREE.CylinderGeometry(0.95,0.95,0.12,28),
+      new THREE.MeshStandardMaterial({color:0xe4ded2, roughness:.6}));
+    face.rotation.x = Math.PI/2 - 0.35; face.position.set(0, 0.85, 0); face.castShadow = true; watch.add(face);
+    var hourH = new THREE.Mesh(new THREE.BoxGeometry(0.09,0.55,0.05),
+      new THREE.MeshStandardMaterial({color:0x222222, roughness:.6}));
+    hourH.position.set(-0.28, 1.05, 0.28); hourH.rotation.z = 0.6; hourH.rotation.x = -0.35; watch.add(hourH);
+    var minH = new THREE.Mesh(new THREE.BoxGeometry(0.06,0.8,0.05),
+      new THREE.MeshStandardMaterial({color:0x555555, roughness:.6}));
+    minH.position.set(0.25, 1.0, 0.3); minH.rotation.z = -0.9; minH.rotation.x = -0.35; watch.add(minH);
+    var sundot = new THREE.Mesh(new THREE.SphereGeometry(0.12,10,10),
+      new THREE.MeshBasicMaterial({color:0xffc85a}));
+    sundot.position.set(-0.85, 1.35, 0.35); watch.add(sundot);
+    var sArrow = new THREE.Group();
+    var shaft = new THREE.Mesh(new THREE.BoxGeometry(0.07,0.7,0.05),
+      new THREE.MeshBasicMaterial({color:0xb08ad9}));
+    sArrow.add(shaft);
+    var ahead = new THREE.Mesh(new THREE.ConeGeometry(0.12,0.25,10),
+      new THREE.MeshBasicMaterial({color:0xb08ad9}));
+    ahead.position.y = -0.45; ahead.rotation.x = Math.PI; sArrow.add(ahead);
+    sArrow.position.set(0.45, 0.75, 0.55); sArrow.rotation.z = 0.25;
+    watch.add(sArrow);
+    groups.watch = watch; scene.add(watch);
+
+    /* night sky: dark panel, dipper, pointer line, Polaris */
+    var stars = new THREE.Group();
+    var sky = new THREE.Mesh(new THREE.PlaneGeometry(7.5,4.6),
+      new THREE.MeshStandardMaterial({color:0x05060f, roughness:1}));
+    sky.position.set(0, 2.0, -1.6); stars.add(sky);
+    var starMat = new THREE.MeshBasicMaterial({color:0xe8ecff});
+    var dipper = [[-2.2,2.6],[-1.5,2.75],[-0.8,2.6],[-0.3,2.1],[0.4,2.0],[0.9,2.5],[0.5,2.95]];
+    dipper.forEach(function(p){
+      var s = new THREE.Mesh(new THREE.SphereGeometry(0.095,8,8), starMat);
+      s.position.set(p[0], p[1], -1.55); stars.add(s);
+    });
+    var polaris = new THREE.Mesh(new THREE.SphereGeometry(0.16,10,10),
+      new THREE.MeshBasicMaterial({color:0xfff2c8}));
+    polaris.position.set(1.9, 3.3, -1.55); stars.add(polaris);
+    var pglow = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,242,200,0.95)'), transparent:true, opacity:.8, blending:THREE.AdditiveBlending, depthWrite:false}));
+    pglow.scale.set(1.3,1.3,1); pglow.position.copy(polaris.position); stars.add(pglow);
+    var pline = new THREE.Mesh(new THREE.BoxGeometry(2.6,0.045,0.045),
+      new THREE.MeshBasicMaterial({color:0xb08ad9}));
+    pline.position.set(0.75, 2.95, -1.55); pline.rotation.z = 0.42; stars.add(pline);
+    var horizon = new THREE.Mesh(new THREE.BoxGeometry(7.5,0.06,0.06),
+      new THREE.MeshStandardMaterial({color:0x2c3440, roughness:1}));
+    horizon.position.set(0, 0.35, -1.55); stars.add(horizon);
+    groups.stars = stars; scene.add(stars);
+    starTw = pglow;
+
+    /* valley that funnels water downhill */
+    var valley = new THREE.Group();
+    var slopeMat = new THREE.MeshStandardMaterial({color:0x232a20, roughness:1, side:THREE.DoubleSide});
+    var sL = new THREE.Mesh(new THREE.PlaneGeometry(4.5,3.2), slopeMat);
+    sL.rotation.x = -Math.PI/2 + 0.5; sL.position.set(-1.2, 0.55, 0); sL.receiveShadow = true; valley.add(sL);
+    var sR = new THREE.Mesh(new THREE.PlaneGeometry(4.5,3.2), slopeMat);
+    sR.rotation.x = -Math.PI/2 - 0.5; sR.position.set(1.2, 0.55, 0); sR.receiveShadow = true; valley.add(sR);
+    var stream = new THREE.Mesh(new THREE.PlaneGeometry(0.7,4.6),
+      new THREE.MeshStandardMaterial({color:0x3f8fb8, roughness:.25}));
+    stream.rotation.x = -Math.PI/2; stream.position.set(0, 0.06, 0.2); valley.add(stream);
+    var dArrow = new THREE.Group();
+    var dshaft = new THREE.Mesh(new THREE.BoxGeometry(0.08,0.08,0.9),
+      new THREE.MeshBasicMaterial({color:0xb08ad9}));
+    dArrow.add(dshaft);
+    var dhead = new THREE.Mesh(new THREE.ConeGeometry(0.14,0.3,10),
+      new THREE.MeshBasicMaterial({color:0xb08ad9}));
+    dhead.rotation.x = Math.PI/2; dhead.position.z = 0.55; dArrow.add(dhead);
+    dArrow.position.set(0, 0.35, 0.6); valley.add(dArrow);
+    groups.valley = valley; scene.add(valley);
+
+    /* bad: mossy trunk, moss on every side */
+    var moss = new THREE.Group();
+    var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.34,2.6,10), woodMat);
+    trunk.position.set(0, 1.3, 0); trunk.castShadow = true; moss.add(trunk);
+    var mossMat = new THREE.MeshStandardMaterial({color:0x4a7a35, roughness:1});
+    for(var mi=0; mi<7; mi++){
+      var blob = new THREE.Mesh(new THREE.SphereGeometry(0.13+Math.random()*0.06,8,6), mossMat);
+      var ma = mi/7*Math.PI*2;
+      blob.scale.set(1, 1.4, 0.55);
+      blob.position.set(Math.cos(ma)*0.3, 0.5+(mi%3)*0.55, Math.sin(ma)*0.3);
+      blob.rotation.y = -ma;
+      moss.add(blob);
+    }
+    var mx1 = new THREE.Mesh(new THREE.BoxGeometry(1.3,0.1,0.06), new THREE.MeshBasicMaterial({color:0xe05a4a}));
+    var mx2 = mx1.clone();
+    mx1.rotation.z = 0.5; mx2.rotation.z = -0.5;
+    mx1.position.set(0, 1.5, 0.35); mx2.position.set(0, 1.5, 0.35);
+    moss.add(mx1); moss.add(mx2);
+    moss.visible = false; scene.add(moss);
+    groups.moss = moss;
+
+    /* pace beads + signal triples */
+    var pace = new THREE.Group();
+    for(var pi2=0; pi2<9; pi2++){
+      var bead = new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),
+        new THREE.MeshStandardMaterial({color:0xb08ad9, roughness:.6}));
+      bead.position.set(-1.6+pi2*0.28, 0.07+Math.sin(pi2*0.7)*0.03, 0.9);
+      bead.castShadow = true; pace.add(bead);
+    }
+    for(var ci=0; ci<3; ci++){
+      for(var cj=0; cj<3; cj++){
+        var cairn = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12), rockMat);
+        cairn.position.set(0.9+ci*0.75, 0.1, -0.9+cj*0.22);
+        cairn.castShadow = true; pace.add(cairn);
+      }
+    }
+    var mir = new THREE.Mesh(new THREE.PlaneGeometry(0.45,0.45),
+      new THREE.MeshStandardMaterial({color:0xdfe8ee, roughness:.1, metalness:.9, side:THREE.DoubleSide}));
+    mir.position.set(-1.2, 0.5, -0.8); mir.rotation.x = -0.4; mir.rotation.y = 0.4; pace.add(mir);
+    var mglint = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex('rgba(255,255,255,0.95)'), transparent:true, opacity:.55, blending:THREE.AdditiveBlending, depthWrite:false}));
+    mglint.scale.set(0.8,0.8,1); mglint.position.set(-1.2, 0.5, -0.72); pace.add(mglint);
+    groups.pace = pace; scene.add(pace);
+
+    var ptrs = {}, pinchD0 = 0, pinchR0 = 0;
+    canvas.addEventListener('pointerdown', function(e){
+      ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ids = Object.keys(ptrs);
+      if(ids.length >= 2){
+        var pa = ptrs[ids[0]], pb = ptrs[ids[1]];
+        pinchD0 = Math.max(24, Math.hypot(pa.x-pb.x, pa.y-pb.y));
+        pinchR0 = tRadius;
+        dragging = false;
+      } else {
+        dragging=true; lx=e.clientX; ly=e.clientY;
+      }
+      try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    function ptrEnd(e){
+      delete ptrs[e.pointerId];
+      if(Object.keys(ptrs).length < 2) pinchD0 = 0;
+      if(Object.keys(ptrs).length === 0) dragging = false;
+    }
+    canvas.addEventListener('pointerup', ptrEnd);
+    canvas.addEventListener('pointercancel', ptrEnd);
+    window.addEventListener('pointermove', function(e){
+      if(ptrs[e.pointerId]) ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var kk = Object.keys(ptrs);
+      if(kk.length >= 2 && pinchD0 > 0){
+        var qa = ptrs[kk[0]], qb = ptrs[kk[1]];
+        var dd = Math.max(24, Math.hypot(qa.x-qb.x, qa.y-qb.y));
+        tRadius = clamp(pinchR0 * pinchD0 / dd, 3.2, 26);
+        lx=e.clientX; ly=e.clientY;
+        return;
+      }
+      if(!dragging) return;
+      var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+      tYaw -= dx*0.0055; tPitch = clamp(tPitch + dy*0.004, 0.14, 1.3);
+    });
+    window.addEventListener('pointerup', function(){ dragging=false; });
+    canvas.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var wd = e.deltaY * (e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1));
+      wd = clamp(wd, -160, 160);
+      tRadius = clamp(tRadius * Math.exp(wd * 0.0016), 3.2, 26);
+    }, {passive:false});
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      tYaw=0.6; tPitch=0.42; applyPoseCam(false);
+    });
+
+    clock = new THREE.Clock();
+    if(!reduceMotion){ radius = tRadius + 3.5; }
+    updatePose();
+    animate();
+  }
+
+  var POSES = [
+    {stopk:1, stick:0, watch:0, stars:0, valley:0, moss:0, pace:0,
+     cam:{t:[0,0.5,0.2], r:5.2},
+     labels:[{p:[-0.9,1.3,0], t:'Sit down first'},{p:[0.7,0.5,0.3], t:'Think + Observe + Plan'},{p:[0.2,0.3,1.1], t:'Signal before walking'}]},
+    {stopk:0, stick:1, watch:0, stars:0, valley:0, moss:0, pace:0,
+     cam:{t:[-0.2,0.4,0.4], r:4.8},
+     labels:[{p:[-0.85,0.35,0.45], t:'Mark the shadow tip'},{p:[0.15,0.35,0.75], t:'15 min later, mark again'},{p:[-0.35,0.25,0.6], t:'First mark = west'}]},
+    {stopk:0, stick:0, watch:1, stars:0, valley:0, moss:0, pace:0,
+     cam:{t:[0,0.9,0.1], r:5.0},
+     labels:[{p:[-0.85,1.55,0.35], t:'Hour hand to the sun'},{p:[0.45,1.15,0.55], t:'Halve the angle = south'},{p:[0,1.3,0], t:'Cross-check the stick'}]},
+    {stopk:0, stick:0, watch:0, stars:1, valley:0, moss:0, pace:0,
+     cam:{t:[0.2,2.2,-1.2], r:7.0},
+     labels:[{p:[-1.35,2.95,-1.55], t:'Two pointer stars'},{p:[1.9,3.55,-1.55], t:'Five hops to Polaris'},{p:[0.4,2.3,-1.55], t:'Polaris = true north'}]},
+    {stopk:0, stick:0, watch:0, stars:0, valley:1, moss:0, pace:0,
+     cam:{t:[0,0.6,0.2], r:5.6},
+     labels:[{p:[0,0.5,1.4], t:'Water runs to people'},{p:[0,0.6,0.6], t:'Walk it downhill'},{p:[-1.2,1.1,0], t:'Ridges catch drift'}],
+     badLabels:[{p:[0,1.8,0.35], t:'Moss grows all around', bad:1},{p:[0,1.0,0.4], t:'Damp, not north', bad:1},{p:[0,0.5,1.2], t:'Trust the stream'}]},
+    {stopk:0, stick:0, watch:0, stars:0, valley:0, moss:0, pace:1,
+     cam:{t:[0,0.4,0], r:5.8},
+     labels:[{p:[-0.6,0.35,0.9], t:'Count every 100 m'},{p:[1.65,0.5,-0.7], t:'Three of anything = HELP'},{p:[-1.2,0.75,-0.8], t:'Stay put and be seen'}]}
+  ];
+
+  function setVis(obj, v){ if(obj) obj.visible = !!v; }
+  function applyPoseCam(snap){
+    var pz = POSES[step], c = pz.cam;
+    if(!c || !tTarget) return;
+    var narrow = viewport.clientWidth < viewport.clientHeight;
+    var rr = c.r * (narrow ? 1.32 : 1);
+    tTarget.set(c.t[0], c.t[1], c.t[2]);
+    tRadius = rr;
+    if(snap){ target.copy(tTarget); radius = rr + 2.5; }
+  }
+  function updatePose(){
+    if(!scene) return;
+    var pz = POSES[step];
+    applyPoseCam(!camInit); camInit = true;
+    var useBad = (step===4 && showBad);
+    setVis(groups.stopk, pz.stopk); setVis(groups.stick, pz.stick);
+    setVis(groups.watch, pz.watch); setVis(groups.stars, pz.stars);
+    setVis(groups.valley, pz.valley && !useBad); setVis(groups.moss, useBad);
+    setVis(groups.pace, pz.pace);
+    rebuildLabels();
+  }
+
+  function rebuildLabels(){
+    labelLayer.innerHTML = '';
+    activeLabels = [];
+    if(!labelsOn || !scene) return;
+    var pz = POSES[step];
+    var list = (step===4 && showBad && pz.badLabels) ? pz.badLabels : pz.labels;
+    list.slice(0,3).forEach(function(L){
+      var el = document.createElement('div');
+      el.className = 'tag' + (L.bad ? ' bad' : ''); el.textContent = L.t;
+      labelLayer.appendChild(el);
+      activeLabels.push({el:el, v:new THREE.Vector3(L.p[0], L.p[1], L.p[2])});
+    });
+  }
+
+  var projV = null;
+  function projectLabels(){
+    if(!activeLabels.length || !renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var placed = [];
+    activeLabels.forEach(function(L){
+      if(!projV) projV = new THREE.Vector3();
+      projV.copy(L.v).project(camera);
+      L._x = (projV.x*0.5+0.5)*w; L._y = (-projV.y*0.5+0.5)*h;
+      L._behind = projV.z > 1;
+      placed.push(L);
+    });
+    /* de-collide: sort top-to-bottom, enforce min vertical gap so pills never stack */
+    placed.sort(function(a,b){ return a._y - b._y; });
+    var GAP = 30;
+    for(var i=1;i<placed.length;i++){
+      if(placed[i]._y < placed[i-1]._y + GAP) placed[i]._y = placed[i-1]._y + GAP;
+    }
+    placed.forEach(function(L){
+      L.el.style.display = L._behind ? 'none' : 'block';
+      L.el.style.left = L._x+'px'; L.el.style.top = L._y+'px';
+    });
+  }
+
+  function sizeGL(){
+    if(!renderer) return;
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  if('ResizeObserver' in window){ try{ new ResizeObserver(sizeGL).observe(viewport); }catch(e){ window.addEventListener('resize', sizeGL); } }
+  else { window.addEventListener('resize', sizeGL); }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!renderer) return;
+    if(document.hidden){ try{ clock.getDelta(); }catch(e){} return; }
+    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    if(rotateOn && !reduceMotion && !dragging){ tYaw += dt*0.1; }
+    yaw += (tYaw-yaw)*0.12; pitch += (tPitch-pitch)*0.12; radius += (tRadius-radius)*0.18;
+    if(tTarget) target.lerp(tTarget, 0.12);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    camera.position.set(target.x + radius*cp*Math.sin(yaw), target.y + radius*sp, target.z + radius*cp*Math.cos(yaw));
+    camera.lookAt(target);
+    if(starTw && groups.stars.visible && !reduceMotion){
+      starTw.material.opacity = 0.6 + Math.sin(t*2.2)*0.25;
+    }
+    renderer.render(scene, camera);
+    projectLabels();
+    if(first){ first=false; document.getElementById('loader').classList.add('done'); }
+  }
+
+  renderList(); renderLesson();
+  try{
+    document.getElementById('printAll').innerHTML = '<h3>All six steps — print reference</h3><ol>' + STEPS.map(function(s){
+      return '<li><b>'+esc(s.title)+'.</b> '+esc(s.sub)+' ' + s.how.map(function(h){ return esc(h); }).join(' ');
+    }).join('') + '</ol>';
+  }catch(e){}
+  if(typeof THREE !== 'undefined'){ try{ initGL(); }catch(e){ fail('3D diagram failed to start: '+e.message+'. The written guide above is complete without it.'); } }
+  else { try{ document.getElementById('loader').classList.add('done'); }catch(e){} }
+})();
+</script>
+</body>
+</html>

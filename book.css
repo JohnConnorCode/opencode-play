@@ -1,0 +1,52 @@
+/* The first book. Lies over lesson.css, which it shares. --tray: the strip for the answers, and for the line once the page is turned (book.js). */
+#book { position: fixed; inset: 0; perspective: 2400px; perspective-origin: 30% 40%; pointer-events: none; overflow: hidden; }
+#page { position: absolute; top: calc(max(12px, env(safe-area-inset-top)) + 70px); bottom: calc(var(--tray) + 8px); left: max(14px, (100vw - 1080px) / 2); right: max(14px, (100vw - 1080px) / 2); border-radius: 10px 26px 26px 10px; background: linear-gradient(90deg, #d9c49e 0, #efe2c6 26px, #fffaf0 74px, #fffaf0 92%, #f7eedb); box-shadow: 6px 8px 0 -1px #efe3cb, 12px 16px 0 -2px #dcc9a4, 0 26px 50px #7a4b1a40; transform-origin: left center; transition: transform 1s cubic-bezier(.45, .05, .3, 1), opacity .25s .8s; pointer-events: auto; touch-action: none; }
+#page.turned { transform: rotateY(-172deg); opacity: 0; pointer-events: none; }
+#page.fresh { animation: fresh .55s var(--ease) backwards; }
+@keyframes fresh { from { transform: translateX(110vw) rotate(2deg); } }
+#cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; width: 100%; padding: 4%; border-radius: inherit; background: linear-gradient(90deg, #1f5b56 0, #2f7f79 30px, #37938c); box-shadow: inset 0 0 0 10px #ffc93c26; }
+#cover img { display: block; width: min(52vw, 40vh, 400px); aspect-ratio: 1; border-radius: 50%; border: 10px solid var(--gold); object-fit: cover; }
+/* The line stands on the page, and goes down below the picture when the page is turned. */
+#line { position: fixed; z-index: 2; left: max(40px, (100vw - 980px) / 2); right: max(22px, (100vw - 1040px) / 2); top: calc(76px + (var(--h) - 84px - var(--tray)) / 2); translate: 0 -50%; display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .3em; font-size: min(14vw, 17vh, 134px); line-height: 1.25; touch-action: none; transition: top .8s var(--ease), font-size .8s var(--ease); }
+#line button { position: relative; padding: 0 .04em .12em; background: none; touch-action: none; transition: transform .18s; animation: rise-in .4s var(--ease) backwards; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(24px); } }
+#line b { color: var(--red); transition: text-shadow .15s; }
+#line b.v { color: var(--blue); }
+#line i { font-style: normal; color: var(--ink); }
+/* Below each word a dot shows where to go next; a word he went over is underlined. */
+#line button::after { content: ""; position: absolute; left: 50%; bottom: 0; width: .16em; height: .16em; margin-left: -.08em; border-radius: 1em; background: #dcc49c; transition: left .25s, width .25s, margin .25s, background .25s; }
+#line .next::after { background: var(--gold); box-shadow: 0 0 0 .05em #ffc93c55; animation: beat 1.2s infinite alternate; }
+@keyframes beat { to { transform: scale(1.35); } }
+#line .read::after { left: 4%; width: 92%; margin: 0; background: var(--gold); }
+#line .hop { transform: translateY(-.14em); }
+#line .now { transform: scale(1.1); }
+#line b.lit { text-shadow: 0 0 .12em #ffc93c, 0 0 .3em #ffc93c; }
+#line .turn { flex-basis: 100%; }
+.open #line .turn { display: none; }
+.open #line { top: calc(var(--h) - var(--tray) / 2 - 4px); font-size: min(9.4vw, 13vh, 84px); }
+.open #line button::after { opacity: 0; }
+#next, #next.on { left: auto; right: max(14px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); bottom: auto; width: 84px; height: 84px; margin: 0; }
+#next svg { width: 46px; }
+/* The missions: a strip of paper with the line above, and below it he does what it says. */
+.strip #page { bottom: auto; height: var(--strip); }
+.do #line { top: calc(82px + var(--strip) / 2); font-size: min(8.6vw, calc(var(--strip) * .62), 84px); }
+.do #line .turn { display: none; }
+@media (max-width: 699px) { .do #line { font-size: min(12vw, calc(var(--strip) * .36)); line-height: 1.2; } .do #line .turn { display: block; } }
+/* At the end: his five lines, in print. */
+.done #line, .done #page { display: none; }
+#cards.end { flex-wrap: wrap; gap: 10px 14px; }
+#cards.end .word { min-width: 0; height: auto; padding: 4px 20px 12px; border-radius: 20px; font-size: min(6vw, 4.6vh, 40px); box-shadow: 0 5px 0 #dcc49c; }
+#cards.end .word i { font-style: normal; }
+@media (max-width: 500px) { #cards.end { gap: 9px; } #cards.end .word { padding: 2px 14px 8px; } }
+@media (max-width: 400px) { #next, #next.on { width: 66px; height: 66px; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  #page { top: 66px; bottom: 26px; left: 14px; right: 25vw; }
+  #line { left: 34px; right: 27vw; top: calc(var(--h) / 2 + 18px); font-size: min(9.4vw, 25vh); }
+  .open #line { left: 14px; right: 14px; top: calc(var(--h) - 54px); font-size: 13vh; }
+  #next:not(.on), #next.on { left: auto; right: max(14px, env(safe-area-inset-right)); top: 12px; bottom: auto; width: 70px; height: 70px; }
+  #cards.end { inset: 92px max(14px, env(safe-area-inset-right)) 8px auto; gap: 6px; flex-wrap: nowrap; align-items: stretch; }
+  #cards.end .word { height: auto; min-width: 0; font-size: 6.6vh; padding: 1px 14px 6px; border-radius: 14px; }
+  .strip #page { top: 58px; bottom: auto; right: 14px; }
+  .do #line { top: calc(58px + var(--strip) / 2); right: 14px; font-size: min(7vw, calc(var(--strip) * .7)); }
+  .do #line .turn { display: none; }
+}

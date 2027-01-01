@@ -1,0 +1,131 @@
+{
+  "model": "Kokoro-82M v1.0",
+  "engine": "kokoro-onnx 0.6.1",
+  "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "packs": [
+    {
+      "id": "ramps-warm",
+      "label": "Warm",
+      "voice": "af_heart"
+    },
+    {
+      "id": "ramps-bright",
+      "label": "Bright",
+      "voice": "af_bella"
+    }
+  ],
+  "clips": {
+    "both balls are the same only the ramp heights change which ball reaches the line first make a prediction then roll both balls": {
+      "ramps-warm": {
+        "text": "Both balls are the same. Only the ramp heights change. Which ball reaches the line first? Make a prediction, then roll both balls.",
+        "phonemes": "bˈoʊθ bˈɔːlz ɑːɹ ðə sˈeɪm. ˈoʊnli ðə ɹˈæmp hˈaɪts tʃˈeɪndʒ. wˌɪtʃ bˈɔːl ɹˈiːtʃᵻz ðə lˈaɪn fˈɜːst? mˌeɪk ɐ pɹɪdˈɪkʃən, ðˈɛn ɹˈoʊl bˈoʊθ bˈɔːlz.",
+        "seconds": 8.499,
+        "bytes": 68544,
+        "sha256": "fcb33ebe68bdd819ee6f2ef76833562246efb1e87b4976c7ae3beedb369166b4"
+      },
+      "ramps-bright": {
+        "text": "Both balls are the same. Only the ramp heights change. Which ball reaches the line first? Make a prediction, then roll both balls.",
+        "phonemes": "bˈoʊθ bˈɔːlz ɑːɹ ðə sˈeɪm. ˈoʊnli ðə ɹˈæmp hˈaɪts tʃˈeɪndʒ. wˌɪtʃ bˈɔːl ɹˈiːtʃᵻz ðə lˈaɪn fˈɜːst? mˌeɪk ɐ pɹɪdˈɪkʃən, ðˈɛn ɹˈoʊl bˈoʊθ bˈɔːlz.",
+        "seconds": 8.893,
+        "bytes": 71616,
+        "sha256": "c019be0dab4b61569ab23cc164d55fedda7dcfaf99347dc2d8d1bb294b92bbea"
+      }
+    },
+    "both ramps start at the same height one can be wood and one can be felt which ball reaches the line first make a prediction then roll both balls": {
+      "ramps-warm": {
+        "text": "Both ramps start at the same height. One can be wood and one can be felt. Which ball reaches the line first? Make a prediction, then roll both balls.",
+        "phonemes": "bˈoʊθ ɹˈæmps stˈɑːɹt æt ðə sˈeɪm hˈaɪt. wˈʌn kæn biː wˈʊd ænd wˈʌn kæn biː fˈɛlt. wˌɪtʃ bˈɔːl ɹˈiːtʃᵻz ðə lˈaɪn fˈɜːst? mˌeɪk ɐ pɹɪdˈɪkʃən, ðˈɛn ɹˈoʊl bˈoʊθ bˈɔːlz.",
+        "seconds": 9.81,
+        "bytes": 78912,
+        "sha256": "d7bceb95fa0ee4e1cd84475b935f5c8365e8761cf64469a4abb05897fbcda7ca"
+      },
+      "ramps-bright": {
+        "text": "Both ramps start at the same height. One can be wood and one can be felt. Which ball reaches the line first? Make a prediction, then roll both balls.",
+        "phonemes": "bˈoʊθ ɹˈæmps stˈɑːɹt æt ðə sˈeɪm hˈaɪt. wˈʌn kæn biː wˈʊd ænd wˈʌn kæn biː fˈɛlt. wˌɪtʃ bˈɔːl ɹˈiːtʃᵻz ðə lˈaɪn fˈɜːst? mˌeɪk ɐ pɹɪdˈɪkʃən, ðˈɛn ɹˈoʊl bˈoʊθ bˈɔːlz.",
+        "seconds": 10.21,
+        "bytes": 82176,
+        "sha256": "21c943ad78b07a28bddc16d2cee65af2e0750e770aaf80ccda8060da3c550b53"
+      }
+    },
+    "blue reached the line first blue started higher gravity pulled both balls down their ramps": {
+      "ramps-warm": {
+        "text": "Blue reached the line first. Blue started higher. Gravity pulled both balls down their ramps.",
+        "phonemes": "blˈuː ɹˈiːtʃt ðə lˈaɪn fˈɜːst. blˈuː stˈɑːɹɾᵻd hˈaɪɚ. ɡɹˈævᵻɾi pˈʊld bˈoʊθ bˈɔːlz dˌaʊn ðɛɹ ɹˈæmps.",
+        "seconds": 5.832,
+        "bytes": 47040,
+        "sha256": "667b2f4611023d5993e3292e8e6a0477a8c4e80706413c1f907818c0d782a2f5"
+      },
+      "ramps-bright": {
+        "text": "Blue reached the line first. Blue started higher. Gravity pulled both balls down their ramps.",
+        "phonemes": "blˈuː ɹˈiːtʃt ðə lˈaɪn fˈɜːst. blˈuː stˈɑːɹɾᵻd hˈaɪɚ. ɡɹˈævᵻɾi pˈʊld bˈoʊθ bˈɔːlz dˌaʊn ðɛɹ ɹˈæmps.",
+        "seconds": 6.162,
+        "bytes": 49728,
+        "sha256": "096e6f7eb8aa1be9af7c1a4575e3d55db51e3e7911e8498906b6dd49800d226a"
+      }
+    },
+    "orange reached the line first orange started higher gravity pulled both balls down their ramps": {
+      "ramps-warm": {
+        "text": "Orange reached the line first. Orange started higher. Gravity pulled both balls down their ramps.",
+        "phonemes": "ˈɔɹɪndʒ ɹˈiːtʃt ðə lˈaɪn fˈɜːst. ˈɔɹɪndʒ stˈɑːɹɾᵻd hˈaɪɚ. ɡɹˈævᵻɾi pˈʊld bˈoʊθ bˈɔːlz dˌaʊn ðɛɹ ɹˈæmps.",
+        "seconds": 6.259,
+        "bytes": 50496,
+        "sha256": "bd9e18e5993a33d75aeef4e2c9a177265202af3e9ce9bcec04cea931a90ddbec"
+      },
+      "ramps-bright": {
+        "text": "Orange reached the line first. Orange started higher. Gravity pulled both balls down their ramps.",
+        "phonemes": "ˈɔɹɪndʒ ɹˈiːtʃt ðə lˈaɪn fˈɜːst. ˈɔɹɪndʒ stˈɑːɹɾᵻd hˈaɪɚ. ɡɹˈævᵻɾi pˈʊld bˈoʊθ bˈɔːlz dˌaʊn ðɛɹ ɹˈæmps.",
+        "seconds": 6.546,
+        "bytes": 52800,
+        "sha256": "27671e68fb0b11c2958499c2c7b0b0e5c2713348d6ff3931984181c88b0f4e7b"
+      }
+    },
+    "both balls reached the line together the ramps had the same height and the same surface": {
+      "ramps-warm": {
+        "text": "Both balls reached the line together. The ramps had the same height and the same surface.",
+        "phonemes": "bˈoʊθ bˈɔːlz ɹˈiːtʃt ðə lˈaɪn təɡˈɛðɚ. ðə ɹˈæmps hæd ðə sˈeɪm hˈaɪt ænd ðə sˈeɪm sˈɜːfɪs.",
+        "seconds": 5.428,
+        "bytes": 43968,
+        "sha256": "58a9695b4ce43b34c348b7d769458b73a54c45224958cfdc4be8a2b253117e71"
+      },
+      "ramps-bright": {
+        "text": "Both balls reached the line together. The ramps had the same height and the same surface.",
+        "phonemes": "bˈoʊθ bˈɔːlz ɹˈiːtʃt ðə lˈaɪn təɡˈɛðɚ. ðə ɹˈæmps hæd ðə sˈeɪm hˈaɪt ænd ðə sˈeɪm sˈɜːfɪs.",
+        "seconds": 5.629,
+        "bytes": 45504,
+        "sha256": "859b375203db4163e76642af0b980ba2ca754498321369f7db949115e6d18e12"
+      }
+    },
+    "blue reached the line first the soft felt took more energy from orange’s ball as it rolled": {
+      "ramps-warm": {
+        "text": "Blue reached the line first. The soft felt took more energy from Orange’s ball as it rolled.",
+        "phonemes": "blˈuː ɹˈiːtʃt ðə lˈaɪn fˈɜːst. ðə sˈɔft fˈɛlt tˈʊk mˈɔːɹ ˈɛnɚdʒi fɹʌm ˈɔɹɪndʒᵻz bˈɔːl æz ɪt ɹˈoʊld.",
+        "seconds": 5.856,
+        "bytes": 47232,
+        "sha256": "95570c2bc7d41fb67342f70c85a17fc5e445bdea4304f709151fceecf80edbb6"
+      },
+      "ramps-bright": {
+        "text": "Blue reached the line first. The soft felt took more energy from Orange’s ball as it rolled.",
+        "phonemes": "blˈuː ɹˈiːtʃt ðə lˈaɪn fˈɜːst. ðə sˈɔft fˈɛlt tˈʊk mˈɔːɹ ˈɛnɚdʒi fɹʌm ˈɔɹɪndʒᵻz bˈɔːl æz ɪt ɹˈoʊld.",
+        "seconds": 6.159,
+        "bytes": 49728,
+        "sha256": "9ea20d5241110e0b99b65c85200884ae51553f4318a10572de368189727597e5"
+      }
+    },
+    "orange reached the line first the soft felt took more energy from blue’s ball as it rolled": {
+      "ramps-warm": {
+        "text": "Orange reached the line first. The soft felt took more energy from Blue’s ball as it rolled.",
+        "phonemes": "ˈɔɹɪndʒ ɹˈiːtʃt ðə lˈaɪn fˈɜːst. ðə sˈɔft fˈɛlt tˈʊk mˈɔːɹ ˈɛnɚdʒi fɹʌm blˈuːz bˈɔːl æz ɪt ɹˈoʊld.",
+        "seconds": 5.855,
+        "bytes": 47232,
+        "sha256": "b38bcf5497e771ff3141a93451608d05b06ab9dca667a0c25d20d54e1fd8cf1d"
+      },
+      "ramps-bright": {
+        "text": "Orange reached the line first. The soft felt took more energy from Blue’s ball as it rolled.",
+        "phonemes": "ˈɔɹɪndʒ ɹˈiːtʃt ðə lˈaɪn fˈɜːst. ðə sˈɔft fˈɛlt tˈʊk mˈɔːɹ ˈɛnɚdʒi fɹʌm blˈuːz bˈɔːl æz ɪt ɹˈoʊld.",
+        "seconds": 6.051,
+        "bytes": 48960,
+        "sha256": "675c6b0f3cf6d8e53ff8c24f0eb4479cb594f67d482585d515fa76ef940df9a7"
+      }
+    }
+  }
+}

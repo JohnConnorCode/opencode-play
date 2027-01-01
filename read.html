@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Read a mission and act it out, match names to creatures, and steer stories with many endings." />
+    <meta name="theme-color" content="#3fb2f0" />
+    <link rel="icon" href="learn-art/book.webp" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-180.png" />
+    <title>Read · Aury's Space</title>
+    <link rel="preload" href="fonts/andika-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="learn.css" />
+    <script src="data/learn-words.js" defer></script>
+    <script src="data/learn-read.js" defer></script>
+    <script src="data/learn-lines.js" defer></script>
+    <script src="data/learn-facts.js" defer></script>
+    <script src="data/learn-voice-manifest.js" defer></script>
+    <script src="learn-logic.js" defer></script>
+    <script src="next/engine/grow.js" defer></script>
+    <script src="next/engine/pull.js" defer></script>
+    <script src="vendor/three-r128.min.js" defer></script>
+    <script src="learn-light.js" defer></script>
+    <script src="learn-3d.js" defer></script>
+    <script src="learn-stage.js" defer></script>
+    <script src="own-sounds.js" defer></script>
+    <script src="learn-core.js" defer></script>
+    <script src="learn-know.js" defer></script>
+    <script src="learn-back.js" defer></script>
+    <script src="learn-path.js" defer></script>
+    <script src="learn-flow.js" defer></script>
+    <script src="offline.js" defer></script>
+    <script src="data/reading-lines.js" defer></script>
+    <script src="act-play.js" defer></script>
+    <script src="sound-play.js" defer></script>
+    <script src="hide-play.js" defer></script>
+    <script src="read.js" defer></script>
+  <link rel="stylesheet" href="way-home.css">
+</head>
+  <body data-page="read">
+<a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <main id="menu" class="menu" hidden>
+      <h1 id="title">Read it. Do it.</h1>
+      <div id="trip"></div>
+      <div class="cards three" id="cards"></div>
+    </main>
+    <section class="tray" id="tray" aria-label="Reading" hidden>
+      <div class="pips" id="pips" role="img"></div>
+      <p class="text" id="text"></p>
+      <div class="names-tray" id="names" hidden></div>
+      <div class="choices" id="choices"></div>
+      <div class="tools"><button class="tool" id="hear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg> Read to me</button></div>
+    </section>
+    <section class="party" id="party" hidden></section>
+    <noscript>Turn on JavaScript to play.</noscript>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning voice sources</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f6fc;
+        color: #29243e;
+        font:
+          17px/1.7 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      a {
+        color: #5944b3;
+        text-underline-offset: 3px;
+      }
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+      }
+      h1 {
+        line-height: 1.2;
+        font-size: clamp(28px, 7vw, 38px);
+        margin: 32px 0 24px;
+      }
+      h2 {
+        font-size: 21px;
+        margin-top: 32px;
+      }
+      p {
+        margin: 14px 0;
+      }
+      .voices {
+        background: white;
+        border: 1px solid #e6e2f4;
+        border-radius: 20px;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Adventures">
+        <a href="../../words.html">← Word Rocket</a
+        ><a href="../../body.html">Body Explorer</a
+        ><a href="../../ramps.html">Rolling Lab</a
+        ><a href="../../index.html">Home</a>
+      </nav>
+      <h1>Included learning voices</h1>
+      <div class="voices">
+        <p>
+          <strong>Warm</strong> uses the af_heart voice.
+          <strong>Bright</strong> uses af_bella. These voices are included in
+          Word Rocket, Body Explorer, and Rolling Lab.
+        </p>
+        <p>
+          Both are synthetic speech recordings generated locally with
+          <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M v1.0</a
+          >. The model authors publish these voices under the
+          <a href="KOKORO-LICENSE.txt">Apache 2.0 model license</a>. See their
+          <a
+            href="https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md"
+            >voice inventory</a
+          >.
+        </p>
+      </div>
+      <h2>How playback works</h2>
+      <p>
+        The standard lessons play audio files from this site. No speech account
+        or installed device voice is needed. Only the requested clip downloads.
+      </p>
+      <p>
+        Custom names use a device voice. Settings lists the English voices your
+        browser offers and lets you preview them. Firefox, Chrome, and other
+        browsers may expose different choices.
+      </p>
+      <p>
+        Letter names have their own recordings, separate from reading words. For
+        example, the letter A and the word “a” are spoken differently.
+      </p>
+    </main>
+  </body>
+</html>

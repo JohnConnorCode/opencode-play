@@ -1,0 +1,54 @@
+/* One canvas over the whole screen, and a few round buttons on it. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #f6c98f; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+/* The gate while something loads. Only what moves by itself on the graphics card moves here, so it goes on turning while the page is busy. */
+#gate { position: fixed; inset: 0; margin: auto; width: 60vmin; height: 60vmin; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, #25a0a2, #157a83 75.4%, #fff0d4 75.9% 79.3%, #ff9b1f 79.8%); }
+#gate svg { position: absolute; inset: 0; fill: #ffcb3d; fill-rule: evenodd; animation: roll 4s linear infinite; }
+#gate svg + svg { fill: none; stroke: #ffe27a; stroke-width: 4.7; stroke-linecap: round; stroke-dasharray: 0 20.15; animation: roll 9s linear infinite reverse; }
+#gate.gone { opacity: 0; transition: opacity .2s; }
+#gate.gone svg { animation-play-state: paused; }
+#gate.soon { animation: come .3s .8s both; }
+@keyframes roll { to { rotate: 1turn; } }
+.round { position: fixed; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; color: #22304e; background: radial-gradient(circle at 36% 26%, #fffdf6, #ffe9bf 62%, #f7cf8b); box-shadow: 0 7px 0 #c98a45, 0 14px 22px #5a30103d; cursor: pointer; touch-action: manipulation; animation: come .32s cubic-bezier(.3, 1.5, .5, 1); transition: translate .1s, box-shadow .1s, opacity .22s, scale .22s; }
+.round:active { translate: 0 5px; box-shadow: 0 2px 0 #c98a45, 0 5px 9px #5a30103d; }
+.round svg { width: 50px; height: 50px; margin: auto; display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.round.quiet, .round.top { width: 64px; height: 64px; }
+.round.quiet:not(.hold)::after, .round.top:not(.hold)::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; } /* A small finger may miss a little. */
+.round.quiet svg, .round.top svg { width: 36px; height: 36px; }
+.round .won { position: absolute; left: 50%; bottom: -13px; translate: -50% 0; display: flex; align-items: center; gap: 2px; padding: 3px 9px 3px 6px; border-radius: 99px; font: 800 17px/1 ui-rounded, system-ui, sans-serif; color: #22304e; background: #fffdf6; box-shadow: 0 2px 5px #5a30105c; pointer-events: none; }
+.round .won svg { width: 17px; height: 17px; margin: 0; fill: #ffc21a; stroke: #e39a00; stroke-width: 1.6; }
+.round.right { right: max(20px, env(safe-area-inset-right)); bottom: max(30px, calc(env(safe-area-inset-bottom) + 14px)); }
+.round.left { left: max(20px, env(safe-area-inset-left)); bottom: max(30px, calc(env(safe-area-inset-bottom) + 14px)); }
+.round.top { bottom: auto; top: max(16px, env(safe-area-inset-top)); }
+.round.hold { width: 48px; height: 48px; opacity: .82; box-shadow: 0 4px 0 #c98a45, 0 8px 14px #5a30103d; }
+.round.hold svg { width: 26px; height: 26px; }
+.round.hold::before { content: ""; position: absolute; inset: -7px; border: 5px solid #e8622c; border-radius: 50%; clip-path: inset(100% 0 0 0); transition: clip-path .2s; }
+.round.hold.down::before { clip-path: inset(0); transition: clip-path var(--hold) linear; }
+.round.hold::after { content: attr(data-tell); position: absolute; right: 0; top: calc(100% + 12px); padding: 9px 14px; border-radius: 14px; font: 600 16px/1 system-ui, sans-serif; white-space: nowrap; color: #22304e; background: #fffdf6; box-shadow: 0 4px 14px #5a30103d; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.round.hold.tell::after { opacity: 1; }
+#ui h1 { position: fixed; left: calc(max(20px, env(safe-area-inset-left)) + 100px); top: calc(max(16px, env(safe-area-inset-top)) + 26px); margin: 0; font: 800 clamp(20px, 2.6vmin + 10px, 34px)/1.1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; letter-spacing: -.01em; color: #fffaf0; text-shadow: 0 2px 0 #22304e, 0 0 14px #22304e66; pointer-events: none; }
+@media (orientation: landscape) and (max-height: 560px) { #ui h1 { left: max(20px, env(safe-area-inset-left)); top: auto; bottom: 16px; } } /* There the sky is full. */
+@media (orientation: portrait) and (max-width: 560px) { #ui h1 { left: calc(max(20px, env(safe-area-inset-left)) + 84px); top: max(10px, env(safe-area-inset-top)); font-size: 21px; } } /* Above the tree. */
+/* All ways as words, for a keyboard: seen only while one of them is chosen. */
+.ways { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(92vw, 760px); padding: 14px; border-radius: 22px; background: #fffaf0; box-shadow: 0 8px 30px #22304e55; }
+.ways:not(:focus-within) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; }
+.ways button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; font: 700 17px/1 ui-rounded, system-ui, sans-serif; color: #22304e; background: #ffe2a8; cursor: pointer; }
+.ways button:focus-visible { outline: 4px solid #22304e; outline-offset: 2px; }
+/* A device that cannot draw in 3D still has a way on. */
+.flat #gate { display: none; } .flat main { max-width: 34rem; margin: 18vh auto 0; padding: 0 24px; font: 600 20px/1.5 ui-rounded, system-ui, sans-serif; color: #22304e; } .flat main a { display: inline-block; margin: 8px 8px 0 0; padding: 14px 20px; border-radius: 16px; color: inherit; text-decoration: none; background: #fffaf0; }
+/* His robots, one touch each (engine/ui.js, faces). */
+.faces { position: fixed; z-index: 2; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; gap: clamp(8px, 3vw, 18px); transition: translate .35s cubic-bezier(.3, 1.4, .5, 1), opacity .25s; }
+.faces.away { translate: -50% 160%; opacity: 0; pointer-events: none; }
+.face { width: clamp(68px, 20.500vw, 96px); aspect-ratio: 1; padding: 0; border: 5px solid #fffaf0; border-radius: 50%; overflow: hidden; background: #bfe3f7; box-shadow: 0 6px 0 #c98a45, 0 12px 20px #5a30103d; cursor: pointer; touch-action: manipulation; transition: border-color .2s, translate .2s; }
+.face img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.face[aria-pressed="true"] { border-color: #ffb21a; translate: 0 -8px; }
+.face:active { box-shadow: 0 2px 0 #c98a45, 0 4px 8px #5a30103d; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .faces { left: auto; right: max(16px, env(safe-area-inset-right)); bottom: auto; top: max(14px, env(safe-area-inset-top)); translate: 0 0; gap: 10px; }
+  .faces.away { translate: 0 -160%; } .face { width: 76px; } .face[aria-pressed="true"] { translate: 0 0; }
+}
+.round.gone { opacity: 0; scale: .6; pointer-events: none; }
+.round:focus-visible, #stage:focus-visible { outline: 4px solid #22304e; outline-offset: 3px; }
+@keyframes come { from { scale: .5; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .round, #gate svg { animation: none; } }

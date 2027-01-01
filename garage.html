@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4aa3df" />
+    <title>Garage</title>
+    <link rel="icon" href="learn-art/robot.webp" />
+    <link rel="stylesheet" href="lesson.css" />
+    <link rel="stylesheet" href="run.css" />
+    <link rel="stylesheet" href="garage.css" />
+    <link rel="stylesheet" href="way-home.css" />
+    <script src="vendor/three-r128.min.js" defer></script>
+    <script src="data/letter-shapes.js" defer></script>
+    <script src="data/learn-words.js" defer></script>
+    <script src="data/learn-lines.js" defer></script>
+    <script src="data/learn-voice-manifest.js" defer></script>
+    <script src="learn-logic.js" defer></script>
+    <script src="next/engine/grow.js" defer></script>
+    <script src="next/engine/pull.js" defer></script>
+    <script src="learn-back.js" defer></script>
+    <script src="learn-path.js" defer></script>
+    <script src="own-sounds.js" defer></script>
+    <script src="sound-play.js" defer></script>
+    <script src="learn-core.js" defer></script>
+    <script src="learn-run.js" defer></script>
+    <script src="lesson-scene.js" defer></script>
+    <script src="lesson-base.js" defer></script>
+    <script src="toy-kit.js" defer></script>
+    <script src="toy-max.js" defer></script>
+    <script src="toy-dragon.js" defer></script>
+    <script src="toy-jet.js" defer></script>
+    <script src="toy-rex.js" defer></script>
+    <script src="toy-scoop.js" defer></script>
+    <script src="big-stage.js" defer></script>
+    <script src="run-world.js" defer></script>
+    <script src="run-drive.js" defer></script>
+    <script src="garage-world.js" defer></script>
+    <script src="hand.js" defer></script>
+    <script src="garage.js" defer></script>
+  </head>
+  <body>
+    <a class="way-home" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l8-7 8 7M6.5 9.8V20h11V9.8"/></svg></a>
+    <canvas id="scene" tabindex="0" role="application" aria-label="Play field. Touch where the toy should go. Arrow keys drive, space is a trick, enter changes its shape."></canvas>
+    <header>
+      <div id="count" role="status" aria-label="0 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z" /></svg><b>0</b></div>
+      <div class="doors">
+        <button class="round" id="place" type="button" aria-label="Another place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19l6.500-11 4 6.500 2.500-3.500 6 8zM17.500 5.500h.01" /></svg></button>
+        <a class="round" id="race" href="run.html" aria-label="Races"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4.500h14l-3 4 3 4H5" /></svg></a>
+      </div>
+    </header>
+    <main>
+      <h1 class="sr">Garage</h1>
+      <div id="box"><div id="paints" role="group" aria-label="Colours"></div><div id="toys" role="group" aria-label="Toys"></div></div>
+      <div id="hands">
+        <button class="go" id="trick" type="button" aria-label="Trick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500L5 13.500h5.500L10 21.500l8.500-11.500H13z" /></svg></button>
+        <div id="lever"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.500l6-6 6 6" /></svg><button class="go" id="change" type="button" aria-label="Change shape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10.500a8 8 0 0 1 14-3.500M19.500 13.500a8 8 0 0 1-14 3.500M19.500 3v5h-5M4.500 21v-5h5" /></svg></button></div>
+      </div>
+      <p id="sorry" hidden>This game needs a newer browser.</p>
+      <div id="veil"></div>
+    </main>
+  </body>
+</html>
