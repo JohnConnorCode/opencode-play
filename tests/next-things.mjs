@@ -37,3 +37,14 @@ for (const word of words) test(word, async () => {
   assert.ok(moved, "does something");
   assert.ok(same(first, pose(p)), "ends as it began");
 });
+
+test("the guide's point hits the pen barrel as the nib lifts and writes", async () => {
+  const { Raycaster, Vector3 } = await import("../next/engine/three.js");
+  const spec = await thing("pen"), parts = hang(spec);
+  for (let i = 0; i <= 50; i++) {
+    spec.act(parts, i / 50);
+    parts.pen.updateMatrixWorld(true);
+    const ray = new Raycaster(new Vector3(0, 0.55, 3), new Vector3(0, 0, -1));
+    assert.ok(ray.intersectObject(parts.pen).length, "miss at " + i / 50);
+  }
+});

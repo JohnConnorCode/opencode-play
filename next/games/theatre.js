@@ -319,7 +319,7 @@ export default {
       if (q.kind === 3) await asWritten(fig, s);
       else {
         const name = choose(q.things[it.i]), k = grown(fig.g), hh = (sizeOf(fig.g).y * k) / fig.g.scale.x / 2;
-        const two = name === "three" ? await Promise.all([0, 1].map(() => actor(app, fig.desc, fig.g.scale.x))) : null; if (!alive) await never;
+        const two = name === "three" ? await Promise.all([0, 1].map(() => actor(app, fig.desc, fig.g.scale.x))) : null; if (!alive) { two?.forEach((f) => f.free()); return never; }
         th.show(sceneFor(q.things[it.i].word, name, th.where(), turn++));
         // The word is said while it stands under the card and the whole card shines.
         light({ x: 0, y: card.words[0].y, w: card.words.at(-1).x - card.words[0].x + (card.words[0].w + card.words.at(-1).w) / 2 });
@@ -360,7 +360,7 @@ export default {
     async function finale() {
       busy = true; hurry = false; framing = "pick"; kept = null;
       const who = cast.length ? cast : [{ word: "cat", name: "cat" }], all = [];
-      for (const d of who) { const f = await actor(app, d, 1.35); if (!alive) await never; all.push(f); }
+      for (const d of who) { const f = await actor(app, d, 1.35); if (!alive) { f.free(); all.forEach((a) => a.free()); return; } all.push(f); }
       th.show("circus");
       big ||= own(new Part("Star").add(plate(star(1, 0.56, 0.16), 0.24, 0.08), like(C.gold, { g: 0.45 })).add(plate(star(0.56, 0.31, 0.1), 0.06, 0.025), like(like(C.yellow, "#ffe98a"), { g: 0.75 }), [0, 0, 0.14]));
       const from = P(0, 4.3, 0.95), mid = P(0, 2.45, -1.25), n = today(), to = th.studAt[n % 8];
@@ -387,8 +387,8 @@ export default {
     }
 
     // ---------- one card ----------
-    async function placeOf(name, i) {
-      const f = await actor(app, { word: name, name }, BIG[name] || 1.4), g = f.g;
+    function placeOf(f, i) {
+      const name = q.places[i], g = f.g;
       // A pan others stand in is tipped less, so that who is in it sits in it.
       if (name === "pan") { const t = f.thing.group; t.rotation.x = 0.35; t.position.y = 0; t.position.y = -new Box3().setFromObject(t, true).min.y + (t.parent.position.y || 0); }
       g.position.set(put[i].at.x, 0.22, 0.62); g.scale.setScalar(0.01); group.add(g);
@@ -413,9 +413,11 @@ export default {
       task = new Task(app, { game: "theatre", skill: "read", item: q.item }); task.misses = again?.misses || 0;
       // Everything is built first, so that it comes all together.
       const size = (t) => (q.kind === 2 ? (side && (t.adj === "six" || t.adj === "ten") ? 1.55 : 1.15) : side ? 1.5 : 1.45);
-      const made = await Promise.all(q.things.map((t) => actor(app, t, size(t)))), there = q.kind === 3 ? await Promise.all(q.places.map(placeOf)) : [];
-      if (!alive) return;
-      figs.push(...made, ...there.map((p) => p.fig)); places = there;
+      const made = await Promise.all(q.things.map((t) => actor(app, t, size(t))));
+      // A quick return home can finish before the actors. Attach no meshes or touch handlers after close.
+      const there = alive && q.kind === 3 ? await Promise.all(q.places.map((name) => actor(app, { word: name, name }, BIG[name] || 1.4))) : [];
+      if (!alive) { for (const f of [...made, ...there]) f.free(); return; }
+      figs.push(...made, ...there); places = there.map(placeOf);
       if (!side) for (const f of made) { const w = sizeOf(f.g).x; if (w > 1.86) f.g.scale.multiplyScalar(1.86 / w); } // Upright they stand side by side: none reaches into the next.
       for (const p of places) { play(0.5, (t) => p.g.scale.setScalar(Math.max(0.01, ease.back(t))), (t) => t); sound.play("pop", { gain: 0.4 }); }
       card = newCard(q.rows); seen = false;
