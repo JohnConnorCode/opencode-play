@@ -18,6 +18,14 @@ test("every level finds enough words, never the same twice, the right one among 
     if (from === THINGS) { assert.equal(q.all.length, r.of, `${n}: ${q.all}`); if (r.near) assert.ok(q.all.some((x) => near(x, q.right)), `${q.right}: ${q.all}`); }
   }
 });
+test("a word with a neighbour comes first without shuffling answers for every candidate", () => {
+  const only = ["dog", "fan", "van", "fin", "sun", "bun", "tin", "win"];
+  let draws = 0;
+  const q = ask(rules("read", 3), { only, random: () => { draws++; return 0.99; } });
+  assert.equal(q.right, "fan");
+  assert.deepEqual(new Set(q.all), new Set(["fan", "van", "fin"]));
+  assert.ok(draws <= 3 * only.length, `shuffled ${draws} times`);
+});
 test("where only few words can help, the length never gives the right one away", async () => {
   const { NEEDS, NOT } = await import("../next/games/workshop-needs.js"), may = Object.keys(NEEDS);
   for (let n = 4; n <= 7; n++) for (let i = 0; i < 200; i++) { const q = ask(rules("read", n), { may, not: NOT }); assert.ok(may.includes(q.right)); assert.ok(q.all.some((x) => x !== q.right && x.length === q.right.length), `level ${n}: ${q.right} among ${q.all}`); assert.ok(!q.all.some((x) => NOT[q.right]?.includes(x))); }

@@ -95,7 +95,10 @@ export default {
       const c = stage.camera, W = stage.wide, H = stage.high, p = robot.group.position; c.updateMatrixWorld();
       const a = stage.spot(p), b = stage.spot(V.setFromMatrixColumn(c.matrixWorld, 0).add(p)), unit = Math.hypot(b[0] - a[0], b[1] - a[1]), side = clamp(unit * 1.1, 46, W * 0.26), edge = clamp(unit * 0.6, 40, H * 0.14), top = (d.board && !d.board.gone ? d.board.high : 0) + edge;
       const q = [[side, top], [W - side, top], [W - side, H - edge], [side, H - edge]].map(([x, y]) => corner(x, y, p.y)), mx = (q[0].x + q[1].x + q[2].x + q[3].x) / 4, mz = (q[0].z + q[1].z + q[2].z + q[3].z) / 4;
-      return q.map((u, i) => { const v = q[(i + 1) % 4]; let nx = v.z - u.z, nz = u.x - v.x; const l = Math.hypot(nx, nz) || 1, way = nx * (mx - u.x) + nz * (mz - u.z) < 0 ? -1 : 1; nx *= way / l; nz *= way / l; return [nx, nz, nx * u.x + nz * u.z]; });
+      const edges = q.map((u, i) => { const v = q[(i + 1) % 4]; let nx = v.z - u.z, nz = u.x - v.x; const l = Math.hypot(nx, nz) || 1, way = nx * (mx - u.x) + nz * (mz - u.z) < 0 ? -1 : 1; nx *= way / l; nz *= way / l; return [nx, nz, nx * u.x + nz * u.z]; });
+      // A long pull can slide through obstacles. While he reads, keep the gate behind him even between answers.
+      if (d.board && !d.board.gone) edges.push([0, 1, gz + 1.6]);
+      return edges;
     };
     let hint = null, still = stage.time;
     const show = (after) => (hint = app.guide.do({ say: "Let's drive!", key: "drive-drag", hand: true, after, wait: 8, at: () => [stage.wide * 0.45, stage.high * 0.76], to: () => [stage.wide * 0.72, stage.high * 0.58], off: () => through || drive.going || !!d.leads }));

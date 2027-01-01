@@ -45,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 4dc74ed97d1dc7ccef3f07d2bf31f6bd4554e252
+          ref: 174f6b39bbf37c338008a46e53646ee672ede780
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -55,6 +55,6 @@ jobs:
           AT_ONCE: 1
           FILES: ${{ matrix.files }}
         run: |
-          test "$(git rev-parse HEAD)" = "4dc74ed97d1dc7ccef3f07d2bf31f6bd4554e252"
+          test "$(git rev-parse HEAD)" = "174f6b39bbf37c338008a46e53646ee672ede780"
           node --test --test-concurrency=1 --test-reporter=tap $FILES
           test -z "$(git status --porcelain)"
