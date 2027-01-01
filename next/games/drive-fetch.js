@@ -64,8 +64,8 @@ export default async function fetch(d) {
   d.out = (p = he, l = 2.05, w = 1.2, yaw = drive.way.yaw) => { if (!spot) return false; const r = frame(p.x, place.floor.high(p.x, p.z), p.z, yaw, l, w, 2.68); return Math.max(0, -r[0], r[2] - stage.wide, r[3] - stage.high, (board.gone ? 0 : board.high) - r[1]); }; // How far he sticks out.
   d.hidden = (p = he, yaw) => { const me = his_(p, yaw); return Math.max(0, ...open().filter((t) => t.at.z > p.z - 0.5).map((t) => over(me, its(t)))); }; // How much of him is behind a thing.
   d.covered = (list = open()) => { const me = his_(he); return Math.max(0, ...list.filter((t) => t.at.z > he.z - 0.5).map((t) => over(me, its(t))), ...list.map((t) => over(its(t), me))); }; // Either way round (for the tests too).
-  // Where he points while a word is up: kept where all of him shows.
-  d.keep = (g) => { if (!spot) return g; const q = g.clone(), home = V.set(spot.x, 0, spot.z).clone(); q.z = Math.max(q.z, spot.front); for (let i = 0; i < 14; i++, q.lerp(home, 0.2)) { if (d.out(q, 2.4, 2.4, Math.PI / 2) <= 30) return q; } return home; };
+  // Aim for a full truck inside the picture. The 30-point grace while he moves is not room to park.
+  d.keep = (g) => { if (!spot) return g; const q = g.clone(), home = V.set(spot.x, 0, spot.z).clone(); q.z = Math.max(q.z, spot.front); for (let i = 0; i < 14; i++, q.lerp(home, 0.2)) { if (d.out(q, 2.4, 2.4, Math.PI / 2) === 0) return q; } return home; };
   d.under = (p) => !away && open().find((t) => { const c = stage.spot(centre(t)), [x, y] = seen(t); return Math.abs(p.x - c[0]) < 0.7 * x && Math.abs(p.y - c[1]) < 0.8 * y; }); // A thing in front of the gate.
   d.busy = () => busy; d.home = () => spot && new Vector3(spot.x, 0, spot.z); // He stops with his middle short of his aim.
   d.sink = (on) => { away = on; for (const t of open()) t.size.to = on ? 0 : 1; }; // Out of the way while he goes to the gate.

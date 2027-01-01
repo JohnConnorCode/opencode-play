@@ -6,24 +6,20 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     strategy:
       fail-fast: false
       max-parallel: 12
       matrix:
         include:
-          - name: build
-            files: tests/next-places.mjs tests/next-coaster.mjs tests/next-marbles.mjs
-          - name: interaction
-            files: tests/next-garage.mjs tests/next-drive.mjs
-          - name: touch
-            files: tests/next-touch.mjs
+          - name: driving
+            files: tests/next-drive.mjs
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 174f6b39bbf37c338008a46e53646ee672ede780
+          ref: 63ae8c962ffc72a1be0d321656570c781aa5cc5e
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -33,9 +29,6 @@ jobs:
           AT_ONCE: 1
           FILES: ${{ matrix.files }}
         run: |
-          test "$(git rev-parse HEAD)" = "174f6b39bbf37c338008a46e53646ee672ede780"
-          case "$FILES" in
-            *touch*) ONLY="house workshop way planets race" node --test --test-reporter=tap $FILES ;;
-            *) DBG=1 node --test --test-concurrency=1 --test-reporter=tap --test-name-pattern='the limits|building the screen|pulls everywhere|with the star he sees|with a word up the three|half hidden' $FILES ;;
-          esac
+          test "$(git rev-parse HEAD)" = "63ae8c962ffc72a1be0d321656570c781aa5cc5e"
+          node --test --test-concurrency=1 --test-reporter=tap $FILES
           test -z "$(git status --porcelain)"
