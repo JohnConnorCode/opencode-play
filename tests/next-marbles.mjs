@@ -80,10 +80,10 @@ test("building the screen and thinking for one picture stay short", async () => 
   let open = 999; const once = async () => { const text = await play("seen", PAD, { SLOWS: "1" }); open = Math.min(open, +text.match(/open after (\d+) ms/)[1]); return text; };
   assert.deepEqual(await slow(once, 8), []); for (let k = 0; k < 5 && open >= 150; k++) await once(); assert.ok(open < 150, open + " ms");
 });
-test("a toy he sees beside a letter tower is the toy; the wheels turn with his finger; the hand carries the ball", async () => {
-  const r = JSON.parse((await play("hands", PHONE, { SEED: "2" })).match(/HANDS (\{.*\})/)[1]);
+for (const [size, margin] of [[PHONE, "10"], ["600 1050", "0"]]) test(`a toy he sees beside a letter tower is the toy; the wheels turn with his finger; the hand carries the ball (${size})`, async () => {
+  const r = JSON.parse((await play("hands", size, { SEED: "2", MARGIN: margin })).match(/HANDS (\{.*\})/)[1]);
   assert.deepEqual(r.hand, { pulls: true, onBall: true, in: true });
-  assert.deepEqual(r.toy, { found: true, answered: false }, "a toy he sees beside a tower is the toy");
+  assert.deepEqual(r.toy, { found: true, hitToy: true, answered: false }, "a toy he sees beside a tower is the toy");
   assert.ok(r.wheels.length >= 3, `${r.wheels.length} wheels`);
   for (const [follows, rolls] of r.wheels) assert.ok(follows > 0.8 && rolls > 0.05, `${r.wheels}`); // The last quarter turn.
   assert.equal(r.busy, false, "no wheel answered the question for him");

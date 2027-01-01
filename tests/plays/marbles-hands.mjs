@@ -13,16 +13,18 @@ export default async (p) => {
   // A toy that stands behind a tower: beside what is drawn of the tower he sees the toy, and a touch there is the toy's, not an answer.
   const towers = w().pipes, drawn = (t, x, y) => app.touch.meets(t.group, x, y) !== null;
   const clear = (t, x, y) => !drawn(t, x, y) && app.touch.rings(t.group, x, y, 28) === null && !Array.from({ length: 16 }, (_, k) => (k * Math.PI) / 8).some((k) => [6, 11].some((r) => drawn(t, x + r * Math.cos(k), y + r * Math.sin(k))));
-  let seen = null;
+  // Check the ten-point touch margin on the phone and the interior of the box on a larger screen.
+  const margin = Number(p.env.MARGIN || 0);
+  let seen = null, hitToy = false;
   for (const toy of [...app.touch.things].filter((t) => t.ring && t.reach)) {
     const [cx, cy] = stage.spot(toy.at()), r = toy.reach();
     for (let y = cy - r; y <= cy + r; y += 3) for (let x = cx - r; x <= cx + r; x += 3) {
       if (seen || x < 2 || y < 2 || x > wide - 2 || y > high - 2 || Math.hypot(x - cx, y - cy) > r - 2) continue;
-      const tower = towers.find((t) => { const [a, b] = stage.spot(t.mid()), [hx, hy] = t.box(); return Math.abs(x - a) < hx && Math.abs(y - b) < hy; });
-      if (tower && clear(tower, x, y)) seen = { x, y };
+      const tower = towers.find((t) => { const [a, b] = stage.spot(t.mid()), [hx, hy] = t.box(); return Math.abs(x - a) < hx + margin && Math.abs(y - b) < hy + margin; });
+      if (tower && clear(tower, x, y)) { seen = { x, y }; hitToy = app.touch.find(x, y) === toy; }
     }
   }
-  if (seen) { await tap(seen); await run(0.1); out.toy = { found: true, answered: w().busy() || !w().ball() || !!w().ball().it.slot }; } else out.toy = { found: false };
+  if (seen) { await tap(seen); await run(0.1); out.toy = { found: true, hitToy, answered: w().busy() || !w().ball() || !!w().ball().it.slot }; } else out.toy = { found: false };
   await run(3); await s.until(s.asked, 30);
   // Each wheel a quarter turn: it follows, rolls on, and nothing is answered for him.
   out.wheels = [];
