@@ -10,6 +10,7 @@ import { Color, Euler, Group, Matrix4, Mesh, Quaternion, Vector3 } from "../engi
 import { Part, ball, bend, box, can, lathe, lump, ring } from "../engine/shape.js";
 import { clamp, ease, mix } from "../engine/move.js";
 import { glass } from "../engine/paint.js";
+import { Rest } from "../engine/weld.js";
 import { Many } from "../engine/many.js";
 
 const SAND = like(like(C.skin, "#e9b45e"), { r: 0.95 }), DRY = like(like(C.skin, "#f6d28c"), { r: 0.95 }), DAMP = like(like(C.yellow, "#cf9a55"), { r: 0.75 }), SHELL = like(C.cream, { r: 0.4 }), PINK = like(like(C.pink, "#ff8f7a"), { r: 0.4 });
@@ -87,15 +88,19 @@ export function finder(name, d) {
       const p = new Part().add(leaf, LEAF, [0, -0.02, L]).add(can(0.045, L * 1.9, 0.02, undefined, 0.015), RIB, [0, 0.05, L * 0.98], [90, 0, 0]);
       for (const [z, s] of [[-0.55, 1], [-0.05, 1], [0.45, 1]]) for (const x of [-1, 1]) p.add(box(wide * 0.62, 0.025, 0.05, 0.01), RIB, [x * wide * 0.3 * s, 0.09, L + z * L], [0, -x * 24, x * 7]);
       mesh(p, tip);
+      // The vine and leaf sway together until the leaf tips. The toy on its seat moves independently.
+      const plant = new Rest(hang, S);
+      plant.rest(true);
+      plant.one.userData.name = called;
       Object.assign(h, { seat, y: 0.07, mid: H + size.h / 2, half: [Math.max(wide, size.w / 2), size.h / 2 + 0.2], top: H + size.h + 0.1, arc: 0.7, near: 1 });
       let going = false;
       h.tick = (dt, time) => { if (going) return; hang.rotation.z = Math.sin(time * 1.1 + i * 2.1) * 0.022; hang.rotation.x = Math.sin(time * 0.8 + i) * 0.008; };
       h.open = async (g) => {
-        going = true; const he = d.robot.group.position, yaw = Math.atan2(he.x - h.at.x, he.z - h.at.z), a = hang.rotation.z; // Its point turns to him, and dips.
+        plant.rest(false); going = true; const he = d.robot.group.position, yaw = Math.atan2(he.x - h.at.x, he.z - h.at.z), a = hang.rotation.z; // Its point turns to him, and dips.
         sing("creak", { gain: 0.5 }); await d.play(0.3, (k) => { hang.rotation.z = a * (1 - k); hang.rotation.y = yaw * k; });
         sing("slide", { gain: 0.6 }); await d.play(0.6, (k) => { tip.rotation.x = 0.5 * Math.min(1, k * 1.6); g.position.set(0, h.y, Math.max(0, k - 0.25) * 1.3); }, ease.in);
       };
-      h.close = async () => { sing("flutter", { gain: 0.4 }); const yaw = hang.rotation.y, a = tip.rotation.x; await d.play(0.45, (k) => { tip.rotation.x = a * (1 - k); hang.rotation.y = yaw * (1 - k); }, ease.out); going = false; };
+      h.close = async () => { sing("flutter", { gain: 0.4 }); const yaw = hang.rotation.y, a = tip.rotation.x; await d.play(0.45, (k) => { tip.rotation.x = a * (1 - k); hang.rotation.y = yaw * (1 - k); }, ease.out); plant.rest(true); going = false; };
     },
     moon(h, size, i) {
       const R = clamp(Math.max(size.w, size.h) * 0.55 + 0.1, 1.05, 3.4), rim = like(like(C.sky, "#59c8f2"), { r: 0.2, g: 0.12 }), cy = R + 0.4, bubble = new Group(), skin = new Group(); h.group.add(bubble); bubble.add(skin); bubble.position.y = cy;

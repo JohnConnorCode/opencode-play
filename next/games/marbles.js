@@ -1,7 +1,7 @@
 /* The marble run: a matching game for the first sound. A glass ball rolls down with a thing in it (a goat); he pulls it into the pipe with the letter the word begins with,
    and it takes the long way through the machine into the glass basket. A pipe with another letter burps the ball back and shows what begins with its letter.
    What he is asked, and when, is the guide's work (engine/guide.js): until the letter has a recording he hears "which one starts like" and the word, after that the sound itself.
-   The very first ball of all has one pipe only: the hand shows it, and it cannot go wrong.
+   The first ball has two pipes. If he waits, the hand carries the ball to the matching sound.
    Three balls make a star; each star lowers one more piece into the machine, sends all its balls round again and brings another hour of the day.
    Sounds used: ding, knock, boing, slurp, pop, puff, plop, clink, rattle, chain, ratchet, clack, pling, bell, creak, clunk, whoosh, sparkle, flutter, ting, whirr, roll, peep, toot, tada. */
 import { Box3, Group, Mesh, Vector3 } from "../engine/three.js";

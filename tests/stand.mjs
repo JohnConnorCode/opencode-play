@@ -3,12 +3,13 @@
      await s.tap(x, y); await s.drag([x, y], [x2, y2], 0.25); const f = await s.press(x, y); await f.move(x, y); await f.up(); await s.run(2); s.close();
    Time is the stage's own clock, never real time (also for what the app puts off with setTimeout). Every call of open() starts from nothing.
    s.log: [{ t, kind, what, … }]  kind: play, letter, say, mute (a line with no recorded voice), loop, open (a game or place), page (location.assign), ways, title
-   The voice is true to the app: a line is heard only if next/sounds/words.json has it; a sound only if its file is there. */
+   The app uses a recorded line or a sequence of recorded words. */
+import { takes } from "../next/engine/sound.js";
 import { existsSync, readFileSync } from "node:fs";
 
 const N = new URL("../next/", import.meta.url);
 export const WORDS = JSON.parse(readFileSync(new URL("sounds/words.json", N), "utf8"));
-export const voiced = (line) => !!WORDS[line.toLowerCase().replace(/[^a-z0-9' ]/g, "").trim()]; // As sound.js looks it up.
+export const voiced = (line) => takes(WORDS, line).length > 0;
 export const FETCHED = new Set(); // Every page asked for ahead, by any open(): the app asks for each once only.
 const RealDate = Date, realTimeout = setTimeout, noop = () => {};
 let modules = null, now = 0, later = [], clock = () => 0;

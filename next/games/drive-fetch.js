@@ -1,6 +1,6 @@
 /* Read, to fetch. The board shows one printed word, from level 6 two ("big cat"); three things wait about, each place in its own way (drive-find.js). He reads the board and drives to the thing. What he fetches hops onto the truck: the right one stays there, any other one says its own name, looks round and hops back onto its stand. Three on the truck are a star.
    Only a touch on the thing itself, or a drag that ends where it is, is his answer: a touch on the ground beside it is just driving, and what he brushes only hops.
-   The very first time there is one thing only, and the robot drives there by itself if nobody does: so he sees what the board is for.
+   The very first time he chooses between two things, and the robot drives there by itself if nobody does: so he sees what the board is for.
    After a miss everything stays (task.js): the letters of the board light up from left to right, and the things say their names, one after the other, so he can compare. After the second miss the word is said, slowly, and the right one hops; he still drives there himself, and the third of the star waits for the next word.
    The word is said when the thing is on the truck, never before. A touch on the board lights its letters up one by one. When he does nothing: the hand (engine/guide.js), "Read the word!" and the letters.
    While a word is up the things stand in one good field before the gate (field()), and the picture looks there and holds still: never from above, never turned.
@@ -103,7 +103,7 @@ export default async function fetch(d) {
      const sure = stage.time - asked < 6; asked = stage.time; if (sure) return false; board.swing.kick(0.8); goal?.again(); return true; };
   // A thing of a word, or of two: "wet cat" stands there wet.
   const build = async ({ word, adj, line }) => {
-    if (!adj) { const m = await d.race(make(word, S)), group = new Group(); group.add(m.group); if (TURN.includes(word)) m.group.rotation.y = -0.6; return { group, model: m.group, act: () => d.play(m.spec.long || 2.4, (k) => m.spec.act?.(m.parts, k), (k) => k), free: m.free }; }
+    if (!adj) { const m = await d.race(make(word, S, { one: true })), group = new Group(); group.add(m.group); if (TURN.includes(word)) m.group.rotation.y = -0.6; return { group, model: m.group, act: () => m.act(d), free: m.free }; }
     const a = await d.race(actor(app, { word, adj, name: line }, 1)), model = a.thing?.group || a.g, group = a.thing ? a.g : new Group(); if (!a.thing) group.add(a.g); a.g.traverse((o) => { o.castShadow = o.receiveShadow = true; }); if (TURN.includes(word) && a.thing) model.rotation.y = -0.45; return { group, model, tick: a.tick, act: async () => a.act?.(app.film), free: a.free };
   };
   // Each as tall as the next, a big one taller by far; a flat thing (a pan, a rug) is tipped up to show its face.

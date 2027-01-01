@@ -29,6 +29,9 @@ test("every screen stands on the one kit; what older ones still owe only gets le
 test("never under two real points for a point, on any screen and however slow the device is", async () => {
   Object.assign(globalThis, { document: { createElement: () => ({}) } }); const { dots } = await import("../next/engine/stage.js");
   for (const [name, own, wide, high] of [["iPad", 2, 820, 1180], ["iPad lying", 2, 1180, 820], ["iPad Pro 13", 2, 1032, 1376], ["iPad mini", 2, 744, 1133], ["iPhone", 3, 390, 844], ["iPhone lying", 3, 844, 390], ["small iPhone", 2, 320, 568], ["laptop", 2, 1440, 900]]) assert.ok(dots(own, wide, high) >= 2, name);
+  assert.equal(dots(3, 390, 844), 3);
+  assert.equal(dots(1, 1280, 800), 1.5);
+  assert.equal(dots(1, 3840, 2160), 1);
   assert.ok(!/dpr|ratio|dots/.test(read("engine/stage.js").match(/const STEPS = .*/)[0]), "a slower step takes sharpness away"); assert.match(read("engine/stage.js"), /antialias: true/);
 });
 test("every place and every thing has a name, and every name has a voice", async () => {

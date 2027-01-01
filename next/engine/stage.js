@@ -9,9 +9,14 @@ import { blank, shine } from "./shine.js";
 import { Iris } from "./iris.js";
 
 const STEPS = [{ coat: true, shade: 2048, extra: 1 }, { coat: true, shade: 1024, extra: 0.6 }, { coat: false, shade: 1024, extra: 0.25 }, { coat: false, shade: 1024, extra: 0, every: 2 }];
-/** How many real points for every point of the screen: all there are on an iPad (2). Phones have 3 and a smaller screen: as many as an iPad draws, and never under 2. */
-export const dots = (own, wide, high) => Math.min(own || 1, Math.max(2, Math.sqrt(4.4e6 / (wide * high))));
-const V = new Vector3();
+// Keep native phone and tablet detail. On a 1x display, supersample small edges within a 2.4 MP budget.
+// The classic Races and Garage pages use the same policy in big-stage.js.
+export function dots(own, wide, high) {
+  const area = Math.max(1, wide * high), native = own || 1;
+  if (native < 2) return Math.max(native, Math.min(1.5, Math.sqrt(2.4e6 / area)));
+  return Math.min(native, Math.max(2, Math.sqrt(4.4e6 / area)));
+}
+const V = new Vector3(), across = new Vector3(), up = new Vector3();
 
 export class Stage {
   /** paper: something else than a screen to draw on, for trying games without a browser (scripts/play.mjs). */
@@ -58,8 +63,13 @@ export class Stage {
 
   size() {
     const q = STEPS[this.quality], w = innerWidth, h = innerHeight;
-    this.renderer.setPixelRatio(dots(devicePixelRatio, w, h));
-    this.renderer.setSize(w, h, false);
+    const scale = dots(devicePixelRatio, w, h);
+    // Resizing clears the framebuffer. A change to shadows alone should never clear the picture.
+    if (w !== this.wide || h !== this.high || scale !== this.scale) {
+      this.scale = scale;
+      if (this.renderer.setDrawingBufferSize) this.renderer.setDrawingBufferSize(w, h, scale);
+      else { this.renderer.setPixelRatio(scale); this.renderer.setSize(w, h, false); }
+    }
     this.camera.aspect = w / h;
     this.wide = w; this.high = h;
     if (this.sun.shadow.mapSize.x !== q.shade) { this.sun.shadow.mapSize.set(q.shade, q.shade); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
@@ -143,7 +153,19 @@ export class Stage {
     c.lookAt(V); air.uDeep.value = far * 0.5;
     c.setViewOffset(this.wide, this.high, (r.right - r.left) / 2, (r.bottom - r.top) / 2, this.wide, this.high);
     this.sun.target.position.copy(V);
-    this.sun.position.copy(V).addScaledVector(this.from || V.set(0, 1, 0), 32);
+    // Let the camera glide freely. Move only the shadow map in whole texels so edges stay still on the ground.
+    const target = this.sun.target.position;
+    if (this.from && this.half) {
+      const texel = 2 * this.half / this.sun.shadow.mapSize.x;
+      across.crossVectors(this.sun.up, this.from).normalize();
+      up.crossVectors(this.from, across);
+      const x = V.dot(across), y = V.dot(up);
+      target.addScaledVector(across, Math.round(x / texel) * texel - x);
+      target.addScaledVector(up, Math.round(y / texel) * texel - y);
+    }
+    this.sun.position.copy(target);
+    if (this.from) this.sun.position.addScaledVector(this.from, 32);
+    else this.sun.position.y += 32;
   }
 
   /** How far the land there is drawn below where it counts: 0 in the flat middle (paint.js does the same). */

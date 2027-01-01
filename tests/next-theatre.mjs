@@ -6,6 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { slow } from "./plays/slow.mjs";
+import { takes } from "../next/engine/sound.js";
 import { rules, SKILLS } from "../next/engine/levels.js";
 import { THINGS, sounds } from "../next/engine/words.js";
 import { LINES, PAIRS, question } from "../next/games/theatre-lines.js";
@@ -81,7 +82,15 @@ const first = async (size, env) => JSON.parse((await play("first", size, env)).m
 
 test("the first visit, a card with two misses, a star, and a whole line", async () => {
   const r = await first(PHONE);
-  assert.equal(r.one, 2, "two different actors"); assert.equal(r.told.split(",")[0], "Find the cat!");
+  assert.equal(r.one, 2, "two different actors"); const cue = r.told.split(",")[0];
+  assert.equal(cue, "Find the cat!");
+  const clips = JSON.parse(readFileSync(path.join(root, "next/sounds/words.json"), "utf8"));
+  const parts = takes(clips, cue);
+  assert.ok(parts.length > 0, "the first instruction must be voiced");
+  for (const part of parts) {
+    const id = clips[part], folder = id.startsWith("n/") ? "next/sounds/voice" : "audio/learn/voice";
+    assert.ok(existsSync(path.join(root, folder, path.basename(id) + ".mp3")), part + " needs a recording");
+  }
   assert.equal(r.shown, 1, "he made a supported choice"); assert.equal(r.third, 1);
   assert.ok(r.seconds < 8, `the hand comes after ${r.seconds} s`);
   assert.ok(r.kept, "the word is not said before he has tried");
