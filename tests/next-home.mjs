@@ -422,7 +422,10 @@ test("A3 A6: things move by themselves, and wherever he touches something answer
     const silent = []; let tried = 0;
     for (const y of [40, 130, 220, 320, 420, 520, 620, 720, 810]) for (const x of [30, 120, 200, 290, 360]) {
       // What leads to a game is proved above; here everything else.
-      const f = await s.press(x, y), z = means(s, x, y), leads = z && (z.p || [gus, ...h.robots.all.map((r) => r.up)].includes(z.o)); await f.cancel(); if (leads) continue;
+      const f = await s.press(x, y); await f.cancel();
+      // The world moves between the cancelled press and the real tap. Classify the actual tap.
+      const z = means(s, x, y);
+      if (z && (z.p || [gus, ...h.robots.all.map((r) => r.up)].includes(z.o))) continue;
       const t = s.stage.time; await s.tap(x, y); await s.run(0.35); tried++;
       if (!heard(s, t).length && !said(s, t).length) silent.push([x, y]);
     }

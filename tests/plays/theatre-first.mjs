@@ -69,8 +69,12 @@ export default async ({ app, run, tap, drag, picture, log, env }) => {
     await ready(); await run(1); q = P().q; const same = () => P().q.item + ":" + P().items.map((i) => i.i + i.fig.said).sort().join(), was = same();
     await tap(mid(item([0, 1, 2].find((i) => i !== q.right)))); await run(0.4);
     app.go("home"); for (let j = 0; j < 100 && app.id !== "home"; j++) { await new Promise((f) => setTimeout(f, 2)); await run(0.05); } await run(1);
-    own.length = 0; const from = app.stage.time; app.go("it"); await until(() => app.now?.probe && P().q); await ready(); got.same = same() === was;
-    await until(() => said().includes("Read the card!"), 5); got.told = own.find((e) => e.x === "Read the card!").t - from;
+    // Opening yields to a real timer. Count its actual duration, then the stage's simulated frames.
+    // Running simulated frames during that yield inflated one millisecond into seconds on fast runners.
+    own.length = 0; const start = performance.now(); await app.go("it");
+    const opened = (performance.now() - start) / 1000, from = app.stage.time;
+    await until(() => app.now?.probe && P().q); await ready(); got.same = same() === was;
+    await until(() => said().includes("Read the card!"), 5); got.told = opened + own.find((e) => e.x === "Read the card!").t - from;
     // The star whole: it comes to the middle, goes to its place in the arch, and something in the house is new.
     const stars = app.keep.stars("gus", "theatre"), gifts = () => P().th.gifts.filter((m) => m.visible).length; got.before = gifts(); let began = 0, high = 0;
     for (let k = 0; k < 8 && P().goal.n < 3; k++) { await ready(); const now = P().q; await tap(mid(item(now.right))); await until(() => P().goal.n === 3 || (P().q !== now && !P().busy)); }
