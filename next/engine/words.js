@@ -34,10 +34,15 @@ export const pool = (from, rules) => (rules.pairs ? from.pairs : from[rules.size
 export function ask(rules, { from = THINGS, only, may, not = {}, skip = [], keep, skill = "read", random = Math.random } = {}) {
   // Where he helps someone (may) few words fit. From level 4 on all lengths come together, for the right one and for the others, so the length says nothing. From level 6 on the others look almost like the right one.
   const every = only || (may && rules.level > 3 ? [...from[3], ...from[4], ...(rules.level > 4 ? from.pairs : [])] : pool(from, rules)), can = may ? every.filter((x) => may.includes(x)) : every, some = can.length ? can : may, list = some.filter((x) => !skip.includes(x)), due = keep ? keep.due(skill).filter((x) => list.includes(x)) : [], fresh = keep ? list.filter((x) => keep.knows(skill, x) === "new") : [];
-  const tight = rules.near || rules.start || (may && rules.level > 5), of = rules.of || 3, like = rules.start ? (a, b) => a[0] === b[0] : near, beside = (r) => { const others = every.filter((x) => x !== r && !twin(x, r) && !not[r]?.includes(x)), close = others.filter((x) => like(x, r)), apart = others.filter((x) => !shares(x, r)); return tight ? [...mix(close, random), ...mix(others.filter((x) => !close.includes(x) && shares(x, r)), random)] : [...mix(apart, random), ...mix(others.filter((x) => !apart.includes(x)), random)]; };
-  let order = [...due.slice(0, 1), ...mix(fresh, random), ...mix(list, random)];
-  if (rules.near || rules.start) order = [...order].sort((a, b) => Math.min(1, beside(b).filter((x) => like(x, b)).length) - Math.min(1, beside(a).filter((x) => like(x, a)).length)); // Words with a true neighbour first; among them what is due, then what is new.
-  const right = order[0] || some[0], wrong = [], row = beside(right), same = may && rules.level > 3 && row.find((x) => x.length === right.length); // One of the others is always just as long.
+  const tight = rules.near || rules.start || (may && rules.level > 5), of = rules.of || 3, like = rules.start ? (a, b) => a[0] === b[0] : near;
+  const allowed = (x, r) => x !== r && !twin(x, r) && !not[r]?.includes(x);
+  const order = [...due.slice(0, 1), ...mix(fresh, random), ...mix(list, random)];
+  // Prefer the first word with a true neighbour. Only the chosen word needs a shuffled row of answers.
+  const neighbour = rules.near || rules.start ? order.find((r) => every.some((x) => allowed(x, r) && like(x, r))) : null;
+  const right = neighbour || order[0] || some[0], wrong = [], others = every.filter((x) => allowed(x, right));
+  const first = others.filter((x) => tight ? like(x, right) : !shares(x, right));
+  const row = [...mix(first, random), ...mix(others.filter((x) => !first.includes(x) && (!tight || shares(x, right))), random)];
+  const same = may && rules.level > 3 && row.find((x) => x.length === right.length); // One of the others is always just as long.
   for (const x of same ? [same, ...row.filter((y) => y !== same)] : row) if (wrong.length < of - 1 && (tight || !wrong.some((y) => near(x, y)))) wrong.push(x);
   return { right, all: mix([right, ...wrong], random) };
 }
